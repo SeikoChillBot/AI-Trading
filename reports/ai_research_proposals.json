@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-28T16:00:57.562794+00:00",
+  "generated_at": "2026-11-28T18:51:14.695135+00:00",
   "research_date_utc": "2026-11-28",
-  "review_slot": "2026-11-28T12:00Z",
-  "model_last_called_at": "2026-11-28T13:07:41.162134+00:00",
-  "used_cache": true,
+  "review_slot": "2026-11-28T18:00Z",
+  "model_last_called_at": "2026-11-28T18:51:14.695135+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-11-28T13:07:41.162134+00:00",
+  "last_attempt_at": "2026-11-28T18:51:14.695135+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des données observationnelles du laboratoire Seiko au 28 novembre 2026 montre un régime de marché globalement baissier en crypto, marqué par un indice de peur et d'avarice extrêmement bas (Fear & Greed à 10) et une volatilité annualisée élevée sur ETH (66.04 %) et SOL (65.71 %). Les robots historiques de type hold affichent des rendements nets négatifs sur 30 jours (BTCUSD à -27.95 %, ETHUSD à -30.90 %, SOLUSD à -31.25 %), tandis que la quasi-totalité des robots actifs (momentum, RSI, breakout, scalping) enregistrent des pertes importantes et des drawdowns profonds dépassant fréquemment 70 % à 80 %. Les tests historiques sur les folds confirment la sensibilité aux frais et la difficulté structurelle des stratégies automatisées testées à battre durablement l'actif sous-jacent de manière robuste sous double coût. Aucune stratégie n'a prouvé sa rentabilité future, et les recherches répétées sur les mêmes holdouts soulignent le risque de surajustement (overfitting).",
+  "summary": "L'analyse des statistiques horodatées et des robots du laboratoire Seiko montre des performances globales négatives sur les actifs crypto (BTC, ETH, SOL) au cours de l'échantillon, reflétant des régimes de marché en tendance baissière marqués par des volatilités annualisées élevées et un indice de peur et d'avidité extrêmement bas (Fear & Greed à 10). Les robots basés sur le momentum, le breakout ou les oscillateurs affichent des pertes nettes importantes et des drawdowns élevés, souvent accentués par les frais de transaction. Les performances historiques hors échantillon (OOS) présentent des rendements nets moyens négatifs malgré un excès de points face au Buy & Hold sur certaines fenêtres, mais échouent régulièrement aux critères rigoureux de robustesse (nombre de trades insuffisants, sensibilité excessive aux frais doublés et drawdowns excessifs). Aucune stratégie testée ne démontre une supériorité robuste ou une rentabilité prospective garantie.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -107,25 +107,24 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "ema_trend",
+      "logic": "mean_reversion",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Tester un filtre de tendance exponentielle combiné à une volatilité calme sur BTC pour limiter les entrées aberrantes en période de forte panique.",
+      "rationale": "Tester un filtre de volatilité calme combiné à une logique de retour à la moyenne pour limiter l'exposition lors des phases de forte baisse et contrôler les drawdowns.",
       "confirmations": [
-        "ema_uptrend",
         "quiet_volatility"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "mean_reversion",
-      "lookback_days": 10,
-      "threshold_pct": 2.0,
-      "max_hold_days": 1,
-      "rationale": "Explorer une approche de retour à la moyenne à court terme sur ETH soutenue par un signal de survente RSI strict dans un contexte de forte volatilité.",
+      "logic": "ema_trend",
+      "lookback_days": 40,
+      "threshold_pct": 1.0,
+      "max_hold_days": 7,
+      "rationale": "Explorer une approche de suivi de tendance à moyen terme sur ETH avec confirmation de la direction des EMA pour filtrer les faux signaux en régime de forte volatilité.",
       "confirmations": [
-        "rsi_oversold"
+        "ema_uptrend"
       ]
     }
   ],
