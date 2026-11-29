@@ -134,22 +134,24 @@ def advisory(root):
         return {"source":"quantitative_fallback","ideas":[]}
 
 def grid(campaign,advice):
-    windows=(30,60,120) if campaign%2==0 else (45,90,150)
+    windows=((30,60,120),(45,90,150),(25,75,135),(40,100,160))[campaign%4]
     specs=[{"family":f,"assets":[a],"lookback":n} for a in ASSETS for f in ("trend","momentum","breakout","mean_reversion") for n in windows]
     specs += [{"family":"rotation","assets":list(ASSETS),"lookback":n} for n in windows]
     return list({digest(x):x for x in specs+advice["ideas"]}.values())
 
-def screen(days,data,campaign,advice):
+def screen(days,data,campaign,advice,excluded=()):
     end=len(days); cut=int(end*.8); first=max(181,int(end*.4)); edges=[first+(cut-first)*i//4 for i in range(5)]
     ranked=[]
     for spec in grid(campaign,advice):
+        if digest(spec) in excluded: continue
         folds=[replay(days,data,spec,a,b,COST*2) for a,b in zip(edges,edges[1:])]
         scores=[m["net"] for m in folds]
         rank=min(scores)
         ranked.append((rank,digest(spec),spec))
     ranked.sort(key=lambda r:(-r[0],r[1]))
+    if not ranked: return {"tested":0,"candidate":None,"reason":"no_new_specs","historical_end":days[-1]}
     picked=ranked[0]
-    result={"tested":len(ranked),"screen_score":picked[0],"candidate":None,"screen_end":days[cut-1],"historical_end":days[-1],"top":picked[2]}
+    result={"tested":len(ranked),"screen_score":picked[0],"candidate":None,"screen_end":days[cut-1],"historical_end":days[-1],"top":picked[2],"screen_scores":[{"spec":spec,"min_stress_net":score} for score,_,spec in ranked]}
     if picked[0]<=0: return dict(result,reason="no_positive_stress_in_every_fold")
     spec=picked[2]
     m=replay(days,data,spec,cut,end); stress=replay(days,data,spec,cut,end,COST*2); hold=replay(days,data,bench(spec,"hold"),cut,end)
@@ -197,9 +199,10 @@ def cycle(root=ROOT,store=STORE,web=WEB):
         current["assessment"]=assessment
     if current and current.get("ever_qualified") and current["assessment"]["status"]!="paper_qualified":
         current["ever_revoked"]=True; current["assessment"]["status"]="revoked"
-    # Start at most one frozen campaign per 90 days, even on failure.
-    if not current or (today-date.fromisoformat(current["start"])).days>=DAYS and current["assessment"]["status"]!="paper_qualified":
-        result=screen(days,aligned,len(records),advice)
+    # Empty research campaigns may advance weekly; frozen candidates are never refit mid-test.
+    if not current or (today-date.fromisoformat(current["start"])).days>=(DAYS if current["screen"]["candidate"] else 7) and current["assessment"]["status"]!="paper_qualified":
+        excluded={digest(r["screen"]["candidate"]) for r in records if r["screen"]["candidate"]}
+        result=screen(days,aligned,len(records),advice,excluded)
         current={"id":len(records)+1,"frozen_at":now().isoformat(),"start":(today+timedelta(days=1)).isoformat(),"history_hash":digest(data),"code_version":VERSION,"screen":result,"advice":advice,"assessment":{"status":"awaiting_new_days" if result["candidate"] else "cash_research","observations":0}}
         records.append(current)
     # Qualified strategies are still only paper. Reassess daily; a revoked candidate is not silently reinstated.
