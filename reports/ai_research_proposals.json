@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-29T11:27:55.967386+00:00",
+  "generated_at": "2026-11-29T13:28:35.970550+00:00",
   "research_date_utc": "2026-11-29",
-  "review_slot": "2026-11-29T06:00Z",
-  "model_last_called_at": "2026-11-29T08:42:08.909725+00:00",
-  "used_cache": true,
+  "review_slot": "2026-11-29T12:00Z",
+  "model_last_called_at": "2026-11-29T13:28:35.970550+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-11-29T08:42:08.909725+00:00",
+  "last_attempt_at": "2026-11-29T13:28:35.970550+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des données du laboratoire Seiko : les robots de la gamme crypto affichent des rendements nets négatifs marqués sur les historiques examinés, impactés par les coûts de transaction et les drawdowns élevés. L'examen des performances hors échantillon (OOS) et en paper trading prospectif montre des difficultés persistantes à surpasser durablement une stratégie de détention pure (Hold). La mémoire scientifique confirme que la récurrence de tests sur les mêmes holdouts conduit au surapprentissage et qu'aucune stratégie actuelle ne présente une robustesse suffisante après doublement des frais. Les indices macroéconomiques et de sentiment reflètent un régime prudent (Fear & Greed à 11), sans qu'aucun transfert massif observé sur les stablecoins ne puisse être interprété causalement comme un signal d'achat ou de vente.",
+  "summary": "L'analyse des statistiques du laboratoire Seiko montre des performances négatives globales sur les robots cryptographiques à court terme après frais, confirmant les difficultés structurelles face aux régimes de baisses observés sur BTCUSD, ETHUSD et SOLUSD. Les historiques montrent que la majorité des règles testées échouent sur les critères de rendement net positif et de résistance aux frais doublés. Aucune stratégie n'est déclarée robuste ni garante de gains futurs. Les données multi-actifs (actions, obligations, matières premières, devises) affichent des comportements plus stables mais sans preuve de surperformance automatique.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,30 +104,7 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [
-    {
-      "asset": "BTCUSD",
-      "logic": "volatility_gate",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Filtrer les entrées lorsque la volatilité est trop élevée pour limiter l'exposition aux drawdowns profonds en période de tendance baissière.",
-      "confirmations": [
-        "quiet_volatility"
-      ]
-    },
-    {
-      "asset": "ETHUSD",
-      "logic": "ema_trend",
-      "lookback_days": 40,
-      "threshold_pct": 2.0,
-      "max_hold_days": 7,
-      "rationale": "Explorer une approche de suivi de tendance à moyen terme avec une fenêtre élargie pour identifier d'éventuels retournements de régime.",
-      "confirmations": [
-        "ema_uptrend"
-      ]
-    }
-  ],
+  "strategy_designs": [],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
