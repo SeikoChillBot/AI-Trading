@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-28T21:46:16.588638+00:00",
-  "state": "observing",
+  "generated_at": "2026-11-29T00:32:10.751563+00:00",
+  "state": "partial",
   "source": "https://eth.blockscout.com/api/v2",
   "discovery_state": "observing",
   "selection": "public_sample_not_verified_whale_identity",
@@ -12,10 +12,10 @@
       "address": "0x55fe002aeff02f77364de339a1292923a15844b8",
       "verified_identity": false,
       "sample_count": 50,
-      "new_count": 1,
+      "new_count": 2,
       "baseline_at": "2026-11-19T10:26:40.974345+00:00",
       "last_detected_at": "2026-11-27T19:30:31.966614+00:00",
-      "last_polled_at": "2026-11-28T21:46:16.588638+00:00",
+      "last_polled_at": "2026-11-29T00:32:10.751563+00:00",
       "collection_state": "ok",
       "monitoring": "active",
       "discovered_this_scan": false
@@ -23,11 +23,11 @@
     {
       "address": "0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7",
       "verified_identity": false,
-      "sample_count": 50,
+      "sample_count": 48,
       "new_count": 0,
       "baseline_at": "2026-11-26T12:41:52.230251+00:00",
       "last_detected_at": "2026-11-26T12:41:52.230251+00:00",
-      "last_polled_at": "2026-11-28T21:46:16.588638+00:00",
+      "last_polled_at": "2026-11-29T00:32:10.751563+00:00",
       "collection_state": "ok",
       "monitoring": "active",
       "discovered_this_scan": false
@@ -39,7 +39,7 @@
       "new_count": 0,
       "baseline_at": "2026-11-27T01:54:54.693474+00:00",
       "last_detected_at": "2026-11-27T01:54:54.693474+00:00",
-      "last_polled_at": "2026-11-28T21:46:16.588638+00:00",
+      "last_polled_at": "2026-11-29T00:32:10.751563+00:00",
       "collection_state": "ok",
       "monitoring": "active",
       "discovered_this_scan": false
@@ -47,32 +47,47 @@
     {
       "address": "0x1dfc6bec8499fcb5e3151c7c6d27feb9d7eae1d4",
       "verified_identity": false,
-      "sample_count": 50,
+      "sample_count": null,
       "new_count": 0,
       "baseline_at": "2026-11-27T01:54:54.693474+00:00",
       "last_detected_at": "2026-11-27T01:54:54.693474+00:00",
       "last_polled_at": "2026-11-28T21:46:16.588638+00:00",
-      "collection_state": "ok",
-      "monitoring": "active",
+      "collection_state": "unavailable",
+      "monitoring": "temporarily_unavailable",
       "discovered_this_scan": false
     }
   ],
   "new_transfers": [
     {
-      "id": "2993a9d4103bc6e0e3e2a60863621880f29bef9f97bb7ba9bc86ce67933e3e78",
+      "id": "00a579fff36e3220beeabf52a674ed15b15707aeccde81703b02167cb962c46f",
       "token": "USDC",
-      "quantity": "1000000",
-      "nominal_usd_approx": 1000000.0,
-      "timestamp": "2026-11-28T21:42:47+00:00",
-      "tx_hash": "0xbde0afe34ff770119ee9ec06607c4932ed783713a6c7f51908b4fe658c71c97f",
-      "from_address": "0xef1bc9f850bd7e61b2828882c2e0295756b8f881",
+      "quantity": "50000000.06",
+      "nominal_usd_approx": 50000000.06,
+      "timestamp": "2026-11-29T00:01:47+00:00",
+      "tx_hash": "0x74e62c978f7ee34b76ab22689cae5588816eb87951f7fea1a580f43af5f4620a",
+      "from_address": "0x55fe002aeff02f77364de339a1292923a15844b8",
+      "to_address": "0x28c5b0445d0728bc25f143f8eba5c5539fae151a",
+      "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
+      "owner_identity": "unknown",
+      "trade_inference": "unknown"
+    },
+    {
+      "id": "cf3ad97f640c5a275639355452371f3780ea092c4a08a66e4a15cb64659e697b",
+      "token": "USDC",
+      "quantity": "50000000.06",
+      "nominal_usd_approx": 50000000.06,
+      "timestamp": "2026-11-28T23:59:11+00:00",
+      "tx_hash": "0xa4315fd5718eef1e69d874679cbcaae28de140215d7c60e764ee5654079c0bac",
+      "from_address": "0x0000000000000000000000000000000000000000",
       "to_address": "0x55fe002aeff02f77364de339a1292923a15844b8",
       "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
       "owner_identity": "unknown",
       "trade_inference": "unknown"
     }
   ],
-  "errors": {},
+  "errors": {
+    "0x1dfc6bec8499fcb5e3151c7c6d27feb9d7eae1d4": "HTTPError"
+  },
   "max_addresses": 4,
   "retention_days": 7,
   "can_infer_owner": false,
