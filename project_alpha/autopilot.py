@@ -66,7 +66,7 @@ def replay(days,data,spec,start,end,cost=COST):
     if not 1<=start<=end<=len(days) or not 0<=cost<.2: raise ValueError("simulation bounds")
     for i in range(start,end):
         equity_open=cash+sum(q*data[a][i][0] for a,q in pos.items())
-        if equity_open<=peak*.85: stopped=True
+        if family not in ("cash","hold") and equity_open<=peak*.85: stopped=True
         if stopped: want=set()
         elif family=="cash": want=set()
         elif family=="hold": want=set(assets)
@@ -75,7 +75,7 @@ def replay(days,data,spec,start,end,cost=COST):
             for a in assets:
                 closes=[r[1] for r in data[a][:i]]
                 if len(closes)<=n: continue
-                if target(closes,"trend" if family=="rotation" else family,n,a in pos):
+                if signal(closes,family,n,a in pos):
                     scores.append((closes[-1]/closes[-n-1]-1,a))
             want={a for _,a in sorted(scores,reverse=True)[:2]}
         else: want=set(pos)
@@ -91,12 +91,23 @@ def replay(days,data,spec,start,end,cost=COST):
             cash-=budget; paid+=q*o*cost; orders+=1
         equity=cash+sum(q*data[a][i][1]*(1-cost) for a,q in pos.items())
         peak=max(peak,equity); dd=max(dd,1-equity/peak)
-        if dd>=.15: stopped=True
+        if family not in ("cash","hold") and dd>=.15: stopped=True
         curve.append(equity); rows.append([days[i],round(equity,8)])
     returns=[b/a-1 for a,b in zip(curve,curve[1:])]
     sd=statistics.stdev(returns) if len(returns)>1 else 0
     gains=sum(x for x in closed if x>0); losses=-sum(x for x in closed if x<0)
     return {"net":curve[-1]-1,"drawdown":dd,"cost":paid,"closed":len(closed),"orders":orders,"sharpe":statistics.mean(returns)/sd*math.sqrt(365) if sd else None,"profit_factor":gains/losses if losses else None,"stopped":stopped,"cash":cash,"curve":rows,"returns":returns}
+
+def signal(closes,family,n,held):
+    if family=="mean_reversion":
+        # Only consider pullbacks within an established uptrend, not standalone oversold signals.
+        if len(closes)<max(n+1,180): return False
+        x=closes[-1]; avg=statistics.mean(closes[-n-1:-1])
+        long=statistics.mean(closes[-180:])
+        if held: return x<avg and x>long
+        returns=[b/a-1 for a,b in zip(closes[-31:-1],closes[-30:])]
+        return x<avg*.97 and x>long and statistics.stdev(returns)<.035
+    return target(closes,"trend" if family=="rotation" else family,n,held)
 
 def bench(spec,family):
     return {"family":family,"assets":spec["assets"],"lookback":spec["lookback"]}
@@ -113,18 +124,18 @@ def advisory(root):
         ideas=[]
         for x in p.get("strategy_designs",[]):
             if not isinstance(x,dict): continue
-            f={"trend_following":"trend","ema_trend":"trend","breakout":"breakout","momentum":"momentum"}.get(x.get("logic"))
+            f={"trend_following":"trend","ema_trend":"trend","breakout":"breakout","momentum":"momentum","mean_reversion":"mean_reversion"}.get(x.get("logic"))
             a=str(x.get("asset","")).replace("USD","")
             n=x.get("lookback_days")
             if f and a in ASSETS and type(n) is int and 20<=n<=180:
                 ideas.append({"family":f,"assets":[a],"lookback":n})
-        return {"source":"gemini_existing_review","timestamp":p["generated_at"],"ideas":ideas[:3]}
+        return {"source":"gemini_inspiration_local_compilation" if ideas else "gemini_no_compatible_idea","timestamp":p["generated_at"],"ideas":ideas[:3],"note":"Local rule compilation; thresholds, exits and confirmations are not direct Gemini execution."}
     except (ValueError,KeyError,TypeError,OSError):
         return {"source":"quantitative_fallback","ideas":[]}
 
 def grid(campaign,advice):
     windows=(30,60,120) if campaign%2==0 else (45,90,150)
-    specs=[{"family":f,"assets":[a],"lookback":n} for a in ASSETS for f in ("trend","momentum","breakout") for n in windows]
+    specs=[{"family":f,"assets":[a],"lookback":n} for a in ASSETS for f in ("trend","momentum","breakout","mean_reversion") for n in windows]
     specs += [{"family":"rotation","assets":list(ASSETS),"lookback":n} for n in windows]
     return list({digest(x):x for x in specs+advice["ideas"]}.values())
 
@@ -166,10 +177,11 @@ def assess(days,data,record,attempts):
     if not spec: return {"status":"cash_research","observations":0}
     start=next((i for i,d in enumerate(days) if d>=start_date),len(days))
     if start==len(days): return {"status":"awaiting_new_days","observations":0}
-    m=replay(days,data,spec,start,len(days)); stress=replay(days,data,spec,start,len(days),COST*2); h=replay(days,data,bench(spec,"hold"),start,len(days))
-    n=len(days)-start; limits=[lower_bound([x-y for x,y in zip(m["returns"],h["returns"])],attempts),lower_bound(m["returns"],attempts)]
+    end=len(days) if record.get("ever_qualified") else min(len(days),start+DAYS)
+    m=replay(days,data,spec,start,end); stress=replay(days,data,spec,start,end,COST*2); h=replay(days,data,bench(spec,"hold"),start,end)
+    n=end-start; limits=[lower_bound([x-y for x,y in zip(m["returns"],h["returns"])],attempts),lower_bound(m["returns"],attempts)]
     checks={"days":n>=DAYS,"closed":m["closed"]>=5,"profit":m["net"]>max(0,h["net"]),"costs":stress["net"]>0,"risk":not m["stopped"] and m["drawdown"]<.15,"sharpe":(m["sharpe"] or 0)>1,"profit_factor":(m["profit_factor"] or 0)>1.5,"confidence":all(x is not None and x>0 for x in limits)}
-    status="paper_qualified" if all(checks.values()) else "observing" if n<DAYS and not m["stopped"] else "rejected"
+    status="paper_qualified" if (all(checks.values()) if not record.get("ever_qualified") else checks["risk"] and checks["profit"] and checks["costs"]) else "observing" if n<DAYS and not m["stopped"] else "rejected"
     return {"status":status,"observations":n,"metrics":slim(m),"stress":slim(stress),"hold":slim(h),"checks":checks,"lower_excess":limits,"curve":m["curve"]}
 
 def cycle(root=ROOT,store=STORE,web=WEB):
@@ -180,9 +192,11 @@ def cycle(root=ROOT,store=STORE,web=WEB):
     knowledge=legacy(root)
     records=state["campaigns"]; today=now().date()
     current=records[-1] if records else None
-    if current:
+    if current and not current.get("ever_revoked") and current["assessment"]["status"]!="rejected":
         assessment=assess(days,aligned,current,sum(bool(r["screen"]["candidate"]) for r in records))
         current["assessment"]=assessment
+    if current and current.get("ever_qualified") and current["assessment"]["status"]!="paper_qualified":
+        current["ever_revoked"]=True; current["assessment"]["status"]="revoked"
     # Start at most one frozen campaign per 90 days, even on failure.
     if not current or (today-date.fromisoformat(current["start"])).days>=DAYS and current["assessment"]["status"]!="paper_qualified":
         result=screen(days,aligned,len(records),advice)
@@ -190,10 +204,8 @@ def cycle(root=ROOT,store=STORE,web=WEB):
         records.append(current)
     # Qualified strategies are still only paper. Reassess daily; a revoked candidate is not silently reinstated.
     if current.get("ever_revoked"): current["assessment"]["status"]="revoked"
-    if current.get("ever_qualified") and current["assessment"]["status"]!="paper_qualified":
-        current["ever_revoked"]=True; current["assessment"]["status"]="revoked"
     if current["assessment"]["status"]=="paper_qualified": current["ever_qualified"]=True
-    report={"version":VERSION,"updated":now().isoformat(),"last_bar":days[-1],"mode":"paper_only","real_orders":False,"capital_real":0,"data_source":"Kraken closed UTC daily OHLC","legacy":knowledge,"advice":advice["source"],"status":current["assessment"]["status"],"current":current,"campaigns":[{"id":r["id"],"start":r["start"],"status":r["assessment"]["status"],"tested":r["screen"]["tested"]} for r in records]}
+    report={"version":VERSION,"updated":now().isoformat(),"last_bar":days[-1],"mode":"paper_only","real_orders":False,"capital_real":0,"paper_budget_usd":1000,"data_source":"Kraken closed UTC daily OHLC","legacy":knowledge,"advice":advice["source"],"status":current["assessment"]["status"],"current":current,"campaigns":[{"id":r["id"],"start":r["start"],"status":r["assessment"]["status"],"tested":r["screen"]["tested"]} for r in records]}
     write(store/"bars.json",data); write(store/"state.json",state); write(web/"status.json",report)
     return report
 
