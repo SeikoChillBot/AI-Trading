@@ -1,0 +1,66 @@
+name: Project Alpha - autonomous paper research
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 6 * * *'
+  push:
+    branches: [main, project-alpha-restart]
+    paths:
+      - 'project_alpha/*.py'
+      - 'docs/alpha/index.html'
+      - '.github/workflows/project-alpha.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'project_alpha/*.py'
+      - 'docs/alpha/index.html'
+      - '.github/workflows/project-alpha.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest project_alpha.test_alpha -v
+      - run: python -m compileall -q project_alpha
+  paper:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    concurrency:
+      group: seiko-trading-lab-serialized
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Synchronize latest main and revalidate
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
+          python -m unittest project_alpha.test_alpha -v
+      - name: Collect market data and run paper research
+        run: |
+          if ! python -m project_alpha.autopilot; then
+            echo "::warning::Alpha paused due to an unavailable or invalid input; prior metrics remain marked stale."
+          fi
+          test -f docs/alpha/status.json
+      - name: Publish Alpha state only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/alpha/status.json
+          if [ -d project_alpha/data ]; then git add project_alpha/data; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Alpha: persist daily paper observations"
+            git push origin HEAD:main
+          fi
