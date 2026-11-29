@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-29T16:14:32.913129+00:00",
+  "generated_at": "2026-11-29T19:05:15.198637+00:00",
   "research_date_utc": "2026-11-29",
-  "review_slot": "2026-11-29T12:00Z",
-  "model_last_called_at": "2026-11-29T13:28:35.970550+00:00",
-  "used_cache": true,
+  "review_slot": "2026-11-29T18:00Z",
+  "model_last_called_at": "2026-11-29T19:05:15.198637+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-11-29T13:28:35.970550+00:00",
+  "last_attempt_at": "2026-11-29T19:05:15.198637+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des statistiques du laboratoire Seiko montre des performances négatives globales sur les robots cryptographiques à court terme après frais, confirmant les difficultés structurelles face aux régimes de baisses observés sur BTCUSD, ETHUSD et SOLUSD. Les historiques montrent que la majorité des règles testées échouent sur les critères de rendement net positif et de résistance aux frais doublés. Aucune stratégie n'est déclarée robuste ni garante de gains futurs. Les données multi-actifs (actions, obligations, matières premières, devises) affichent des comportements plus stables mais sans preuve de surperformance automatique.",
+  "summary": "L'analyse quantitative des robots et des historiques de marché pour les actifs BTCUSD, ETHUSD et SOLUSD met en évidence une performance globale négative sur les périodes testées, avec des drawdowns importants et une sensibilité prononcée aux frais de transaction. Aucun robot n'établit une supériorité robuste et constante par rapport au simple maintien (Hold), confirmant que les règles itératives ou les sur-optimisations historiques ne garantissent en rien un rendement futur. Les observations prospectives sur les 200 observations en paper trading montrent des rendements nets également négatifs pour les trois cryptomonnaies.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,7 +104,19 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [],
+  "strategy_designs": [
+    {
+      "asset": "ETHUSD",
+      "logic": "mean_reversion",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Tester si un filtre de volatilité calme sur une stratégie de retour à la moyenne limite les faux signaux en période de baisse prolongée.",
+      "confirmations": [
+        "quiet_volatility"
+      ]
+    }
+  ],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,

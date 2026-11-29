@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-29T16:14:34.317593+00:00",
+  "generated_at": "2026-11-29T19:05:18.658606+00:00",
   "state": "research_memory_recorded",
-  "recorded_hypotheses": 103,
-  "total_experiment_fingerprints": 103,
-  "new_revisions": 0,
+  "recorded_hypotheses": 104,
+  "total_experiment_fingerprints": 104,
+  "new_revisions": 1,
   "failure_patterns": {
-    "positive_with_double_costs": 100,
-    "positive_average_net": 92,
+    "positive_with_double_costs": 101,
+    "positive_average_net": 93,
     "enough_closed_trades": 73,
-    "drawdown_under_20_pct": 32,
+    "drawdown_under_20_pct": 33,
     "beats_hold_in_most_folds": 28
   },
   "research_agenda": [
     {
       "category": "cost_sensitivity",
-      "failed_historical_checks": 100,
-      "historical_population": 103,
+      "failed_historical_checks": 101,
+      "historical_population": 104,
       "hypothesis_to_falsify": "Tester moins d'ordres et des confirmations de volatilité, mais surveiller une perte de signaux utiles.",
       "experiment": "Comparer les règles simples et composées avec frais normaux/doublés sur des bougies futures.",
       "independent_future_data_required": true,
@@ -24,8 +24,8 @@
     },
     {
       "category": "net_return",
-      "failed_historical_checks": 92,
-      "historical_population": 103,
+      "failed_historical_checks": 93,
+      "historical_population": 104,
       "hypothesis_to_falsify": "Comparer familles de tendance, retour vers moyenne et abstention sans sélectionner sur le contrôle historique.",
       "experiment": "Conserver seulement les améliorations positives après frais sur de nouvelles journées distinctes.",
       "independent_future_data_required": true,
@@ -34,7 +34,7 @@
     {
       "category": "trade_density",
       "failed_historical_checks": 73,
-      "historical_population": 103,
+      "historical_population": 104,
       "hypothesis_to_falsify": "Tester des fenêtres plus courtes et des filtres moins restrictifs sans supposer un meilleur profit.",
       "experiment": "Rejeter les hypothèses dont l'échantillon futur reste insuffisant ou net négatif après frais.",
       "independent_future_data_required": true,
@@ -42,8 +42,8 @@
     },
     {
       "category": "drawdown",
-      "failed_historical_checks": 32,
-      "historical_population": 103,
+      "failed_historical_checks": 33,
+      "historical_population": 104,
       "hypothesis_to_falsify": "Tester des confirmations prudentes et leur coût d'opportunité sans attribuer une cause aux pertes.",
       "experiment": "Rejeter si le drawdown fictif prospectif excède le seuil ou si le gain net se détériore.",
       "independent_future_data_required": true,
@@ -52,7 +52,7 @@
   ],
   "tested_logic_families": {
     "trend_following": 8,
-    "mean_reversion": 17,
+    "mean_reversion": 18,
     "breakout": 24,
     "ema_trend": 14,
     "rsi_reversal": 35,
@@ -60,22 +60,6 @@
   },
   "prospective_observed": 66,
   "recent_lessons": [
-    {
-      "id": "1e8dd12bd35847737f",
-      "asset": "SOLUSD",
-      "logic": "mean_reversion",
-      "confirmations": [
-        "ema_uptrend",
-        "positive_momentum"
-      ],
-      "historical_failure_reasons": [
-        "enough_closed_trades",
-        "positive_average_net",
-        "positive_with_double_costs"
-      ],
-      "historical_revisions": 4,
-      "forward_observed_days": 0
-    },
     {
       "id": "281d70a69492d24a90",
       "asset": "SOLUSD",
@@ -242,6 +226,21 @@
       "historical_failure_reasons": [
         "beats_hold_in_most_folds",
         "enough_closed_trades",
+        "positive_average_net",
+        "positive_with_double_costs"
+      ],
+      "historical_revisions": 1,
+      "forward_observed_days": 0
+    },
+    {
+      "id": "2a5f82983d6475af35",
+      "asset": "ETHUSD",
+      "logic": "mean_reversion",
+      "confirmations": [
+        "quiet_volatility"
+      ],
+      "historical_failure_reasons": [
+        "drawdown_under_20_pct",
         "positive_average_net",
         "positive_with_double_costs"
       ],
