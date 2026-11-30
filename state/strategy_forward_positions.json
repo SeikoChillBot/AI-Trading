@@ -1,38 +1,7 @@
 {
   "schema": 1,
-  "updated_at": "2026-11-30T11:52:07.071094+00:00",
+  "updated_at": "2026-11-30T14:42:36.777378+00:00",
   "tracks": {
-    "7beeb98cce02bd5c04": {
-      "id": "7beeb98cce02bd5c04",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "BTCUSD",
-        "logic": "breakout",
-        "lookback_days": 20,
-        "threshold_pct": 1.0,
-        "max_hold_days": 3,
-        "rationale": "Tester une logique de cassure sur BTC avec filtre de volatilité calme pour observer la résistance aux faux signaux en période de tendance baissière.",
-        "confirmations": [
-          "quiet_volatility"
-        ]
-      },
-      "started_at": "2026-11-09T04:32:00.158218+00:00",
-      "last_t": 1795910400,
-      "observed_days": 21,
-      "closed_trades": 0,
-      "orders": 0,
-      "holding_days": 0,
-      "cash_usd": 20.0,
-      "units": 0.0,
-      "hold_units": 0.00026519894397356193,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 0.0,
-      "status": "observing_paper_only",
-      "value_usd": 20.0,
-      "net_pct": 0.0,
-      "hold_net_pct": -21.21693,
-      "excess_vs_hold_points": 21.21693
-    },
     "ebc664344481f3a621": {
       "id": "ebc664344481f3a621",
       "source": "gemini_structured_hypothesis",
@@ -1128,6 +1097,33 @@
       "net_pct": 0.0,
       "hold_net_pct": -1.2905,
       "excess_vs_hold_points": 1.2905
+    },
+    "6fa692fb932e400902": {
+      "id": "6fa692fb932e400902",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "trend_following",
+        "lookback_days": 40,
+        "threshold_pct": 2.0,
+        "max_hold_days": 7,
+        "rationale": "Tester une logique de suivi de tendance avec une fenêtre plus longue pour limiter la sur-fréquentation des ordres constatée sur les robots de scalping ETHUSD.",
+        "confirmations": [
+          "ema_uptrend"
+        ]
+      },
+      "started_at": "2026-11-30T14:42:36.777378+00:00",
+      "last_t": 1795910400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
     }
   },
   "archived": [
@@ -1418,6 +1414,15 @@
       "net_pct": 0.0,
       "status": "archived_capacity_rotation",
       "archived_at": "2026-11-29T19:05:18.308087+00:00"
+    },
+    {
+      "id": "7beeb98cce02bd5c04",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1795910400,
+      "observed_days": 21,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-30T14:42:36.777378+00:00"
     }
   ],
   "real_orders": false

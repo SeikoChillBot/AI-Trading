@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-30T11:52:06.191302+00:00",
+  "generated_at": "2026-11-30T14:42:32.735288+00:00",
   "research_date_utc": "2026-11-30",
-  "review_slot": "2026-11-30T06:00Z",
-  "model_last_called_at": "2026-11-30T06:17:01.925449+00:00",
-  "used_cache": true,
+  "review_slot": "2026-11-30T12:00Z",
+  "model_last_called_at": "2026-11-30T14:42:32.735288+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-11-30T06:17:01.925449+00:00",
+  "last_attempt_at": "2026-11-30T14:42:32.735288+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse quantitative des robots et des historiques de marché pour les actifs cryptographiques (BTCUSD, ETHUSD, SOLUSD) et les actifs multi-marchés met en évidence des rendements négatifs persistants et une sensibilité marquée aux frais de transaction. Aucun des robots testés ne prouve une rentabilité future garantie, et la majorité des stratégies historiques échouent sur les critères de robustesse (rendement net positif, coûts doublés, nombre de transactions). Les observations de marché montrent des régimes de tendance baissière et une volatilité élevée, tandis que les indicateurs de sentiment (peur et cupidité à 19) restent bas. Les transferts de stablecoins échantillonnés n'indiquent aucune corrélation causale d'accumulation ou de vente. Les robots de détention (hold) servent de témoins passifs immuables. Aucune modification de stratégie ne sera appliquée sans validation prospective rigoureuse sur de nouvelles données indépendantes.",
+  "summary": "L'analyse des robots cryptographiques et des performances historiques de la laboratoire Seiko au 30 novembre 2026 montre un contexte de tendance baissière marquée sur les actifs BTC, ETH et SOL (avec des pertes mensuelles dépassant les 20 % et un indice de peur et d'avidité bas à 19). Les robots basés sur des règles dynamiques (momentum, breakout, RSI reversal) affichent des rendements nets négatifs substantiels sur leurs historiques complets, souvent inférieurs ou comparables aux témoins hold, et subissent des drawdowns élevés aggravés par les frais de transaction. Les tests historiques répétés confirment que la sensibilité aux coûts et la sensibilité aux doubles frais (double_cost_sensitivity) échouent fréquemment sur l'ensemble de la population de stratégies. Aucune stratégie ne prouve une rentabilité future garantie, et la recherche itérative sur les mêmes holdouts présente un risque de surajustement. Par conséquent, les propositions formulées ci-dessous restent des hypothèses docu",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,7 +104,30 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [],
+  "strategy_designs": [
+    {
+      "asset": "BTCUSD",
+      "logic": "volatility_gate",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Évaluer si un filtre de volatilité calme combiné à un horizon court réduit les faux signaux en période de tendance baissière sur BTCUSD, sans prétendre éliminer le risque de perte.",
+      "confirmations": [
+        "quiet_volatility"
+      ]
+    },
+    {
+      "asset": "ETHUSD",
+      "logic": "trend_following",
+      "lookback_days": 40,
+      "threshold_pct": 2.0,
+      "max_hold_days": 7,
+      "rationale": "Tester une logique de suivi de tendance avec une fenêtre plus longue pour limiter la sur-fréquentation des ordres constatée sur les robots de scalping ETHUSD.",
+      "confirmations": [
+        "ema_uptrend"
+      ]
+    }
+  ],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,

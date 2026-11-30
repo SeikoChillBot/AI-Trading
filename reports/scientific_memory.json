@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-30T11:52:07.319283+00:00",
+  "generated_at": "2026-11-30T14:42:37.089386+00:00",
   "state": "research_memory_recorded",
-  "recorded_hypotheses": 104,
-  "total_experiment_fingerprints": 104,
-  "new_revisions": 0,
+  "recorded_hypotheses": 105,
+  "total_experiment_fingerprints": 105,
+  "new_revisions": 1,
   "failure_patterns": {
-    "positive_with_double_costs": 101,
-    "positive_average_net": 93,
-    "enough_closed_trades": 73,
-    "drawdown_under_20_pct": 34,
-    "beats_hold_in_most_folds": 33
+    "positive_with_double_costs": 102,
+    "positive_average_net": 94,
+    "enough_closed_trades": 74,
+    "drawdown_under_20_pct": 35,
+    "beats_hold_in_most_folds": 34
   },
   "research_agenda": [
     {
       "category": "cost_sensitivity",
-      "failed_historical_checks": 101,
-      "historical_population": 104,
+      "failed_historical_checks": 102,
+      "historical_population": 105,
       "hypothesis_to_falsify": "Tester moins d'ordres et des confirmations de volatilité, mais surveiller une perte de signaux utiles.",
       "experiment": "Comparer les règles simples et composées avec frais normaux/doublés sur des bougies futures.",
       "independent_future_data_required": true,
@@ -24,8 +24,8 @@
     },
     {
       "category": "net_return",
-      "failed_historical_checks": 93,
-      "historical_population": 104,
+      "failed_historical_checks": 94,
+      "historical_population": 105,
       "hypothesis_to_falsify": "Comparer familles de tendance, retour vers moyenne et abstention sans sélectionner sur le contrôle historique.",
       "experiment": "Conserver seulement les améliorations positives après frais sur de nouvelles journées distinctes.",
       "independent_future_data_required": true,
@@ -33,8 +33,8 @@
     },
     {
       "category": "trade_density",
-      "failed_historical_checks": 73,
-      "historical_population": 104,
+      "failed_historical_checks": 74,
+      "historical_population": 105,
       "hypothesis_to_falsify": "Tester des fenêtres plus courtes et des filtres moins restrictifs sans supposer un meilleur profit.",
       "experiment": "Rejeter les hypothèses dont l'échantillon futur reste insuffisant ou net négatif après frais.",
       "independent_future_data_required": true,
@@ -42,8 +42,8 @@
     },
     {
       "category": "drawdown",
-      "failed_historical_checks": 34,
-      "historical_population": 104,
+      "failed_historical_checks": 35,
+      "historical_population": 105,
       "hypothesis_to_falsify": "Tester des confirmations prudentes et leur coût d'opportunité sans attribuer une cause aux pertes.",
       "experiment": "Rejeter si le drawdown fictif prospectif excède le seuil ou si le gain net se détériore.",
       "independent_future_data_required": true,
@@ -51,7 +51,7 @@
     }
   ],
   "tested_logic_families": {
-    "trend_following": 8,
+    "trend_following": 9,
     "mean_reversion": 18,
     "breakout": 24,
     "ema_trend": 14,
@@ -60,22 +60,6 @@
   },
   "prospective_observed": 68,
   "recent_lessons": [
-    {
-      "id": "281d70a69492d24a90",
-      "asset": "SOLUSD",
-      "logic": "rsi_reversal",
-      "confirmations": [
-        "ema_uptrend",
-        "rsi_strength"
-      ],
-      "historical_failure_reasons": [
-        "enough_closed_trades",
-        "positive_average_net",
-        "positive_with_double_costs"
-      ],
-      "historical_revisions": 5,
-      "forward_observed_days": 0
-    },
     {
       "id": "9177a497fd9d1264e4",
       "asset": "ETHUSD",
@@ -249,6 +233,23 @@
       ],
       "historical_revisions": 2,
       "forward_observed_days": 1
+    },
+    {
+      "id": "6fa692fb932e400902",
+      "asset": "ETHUSD",
+      "logic": "trend_following",
+      "confirmations": [
+        "ema_uptrend"
+      ],
+      "historical_failure_reasons": [
+        "beats_hold_in_most_folds",
+        "drawdown_under_20_pct",
+        "enough_closed_trades",
+        "positive_average_net",
+        "positive_with_double_costs"
+      ],
+      "historical_revisions": 1,
+      "forward_observed_days": 0
     }
   ],
   "no_causal_attribution": true,
