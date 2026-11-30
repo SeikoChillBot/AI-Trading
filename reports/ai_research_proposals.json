@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-30T15:35:32.870377+00:00",
+  "generated_at": "2026-11-30T18:22:29.627249+00:00",
   "research_date_utc": "2026-11-30",
-  "review_slot": "2026-11-30T12:00Z",
-  "model_last_called_at": "2026-11-30T14:42:32.735288+00:00",
-  "used_cache": true,
+  "review_slot": "2026-11-30T18:00Z",
+  "model_last_called_at": "2026-11-30T18:22:29.627249+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-11-30T14:42:32.735288+00:00",
+  "last_attempt_at": "2026-11-30T18:22:29.627249+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques et des performances historiques de la laboratoire Seiko au 30 novembre 2026 montre un contexte de tendance baissière marquée sur les actifs BTC, ETH et SOL (avec des pertes mensuelles dépassant les 20 % et un indice de peur et d'avidité bas à 19). Les robots basés sur des règles dynamiques (momentum, breakout, RSI reversal) affichent des rendements nets négatifs substantiels sur leurs historiques complets, souvent inférieurs ou comparables aux témoins hold, et subissent des drawdowns élevés aggravés par les frais de transaction. Les tests historiques répétés confirment que la sensibilité aux coûts et la sensibilité aux doubles frais (double_cost_sensitivity) échouent fréquemment sur l'ensemble de la population de stratégies. Aucune stratégie ne prouve une rentabilité future garantie, et la recherche itérative sur les mêmes holdouts présente un risque de surajustement. Par conséquent, les propositions formulées ci-dessous restent des hypothèses docu",
+  "summary": "L'analyse des robots cryptographiques et des indicateurs du laboratoire Seiko au 30 novembre 2026 met en évidence une persistance de performances nettes négatives sur l'ensemble des horizons hors échantillon et des historiques de rejouement. Les robots de momentum et de retour à la moyenne subissent des drawdowns importants (dépassant fréquemment 70 % à 83 %) et peinent à surperformer le simple maintien (hold), plombés par les frais de transaction récurrents et une sensibilité marquée aux coûts doublés. Le sentiment de marché reste bas (Fear & Greed Index à 19), tandis que la volatilité annualisée à 30 jours demeure élevée sur ETH (64.98 %) et SOL (62.45 %), et modérée sur BTC (46.41 %). Les tests répétés sur les mêmes holdouts historiques ne garantissent en aucun cas une rentabilité future, et aucune stratégie ne démontre une robustesse suffisante pour une promotion automatique. Les robots de type 'hold' restent des témoins immuables, affichant des pertes nettes de -28.797 % sur BTC, ",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,7 +111,7 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Évaluer si un filtre de volatilité calme combiné à un horizon court réduit les faux signaux en période de tendance baissière sur BTCUSD, sans prétendre éliminer le risque de perte.",
+      "rationale": "Filtrer les périodes de forte volatilité pour limiter l'exposition lors des phases de repli prononcé sur BTCUSD, en combinant une porte de volatilité et un horizon de détention court.",
       "confirmations": [
         "quiet_volatility"
       ]
@@ -122,9 +122,10 @@
       "lookback_days": 40,
       "threshold_pct": 2.0,
       "max_hold_days": 7,
-      "rationale": "Tester une logique de suivi de tendance avec une fenêtre plus longue pour limiter la sur-fréquentation des ordres constatée sur les robots de scalping ETHUSD.",
+      "rationale": "Rechercher une confirmation de tendance haussière par moyenne mobile exponentielle sur ETHUSD pour éviter les faux signaux de retour à la moyenne en régime de forte volatilité.",
       "confirmations": [
-        "ema_uptrend"
+        "ema_uptrend",
+        "positive_momentum"
       ]
     }
   ],

@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-30T15:35:34.600496+00:00",
+  "generated_at": "2026-11-30T18:22:33.503368+00:00",
   "state": "research_memory_recorded",
-  "recorded_hypotheses": 105,
-  "total_experiment_fingerprints": 105,
-  "new_revisions": 0,
+  "recorded_hypotheses": 106,
+  "total_experiment_fingerprints": 106,
+  "new_revisions": 1,
   "failure_patterns": {
-    "positive_with_double_costs": 102,
-    "positive_average_net": 94,
-    "enough_closed_trades": 74,
-    "drawdown_under_20_pct": 35,
+    "positive_with_double_costs": 103,
+    "positive_average_net": 95,
+    "enough_closed_trades": 75,
+    "drawdown_under_20_pct": 36,
     "beats_hold_in_most_folds": 34
   },
   "research_agenda": [
     {
       "category": "cost_sensitivity",
-      "failed_historical_checks": 102,
-      "historical_population": 105,
+      "failed_historical_checks": 103,
+      "historical_population": 106,
       "hypothesis_to_falsify": "Tester moins d'ordres et des confirmations de volatilité, mais surveiller une perte de signaux utiles.",
       "experiment": "Comparer les règles simples et composées avec frais normaux/doublés sur des bougies futures.",
       "independent_future_data_required": true,
@@ -24,8 +24,8 @@
     },
     {
       "category": "net_return",
-      "failed_historical_checks": 94,
-      "historical_population": 105,
+      "failed_historical_checks": 95,
+      "historical_population": 106,
       "hypothesis_to_falsify": "Comparer familles de tendance, retour vers moyenne et abstention sans sélectionner sur le contrôle historique.",
       "experiment": "Conserver seulement les améliorations positives après frais sur de nouvelles journées distinctes.",
       "independent_future_data_required": true,
@@ -33,8 +33,8 @@
     },
     {
       "category": "trade_density",
-      "failed_historical_checks": 74,
-      "historical_population": 105,
+      "failed_historical_checks": 75,
+      "historical_population": 106,
       "hypothesis_to_falsify": "Tester des fenêtres plus courtes et des filtres moins restrictifs sans supposer un meilleur profit.",
       "experiment": "Rejeter les hypothèses dont l'échantillon futur reste insuffisant ou net négatif après frais.",
       "independent_future_data_required": true,
@@ -42,8 +42,8 @@
     },
     {
       "category": "drawdown",
-      "failed_historical_checks": 35,
-      "historical_population": 105,
+      "failed_historical_checks": 36,
+      "historical_population": 106,
       "hypothesis_to_falsify": "Tester des confirmations prudentes et leur coût d'opportunité sans attribuer une cause aux pertes.",
       "experiment": "Rejeter si le drawdown fictif prospectif excède le seuil ou si le gain net se détériore.",
       "independent_future_data_required": true,
@@ -51,7 +51,7 @@
     }
   ],
   "tested_logic_families": {
-    "trend_following": 9,
+    "trend_following": 10,
     "mean_reversion": 18,
     "breakout": 24,
     "ema_trend": 14,
@@ -60,22 +60,6 @@
   },
   "prospective_observed": 68,
   "recent_lessons": [
-    {
-      "id": "9177a497fd9d1264e4",
-      "asset": "ETHUSD",
-      "logic": "mean_reversion",
-      "confirmations": [
-        "rsi_oversold"
-      ],
-      "historical_failure_reasons": [
-        "beats_hold_in_most_folds",
-        "drawdown_under_20_pct",
-        "positive_average_net",
-        "positive_with_double_costs"
-      ],
-      "historical_revisions": 5,
-      "forward_observed_days": 4
-    },
     {
       "id": "36ad577697e1957d16",
       "asset": "ETHUSD",
@@ -243,6 +227,23 @@
       ],
       "historical_failure_reasons": [
         "beats_hold_in_most_folds",
+        "drawdown_under_20_pct",
+        "enough_closed_trades",
+        "positive_average_net",
+        "positive_with_double_costs"
+      ],
+      "historical_revisions": 1,
+      "forward_observed_days": 0
+    },
+    {
+      "id": "0fdf072ab45e1fe9a3",
+      "asset": "ETHUSD",
+      "logic": "trend_following",
+      "confirmations": [
+        "ema_uptrend",
+        "positive_momentum"
+      ],
+      "historical_failure_reasons": [
         "drawdown_under_20_pct",
         "enough_closed_trades",
         "positive_average_net",
