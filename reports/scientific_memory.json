@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-29T21:48:20.926188+00:00",
+  "generated_at": "2026-11-30T00:37:01.080328+00:00",
   "state": "research_memory_recorded",
   "recorded_hypotheses": 104,
   "total_experiment_fingerprints": 104,
-  "new_revisions": 0,
+  "new_revisions": 80,
   "failure_patterns": {
     "positive_with_double_costs": 101,
     "positive_average_net": 93,
     "enough_closed_trades": 73,
-    "drawdown_under_20_pct": 33,
-    "beats_hold_in_most_folds": 28
+    "drawdown_under_20_pct": 34,
+    "beats_hold_in_most_folds": 33
   },
   "research_agenda": [
     {
@@ -42,7 +42,7 @@
     },
     {
       "category": "drawdown",
-      "failed_historical_checks": 33,
+      "failed_historical_checks": 34,
       "historical_population": 104,
       "hypothesis_to_falsify": "Tester des confirmations prudentes et leur coût d'opportunité sans attribuer une cause aux pertes.",
       "experiment": "Rejeter si le drawdown fictif prospectif excède le seuil ou si le gain net se détériore.",
@@ -58,7 +58,7 @@
     "rsi_reversal": 35,
     "volatility_gate": 5
   },
-  "prospective_observed": 66,
+  "prospective_observed": 68,
   "recent_lessons": [
     {
       "id": "281d70a69492d24a90",
@@ -73,7 +73,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 4,
+      "historical_revisions": 5,
       "forward_observed_days": 0
     },
     {
@@ -89,8 +89,8 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 4,
-      "forward_observed_days": 3
+      "historical_revisions": 5,
+      "forward_observed_days": 4
     },
     {
       "id": "36ad577697e1957d16",
@@ -105,8 +105,8 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 4,
-      "forward_observed_days": 3
+      "historical_revisions": 5,
+      "forward_observed_days": 4
     },
     {
       "id": "600dbf985c90dedf49",
@@ -121,8 +121,8 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 4,
-      "forward_observed_days": 3
+      "historical_revisions": 5,
+      "forward_observed_days": 4
     },
     {
       "id": "c97262c9fe9a97c7ec",
@@ -136,8 +136,8 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 3,
-      "forward_observed_days": 2
+      "historical_revisions": 4,
+      "forward_observed_days": 3
     },
     {
       "id": "baff541f2f05f70208",
@@ -147,12 +147,13 @@
         "active_volatility"
       ],
       "historical_failure_reasons": [
+        "beats_hold_in_most_folds",
         "drawdown_under_20_pct",
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 3,
-      "forward_observed_days": 2
+      "historical_revisions": 4,
+      "forward_observed_days": 3
     },
     {
       "id": "706819724610e5f68d",
@@ -165,8 +166,8 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 3,
-      "forward_observed_days": 2
+      "historical_revisions": 4,
+      "forward_observed_days": 3
     },
     {
       "id": "390113302cee905a25",
@@ -180,8 +181,8 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 2,
-      "forward_observed_days": 1
+      "historical_revisions": 3,
+      "forward_observed_days": 2
     },
     {
       "id": "a02b916ab00a94ea53",
@@ -196,8 +197,8 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 2,
-      "forward_observed_days": 1
+      "historical_revisions": 3,
+      "forward_observed_days": 2
     },
     {
       "id": "b6a2ba1654a75bee91",
@@ -212,8 +213,8 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 2,
-      "forward_observed_days": 1
+      "historical_revisions": 3,
+      "forward_observed_days": 2
     },
     {
       "id": "b5783915ffbdfa4918",
@@ -225,12 +226,13 @@
       ],
       "historical_failure_reasons": [
         "beats_hold_in_most_folds",
+        "drawdown_under_20_pct",
         "enough_closed_trades",
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
-      "forward_observed_days": 0
+      "historical_revisions": 2,
+      "forward_observed_days": 1
     },
     {
       "id": "2a5f82983d6475af35",
@@ -240,12 +242,13 @@
         "quiet_volatility"
       ],
       "historical_failure_reasons": [
+        "beats_hold_in_most_folds",
         "drawdown_under_20_pct",
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
-      "forward_observed_days": 0
+      "historical_revisions": 2,
+      "forward_observed_days": 1
     }
   ],
   "no_causal_attribution": true,
