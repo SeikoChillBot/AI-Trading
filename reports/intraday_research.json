@@ -1,52 +1,52 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-30T14:42:31.824978+00:00",
+  "generated_at": "2026-11-30T15:35:31.965942+00:00",
   "type": "kraken_1h_intraday_research",
   "source": "Kraken public 60m OHLC, only closed candles",
   "status": "available",
   "assets": {
     "BTCUSD": {
-      "last_closed_hour_utc": "2026-11-30T13:00:00+00:00",
+      "last_closed_hour_utc": "2026-11-30T14:00:00+00:00",
       "historical_study": {
         "folds": [
           {
-            "test_started": 1795183200,
-            "test_ended": 1795611600,
+            "test_started": 1795186800,
+            "test_ended": 1795615200,
             "parameter": {
               "kind": "trend",
               "period": 8,
               "threshold": 0.008
             },
             "net_return_pct": -0.20933,
-            "excess_vs_hold_points": 7.60704,
+            "excess_vs_hold_points": 7.21374,
             "double_cost_return_pct": -3.73855,
             "max_drawdown_pct": 4.38415,
             "closed_trades": 2
           },
           {
-            "test_started": 1795615200,
-            "test_ended": 1796043600,
+            "test_started": 1795618800,
+            "test_ended": 1796047200,
             "parameter": {
               "kind": "trend",
               "period": 8,
               "threshold": 0.008
             },
             "net_return_pct": -4.41448,
-            "excess_vs_hold_points": -4.49212,
+            "excess_vs_hold_points": -4.11483,
             "double_cost_return_pct": -7.79498,
             "max_drawdown_pct": 6.09772,
             "closed_trades": 2
           }
         ],
         "avg_net_return_pct": -2.3119,
-        "avg_excess_vs_hold": 1.55746,
+        "avg_excess_vs_hold": 1.54945,
         "max_drawdown_pct": 6.09772,
         "proven_profitable": false
       },
       "paper_forward": {
         "version": 8,
         "status": "forward_hourly_observations",
-        "observations": 219,
+        "observations": 220,
         "capital_usd": 19.08392,
         "net_return_pct": -4.5804,
         "max_drawdown_pct": 7.5343,
@@ -56,97 +56,97 @@
       "paper_only": true
     },
     "ETHUSD": {
-      "last_closed_hour_utc": "2026-11-30T13:00:00+00:00",
+      "last_closed_hour_utc": "2026-11-30T14:00:00+00:00",
       "historical_study": {
         "folds": [
           {
-            "test_started": 1795183200,
-            "test_ended": 1795611600,
+            "test_started": 1795186800,
+            "test_ended": 1795615200,
             "parameter": {
               "kind": "trend",
               "period": 24,
               "threshold": 0.008
             },
             "net_return_pct": 1.79465,
-            "excess_vs_hold_points": 10.46526,
+            "excess_vs_hold_points": 9.07831,
             "double_cost_return_pct": -0.0216,
             "max_drawdown_pct": 5.53905,
             "closed_trades": 1
           },
           {
-            "test_started": 1795615200,
-            "test_ended": 1796043600,
+            "test_started": 1795618800,
+            "test_ended": 1796047200,
             "parameter": {
               "kind": "trend",
-              "period": 24,
+              "period": 8,
               "threshold": 0.008
             },
-            "net_return_pct": -6.05084,
-            "excess_vs_hold_points": -4.69718,
-            "double_cost_return_pct": -9.37347,
-            "max_drawdown_pct": 7.73935,
-            "closed_trades": 1
+            "net_return_pct": -8.53445,
+            "excess_vs_hold_points": -6.39445,
+            "double_cost_return_pct": -13.34348,
+            "max_drawdown_pct": 10.17833,
+            "closed_trades": 3
           }
         ],
-        "avg_net_return_pct": -2.1281,
-        "avg_excess_vs_hold": 2.88404,
-        "max_drawdown_pct": 7.73935,
+        "avg_net_return_pct": -3.3699,
+        "avg_excess_vs_hold": 1.34193,
+        "max_drawdown_pct": 10.17833,
         "proven_profitable": false
       },
       "paper_forward": {
         "version": 8,
         "status": "forward_hourly_observations",
-        "observations": 219,
-        "capital_usd": 19.15,
-        "net_return_pct": -4.25,
+        "observations": 220,
+        "capital_usd": 19.16357,
+        "net_return_pct": -4.18215,
         "max_drawdown_pct": 10.5645,
-        "closed_trades": 2,
+        "closed_trades": 3,
         "created_at": "2026-11-21T11:46:32.990714+00:00"
       },
       "paper_only": true
     },
     "SOLUSD": {
-      "last_closed_hour_utc": "2026-11-30T13:00:00+00:00",
+      "last_closed_hour_utc": "2026-11-30T14:00:00+00:00",
       "historical_study": {
         "folds": [
           {
-            "test_started": 1795183200,
-            "test_ended": 1795611600,
+            "test_started": 1795186800,
+            "test_ended": 1795615200,
             "parameter": {
               "kind": "trend",
               "period": 24,
               "threshold": 0.004
             },
             "net_return_pct": -1.79605,
-            "excess_vs_hold_points": 6.1884,
+            "excess_vs_hold_points": 5.05086,
             "double_cost_return_pct": -5.26916,
             "max_drawdown_pct": 6.18058,
             "closed_trades": 2
           },
           {
-            "test_started": 1795615200,
-            "test_ended": 1796043600,
+            "test_started": 1795618800,
+            "test_ended": 1796047200,
             "parameter": {
               "kind": "trend",
-              "period": 16,
-              "threshold": 0.008
+              "period": 24,
+              "threshold": 0.004
             },
-            "net_return_pct": -3.04688,
-            "excess_vs_hold_points": -6.79209,
-            "double_cost_return_pct": -6.47575,
-            "max_drawdown_pct": 6.90922,
-            "closed_trades": 2
+            "net_return_pct": -4.9901,
+            "excess_vs_hold_points": -8.22567,
+            "double_cost_return_pct": -9.98549,
+            "max_drawdown_pct": 8.76208,
+            "closed_trades": 3
           }
         ],
-        "avg_net_return_pct": -2.42146,
-        "avg_excess_vs_hold": -0.30185,
-        "max_drawdown_pct": 6.90922,
+        "avg_net_return_pct": -3.39308,
+        "avg_excess_vs_hold": -1.5874,
+        "max_drawdown_pct": 8.76208,
         "proven_profitable": false
       },
       "paper_forward": {
         "version": 8,
         "status": "forward_hourly_observations",
-        "observations": 219,
+        "observations": 220,
         "capital_usd": 19.17505,
         "net_return_pct": -4.12475,
         "max_drawdown_pct": 8.9486,
