@@ -115,22 +115,39 @@ def bench(spec,family):
 def slim(m): return {k:v for k,v in m.items() if k not in ("returns","curve")}
 
 def advisory(root):
-    # Reuse the existing free Gemini workflow rather than spend additional quota.
+    # A cached response is admissible only while its original model call is fresh.
+    # No new API call; only compile bounded inspiration, never execute model text.
     try:
         p=read(root/"reports"/"ai_research_proposals.json",{})
-        t=datetime.fromisoformat(p["generated_at"].replace("Z","+00:00"))
-        if p.get("source")!="gemini_generate_content" or p.get("used_cache") is not False or not timedelta(0)<=now()-t<=timedelta(hours=12):
+        t=datetime.fromisoformat(p["model_last_called_at"].replace("Z","+00:00"))
+        generated=datetime.fromisoformat(p["generated_at"].replace("Z","+00:00"))
+        current=now()
+        if (p.get("source")!="gemini_generate_content"
+                or p.get("state")!="model_reflection_completed"
+                or p.get("provider")!="gemini"
+                or type(p.get("used_cache")) is not bool
+                or not t<=generated<=current
+                or not timedelta(0)<=current-t<=timedelta(hours=12)):
             raise ValueError("no fresh Gemini evidence")
         ideas=[]
-        for x in p.get("strategy_designs",[]):
+        designs=p.get("strategy_designs",[])
+        tasks=p.get("research_tasks",[])
+        if not isinstance(designs,list) or not isinstance(tasks,list):
+            raise ValueError("invalid proposal containers")
+        candidates=designs[:2]+[x.get("strategy") for x in tasks[:2] if isinstance(x,dict)]
+        for x in candidates:
             if not isinstance(x,dict): continue
-            f={"trend_following":"trend","ema_trend":"trend","breakout":"breakout","momentum":"momentum","mean_reversion":"mean_reversion"}.get(x.get("logic"))
-            a=str(x.get("asset","")).replace("USD","")
+            f={"trend_following":"trend","ema_trend":"trend","breakout":"breakout","mean_reversion":"mean_reversion"}.get(x.get("logic"))
+            a={"BTCUSD":"BTC","ETHUSD":"ETH","SOLUSD":"SOL"}.get(x.get("asset"))
             n=x.get("lookback_days")
-            if f and a in ASSETS and type(n) is int and 20<=n<=180:
+            if f and a and type(n) is int and n in (10,20,40):
                 ideas.append({"family":f,"assets":[a],"lookback":n})
-        return {"source":"gemini_inspiration_local_compilation" if ideas else "gemini_no_compatible_idea","timestamp":p["generated_at"],"ideas":ideas[:3],"note":"Local rule compilation; thresholds, exits and confirmations are not direct Gemini execution."}
-    except (ValueError,KeyError,TypeError,OSError):
+        ideas=list({digest(x):x for x in ideas}.values())[:3]
+        return {"source":"gemini_inspiration_local_compilation" if ideas else "gemini_no_compatible_idea",
+                "timestamp":p["model_last_called_at"],"report_timestamp":p["generated_at"],
+                "used_cache":p["used_cache"],"ideas":ideas,
+                "note":"Local rule compilation only; thresholds, exits and confirmations are not direct Gemini execution."}
+    except (ValueError,KeyError,TypeError,OSError,AttributeError):
         return {"source":"quantitative_fallback","ideas":[]}
 
 def grid(campaign,advice):
