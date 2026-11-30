@@ -1,5 +1,9 @@
 import unittest
-from datetime import date,timedelta
+import json
+from datetime import date,timedelta,datetime,timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from project_alpha import autopilot as a
 
 def fixture(n=700):
@@ -44,5 +48,56 @@ class AlphaTest(unittest.TestCase):
         d,x=fixture(); r=a.screen(d,x,0,{"ideas":[]})
         self.assertEqual(r["tested"],39)
         self.assertIn(r["reason"],("no_positive_stress_in_every_fold","historical_gate_rejected","frozen_for_future_only"))
+
+
+    def test_advisory_cached_provenance(self):
+        fixed=datetime(2026,11,30,14,tzinfo=timezone.utc)
+        proposal={"source":"gemini_generate_content","provider":"gemini",
+                  "state":"model_reflection_completed","used_cache":True,
+                  "generated_at":"2026-11-30T12:00:00+00:00",
+                  "model_last_called_at":"2026-11-30T08:00:00+00:00",
+                  "strategy_designs":[{"asset":"ETHUSD","logic":"mean_reversion","lookback_days":20}],
+                  "research_tasks":[{"strategy":{"asset":"ETHUSD","logic":"mean_reversion","lookback_days":20}},
+                                    {"strategy":{"asset":"BTCUSD","logic":"breakout","lookback_days":10}}]}
+        with TemporaryDirectory() as tmp, patch.object(a,"now",return_value=fixed):
+            root=Path(tmp); path=root/"reports"/"ai_research_proposals.json"
+            path.parent.mkdir()
+            path.write_text(json.dumps(proposal))
+            result=a.advisory(root)
+            self.assertEqual(result["source"],"gemini_inspiration_local_compilation")
+            self.assertTrue(result["used_cache"])
+            self.assertEqual(result["timestamp"],proposal["model_last_called_at"])
+            self.assertEqual(len(result["ideas"]),2)
+            self.assertIn({"family":"breakout","assets":["BTC"],"lookback":10},result["ideas"])
+            # Republishing an old response must not make it fresh.
+            proposal["model_last_called_at"]="2026-11-29T22:00:00+00:00"
+            path.write_text(json.dumps(proposal))
+            self.assertEqual(a.advisory(root)["source"],"quantitative_fallback")
+            # A report written after the current time or before its call is invalid.
+            proposal["model_last_called_at"]="2026-11-30T13:00:00+00:00"
+            path.write_text(json.dumps(proposal))
+            self.assertEqual(a.advisory(root)["source"],"quantitative_fallback")
+            proposal["generated_at"]="2026-11-30T15:00:00+00:00"
+            path.write_text(json.dumps(proposal))
+            self.assertEqual(a.advisory(root)["source"],"quantitative_fallback")
+
+    def test_advisory_rejects_untrusted_provenance(self):
+        fixed=datetime(2026,11,30,14,tzinfo=timezone.utc)
+        p={"source":"quantitative_auto_fallback","provider":"gemini",
+           "state":"model_reflection_completed","used_cache":False,
+           "generated_at":"2026-11-30T12:00:00+00:00",
+           "model_last_called_at":"2026-11-30T12:00:00+00:00",
+           "strategy_designs":[{"asset":"BTCUSD","logic":"breakout","lookback_days":20}]}
+        with TemporaryDirectory() as tmp, patch.object(a,"now",return_value=fixed):
+            root=Path(tmp); path=root/"reports"/"ai_research_proposals.json"
+            path.parent.mkdir()
+            path.write_text(json.dumps(p))
+            self.assertEqual(a.advisory(root)["source"],"quantitative_fallback")
+            p["source"]="gemini_generate_content"
+            p["strategy_designs"]=[{"asset":"BTCUSD","logic":"exec","lookback_days":20},
+                                   {"asset":"BTCUSD","logic":"breakout","lookback_days":999}]
+            path.write_text(json.dumps(p))
+            self.assertEqual(a.advisory(root)["source"],"gemini_no_compatible_idea")
+            self.assertEqual(a.advisory(root)["ideas"],[])
 
 if __name__=="__main__": unittest.main()
