@@ -3,6 +3,10 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '27 6 * * *'
+  workflow_run:
+    workflows: ['Seiko research — guarded automatic analysis']
+    types: [completed]
+    branches: [main]
   push:
     branches: [main, project-alpha-restart]
     paths:
@@ -19,6 +23,7 @@ permissions:
   contents: read
 jobs:
   test:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -49,7 +54,30 @@ jobs:
           git checkout -B main origin/main
           python -m unittest project_alpha.test_alpha -v
       - name: Collect market data and run paper research
+        env:
+          ALPHA_TRIGGER: ${{ github.event_name }}
         run: |
+          # On scheduled/recovery events skip a day already published successfully.
+          # Manual dispatch and code pushes deliberately rerun the cycle.
+          if [ "$ALPHA_TRIGGER" = "workflow_run" ] || [ "$ALPHA_TRIGGER" = "schedule" ]; then
+            if python - <<'PY'
+          import json, sys
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          try:
+              r=json.loads(Path("docs/alpha/status.json").read_text())
+              yesterday=(datetime.now(timezone.utc).date()-timedelta(days=1)).isoformat()
+              fresh=(r.get("mode")=="paper_only" and r.get("real_orders") is False
+                     and r.get("last_bar")==yesterday and r.get("status") not in (None,"data_unavailable"))
+          except (ValueError,OSError,AttributeError):
+              fresh=False
+          sys.exit(0 if fresh else 1)
+          PY
+            then
+              echo "Alpha already published the latest closed UTC day; no duplicate cycle."
+              exit 0
+            fi
+          fi
           if ! python -m project_alpha.autopilot; then
             echo "::warning::Alpha paused due to an unavailable or invalid input; prior metrics remain marked stale."
           fi
