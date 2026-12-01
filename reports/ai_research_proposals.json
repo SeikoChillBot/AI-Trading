@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-30T23:53:31.697866+00:00",
-  "research_date_utc": "2026-11-30",
-  "review_slot": "2026-11-30T18:00Z",
-  "model_last_called_at": "2026-11-30T18:22:29.627249+00:00",
-  "used_cache": true,
-  "last_http_status": null,
-  "error_type": null,
-  "error_code": null,
+  "generated_at": "2026-12-01T02:43:29.503249+00:00",
+  "research_date_utc": "2026-12-01",
+  "review_slot": "2026-12-01T00:00Z",
+  "model_last_called_at": null,
+  "used_cache": false,
+  "last_http_status": 503,
+  "error_type": "HTTPError",
+  "error_code": "UNAVAILABLE",
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-11-30T18:22:29.627249+00:00",
-  "source": "gemini_generate_content",
-  "state": "model_reflection_completed",
+  "last_attempt_at": "2026-12-01T02:43:29.503249+00:00",
+  "source": "deterministic_fallback",
+  "state": "model_reflection_failed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques et des indicateurs du laboratoire Seiko au 30 novembre 2026 met en évidence une persistance de performances nettes négatives sur l'ensemble des horizons hors échantillon et des historiques de rejouement. Les robots de momentum et de retour à la moyenne subissent des drawdowns importants (dépassant fréquemment 70 % à 83 %) et peinent à surperformer le simple maintien (hold), plombés par les frais de transaction récurrents et une sensibilité marquée aux coûts doublés. Le sentiment de marché reste bas (Fear & Greed Index à 19), tandis que la volatilité annualisée à 30 jours demeure élevée sur ETH (64.98 %) et SOL (62.45 %), et modérée sur BTC (46.41 %). Les tests répétés sur les mêmes holdouts historiques ne garantissent en aucun cas une rentabilité future, et aucune stratégie ne démontre une robustesse suffisante pour une promotion automatique. Les robots de type 'hold' restent des témoins immuables, affichant des pertes nettes de -28.797 % sur BTC, ",
+  "summary": "Analyse Gemini indisponible (HTTPError, HTTP 503). Repli sur les tests statistiques.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -22,12 +22,12 @@
         "asset": "BTCUSD",
         "folds": 8,
         "positive_oos_folds": 2,
-        "beats_hold_folds": 6,
+        "beats_hold_folds": 4,
         "positive_double_cost_folds": 2,
         "closed_trades": 9,
-        "avg_net_return_pct": -3.3739,
-        "avg_excess_vs_hold_points": 4.4135,
-        "avg_net_return_double_cost_pct": -5.8465,
+        "avg_net_return_pct": -3.1848,
+        "avg_excess_vs_hold_points": 4.7947,
+        "avg_net_return_double_cost_pct": -5.6646,
         "worst_drawdown_pct": 16.6905,
         "latest_research_parameters": {
           "window": 40,
@@ -37,7 +37,7 @@
           "six_or_more_oos_folds": true,
           "twenty_or_more_closed_trades": false,
           "positive_average_net_return": false,
-          "beats_hold_in_most_folds": true,
+          "beats_hold_in_most_folds": false,
           "positive_average_with_double_costs": false,
           "drawdown_below_20_pct": true
         },
@@ -49,12 +49,12 @@
         "folds": 8,
         "positive_oos_folds": 4,
         "beats_hold_folds": 6,
-        "positive_double_cost_folds": 3,
+        "positive_double_cost_folds": 4,
         "closed_trades": 7,
-        "avg_net_return_pct": 1.3856,
-        "avg_excess_vs_hold_points": 9.1435,
-        "avg_net_return_double_cost_pct": -1.0509,
-        "worst_drawdown_pct": 18.8267,
+        "avg_net_return_pct": 0.7009,
+        "avg_excess_vs_hold_points": 8.9285,
+        "avg_net_return_double_cost_pct": -1.719,
+        "worst_drawdown_pct": 19.6035,
         "latest_research_parameters": {
           "window": 40,
           "buffer": 0.005
@@ -76,10 +76,10 @@
         "positive_oos_folds": 2,
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 1,
-        "closed_trades": 13,
-        "avg_net_return_pct": -4.6053,
-        "avg_excess_vs_hold_points": 1.7651,
-        "avg_net_return_double_cost_pct": -7.7942,
+        "closed_trades": 12,
+        "avg_net_return_pct": -4.5427,
+        "avg_excess_vs_hold_points": 2.2327,
+        "avg_net_return_double_cost_pct": -7.5382,
         "worst_drawdown_pct": 22.1522,
         "latest_research_parameters": {
           "window": 10,
@@ -100,35 +100,53 @@
     "eligible_for_automatic_promotion": false,
     "risk_note": "Repeated research on the same holdouts can overfit. Further untouched data and prospective validation are required."
   },
-  "experiments": [],
-  "bot_adjustments": [],
-  "scenario_proposals": [],
-  "desk_notes": [],
-  "strategy_designs": [
+  "experiments": [
     {
       "asset": "BTCUSD",
-      "logic": "volatility_gate",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Filtrer les périodes de forte volatilité pour limiter l'exposition lors des phases de repli prononcé sur BTCUSD, en combinant une porte de volatilité et un horizon de détention court.",
-      "confirmations": [
-        "quiet_volatility"
+      "title": "Contrôler la robustesse historique de BTCUSD",
+      "hypothesis": "Les paramètres actuels peuvent être sensibles aux frais et au régime de marché.",
+      "experiment": "Comparer le témoin Hold, les frais actuels et doublés, puis attendre des données prospectives jamais utilisées pour choisir les seuils.",
+      "rejection_rule": "Rejeter si la performance nette ou la résistance aux frais ne s'améliore pas hors échantillon.",
+      "evidence_state": "non_validated",
+      "blocking_checks": [
+        "twenty_or_more_closed_trades",
+        "positive_average_net_return",
+        "beats_hold_in_most_folds",
+        "positive_average_with_double_costs"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "trend_following",
-      "lookback_days": 40,
-      "threshold_pct": 2.0,
-      "max_hold_days": 7,
-      "rationale": "Rechercher une confirmation de tendance haussière par moyenne mobile exponentielle sur ETHUSD pour éviter les faux signaux de retour à la moyenne en régime de forte volatilité.",
-      "confirmations": [
-        "ema_uptrend",
-        "positive_momentum"
+      "title": "Contrôler la robustesse historique de ETHUSD",
+      "hypothesis": "Les paramètres actuels peuvent être sensibles aux frais et au régime de marché.",
+      "experiment": "Comparer le témoin Hold, les frais actuels et doublés, puis attendre des données prospectives jamais utilisées pour choisir les seuils.",
+      "rejection_rule": "Rejeter si la performance nette ou la résistance aux frais ne s'améliore pas hors échantillon.",
+      "evidence_state": "non_validated",
+      "blocking_checks": [
+        "twenty_or_more_closed_trades",
+        "positive_average_with_double_costs"
+      ]
+    },
+    {
+      "asset": "SOLUSD",
+      "title": "Contrôler la robustesse historique de SOLUSD",
+      "hypothesis": "Les paramètres actuels peuvent être sensibles aux frais et au régime de marché.",
+      "experiment": "Comparer le témoin Hold, les frais actuels et doublés, puis attendre des données prospectives jamais utilisées pour choisir les seuils.",
+      "rejection_rule": "Rejeter si la performance nette ou la résistance aux frais ne s'améliore pas hors échantillon.",
+      "evidence_state": "non_validated",
+      "blocking_checks": [
+        "twenty_or_more_closed_trades",
+        "positive_average_net_return",
+        "beats_hold_in_most_folds",
+        "positive_average_with_double_costs",
+        "drawdown_below_20_pct"
       ]
     }
   ],
+  "bot_adjustments": [],
+  "scenario_proposals": [],
+  "desk_notes": [],
+  "strategy_designs": [],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
