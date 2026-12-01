@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-01T05:33:26.826052+00:00",
+  "generated_at": "2026-12-01T06:56:57.650996+00:00",
   "research_date_utc": "2026-12-01",
-  "review_slot": "2026-12-01T00:00Z",
-  "model_last_called_at": "2026-12-01T05:33:26.826052+00:00",
+  "review_slot": "2026-12-01T06:00Z",
+  "model_last_called_at": "2026-12-01T06:56:57.650996+00:00",
   "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
-  "attempts_in_slot": 2,
-  "last_attempt_at": "2026-12-01T05:33:26.826052+00:00",
+  "attempts_in_slot": 1,
+  "last_attempt_at": "2026-12-01T06:56:57.650996+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des robots et des historiques des laboratoires Seiko au 1er décembre 2026. L'examen des performances hors échantillon (OOS) et des tests forward paper (234 observations) met en évidence des rendements nets négatifs persistants pour les robots crypto actifs sur BTCUSD (-4.81%), ETHUSD (-6.24%) et SOLUSD (-4.59%). Historiquement, les vérifications sur les folds montrent des échecs récurrents sur les critères de rentabilité nette moyenne et de résistance aux frais doublés, malgré quelques cas isolés de surperformance face au Hold. La sensibilité aux frais et le nombre insuffisant de trades viables caractérisent la majorité des stratégies testées. Les robots de type 'hold' restent des témoins immuables non rentables sur cette période baissière marquée par un indice de peur et de cupidité bas (12). Les ajustements de robots proposés ci-dessous et les nouveaux designs de stratégie reposent exclusivement sur des hypothèses falsifiables nécessitant des données prospectives iné",
+  "summary": "L'analyse des statistiques horodatées et des robots du laboratoire Seiko montre des performances globales négatives sur les crypto-monnaies observées (BTCUSD, ETHUSD, SOLUSD) tant sur l'historique que sur les périodes OOS, avec des drawdowns importants et une sensibilité prononcée aux frais. Les robots de type momentum, RSI et breakout affichent des rendements nets fortement négatifs (entre -66% et -83%). Aucun robot n'établit une supériorité robuste et constante par rapport à la simple détention (Hold) sur les critères de validation rigoureux, et la sensibilité aux coûts de doublement des frais reste un obstacle majeur. Les données macroéconomiques et les flux de stablecoins ne permettent pas de valider de corrélation causale directe.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,18 +111,18 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Tester si un filtre de volatilité calme réduit l'exposition aux faux signaux directionnels dans un marché baissier de faible liquidité.",
+      "rationale": "Filtrer les entrées lorsque la volatilité est faible pour éviter les faux signaux de breakout constatés dans les régimes de baisse récents.",
       "confirmations": [
         "quiet_volatility"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "rsi_reversal",
+      "logic": "mean_reversion",
       "lookback_days": 10,
-      "threshold_pct": 0.5,
+      "threshold_pct": 2.0,
       "max_hold_days": 1,
-      "rationale": "Évaluer si un retournement RSI à court terme sur seuil strict améliore la résilience nette après frais par rapport aux historiques déficitaires.",
+      "rationale": "Tester un rebond à court terme sur ETHUSD lors de conditions de survente confirmées par un RSI court.",
       "confirmations": [
         "rsi_oversold"
       ]
