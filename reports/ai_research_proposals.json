@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-01T15:19:45.089104+00:00",
+  "generated_at": "2026-12-01T18:05:32.537282+00:00",
   "research_date_utc": "2026-12-01",
-  "review_slot": "2026-12-01T12:00Z",
-  "model_last_called_at": "2026-12-01T12:34:04.478360+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-01T18:00Z",
+  "model_last_called_at": "2026-12-01T18:05:32.537282+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-01T12:34:04.478360+00:00",
+  "last_attempt_at": "2026-12-01T18:05:32.537282+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des statistiques horodatées des robots de laboratoire Seiko et des données macroéconomiques / de marché du 1 décembre 2026 montre des rendements historiques globalement négatifs pour les stratégies actives sur les actifs crypto (BTC, ETH, SOL), tant en replay OOS qu'en paper trading prospectif. Les robots de détention (hold) et les approches complexes font face à des drawdowns significatifs, souvent pénalisés par les frais de transaction et une sensibilité marquée aux coûts (double_costs). Les données ne permettent pas de valider de performance robuste future, et aucun robot n'est promu automatiquement.",
+  "summary": "Analyse du laboratoire Seiko au 2026-12-01. Les robots de trading (momentum, reversion, breakout, scalp) sur les actifs crypto affichent des pertes nettes importantes et des drawdowns élevés (souvent supérieurs à 70-80 %), tandis que les positions témoins 'hold' enregistrent des baisses modérées mais réelles (BTCUSD -26.5%, ETHUSD -29.6%, SOLUSD -29.2%). Les tests hors échantillon (OOS) et forward paper confirment la difficulté des approches actives à battre le simple maintien sur ces fenêtres, les rendements nets restant négatifs après frais. Aucune stratégie ne prouve une robustesse statistique universelle ou une supériorité prospective garantie face aux coûts de transaction et à la sensibilité aux frais doublés.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,7 +104,31 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [],
+  "strategy_designs": [
+    {
+      "asset": "BTCUSD",
+      "logic": "volatility_gate",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Filtrer les entrées lorsque la volatilité est trop agressive pour limiter les faux signaux en période de baisse prolongée.",
+      "confirmations": [
+        "quiet_volatility"
+      ]
+    },
+    {
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
+      "threshold_pct": 0.5,
+      "max_hold_days": 1,
+      "rationale": "Chercher de micro-rebonds de courte durée sur RSI survendu combiné à un momentum positif récent sur Ethereum après frais.",
+      "confirmations": [
+        "positive_momentum",
+        "rsi_oversold"
+      ]
+    }
+  ],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
