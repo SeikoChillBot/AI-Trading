@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-02T05:51:45.488190+00:00",
+  "generated_at": "2026-12-02T08:41:50.193960+00:00",
   "research_date_utc": "2026-12-02",
-  "review_slot": "2026-12-02T00:00Z",
-  "model_last_called_at": "2026-12-02T02:31:39.151540+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-02T06:00Z",
+  "model_last_called_at": "2026-12-02T08:41:50.193960+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-02T02:31:39.151540+00:00",
+  "last_attempt_at": "2026-12-02T08:41:50.193960+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots de la laboratoire Seiko montre une absence de rentabilité avérée après frais pour l'ensemble des stratégies historiques et de paper trading prospectif sur les actifs BTCUSD, ETHUSD et SOLUSD. Les historiques indiquent des performances nettes négatives (par exemple, BTCUSD affiche une moyenne OOS nette de -4.34 % et un paper trading de -6.13 %), confirmant la fragilité des approches de momentum, de retour à la moyenne ou de cassure. Les critères de recherche (nombre de trades suffisants, rendement net positif, résistance au doublement des frais et contrôle des drawdowns) échouent majoritairement sur les échantillons passés. Aucune stratégie ne surpasse durablement le témoin Hold de manière robuste. Les hypothèses formulées reposent sur des tests prospectifs non validés et les données de marché à court terme ne prouvent aucune corrélation causale.",
+  "summary": "L'analyse quantitative critique du laboratoire Seiko montre des performances globales négatives sur les robots de cryptomonnaies évalués pour la période, avec des rendements nets historiques et OOS souvent déficitaires après frais. Les robots de type 'hold' affichent des pertes inévitables sur un marché globalement baissier à 30 jours, tandis que les stratégies actives (momentum, inversion, breakout) subissent des drawdowns importants et des pertes nettes accrues par les frais de transaction. Les tests répétés sur les mêmes échantillons historiques confirment l'absence de robustesse et la sensibilité marquée aux coûts de doublement. Aucune stratégie ne peut être qualifiée de rentable de manière prospective sans données indépendantes futures. Les expérimentations futures nécessitent des contrôles rigoureux sans généraliser les échantillons.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,19 +111,20 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Tester si un filtre de volatilité calme réduit l'exposition aux faux signaux en régime de tendance baissière sur BTCUSD, tout en maîtrisant les coûts.",
+      "rationale": "Filtrer les entrées sur BTCUSD lors de phases de faible volatilité historique pour réduire l'exposition aux faux signaux en période de tendance baissière.",
       "confirmations": [
         "quiet_volatility"
       ]
     },
     {
-      "asset": "SOLUSD",
+      "asset": "ETHUSD",
       "logic": "rsi_reversal",
-      "lookback_days": 10,
-      "threshold_pct": 0.5,
-      "max_hold_days": 1,
-      "rationale": "Explorer un retournement de RSI à court terme sur SOLUSD avec un seuil strict pour limiter la fréquence des transactions et mesurer la résilience après frais.",
+      "lookback_days": 40,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Identifier des rebonds potentiels sur ETHUSD en combinant une condition de survente du RSI et une volatilité calme, en limitant la période de détention pour minimiser les coûts de transaction.",
       "confirmations": [
+        "quiet_volatility",
         "rsi_oversold"
       ]
     }
