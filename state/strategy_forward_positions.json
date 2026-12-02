@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-02T05:21:35.266788+00:00",
+  "updated_at": "2026-12-02T05:51:46.340564+00:00",
   "tracks": {
     "dd2ef841f8862ed011": {
       "id": "dd2ef841f8862ed011",
@@ -192,6 +192,34 @@
       "net_pct": 0.0,
       "hold_net_pct": -14.51259,
       "excess_vs_hold_points": 14.51259
+    },
+    "12c1c9c99f9f162130": {
+      "id": "12c1c9c99f9f162130",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 40,
+        "threshold_pct": 0.5,
+        "max_hold_days": 3,
+        "rationale": "Chercher un rebond de survente sur ETHUSD combiné à une volatilité active, en évitant les sur-optimisations sur les mêmes fenêtres historiques.",
+        "confirmations": [
+          "active_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-02T05:21:35.266788+00:00",
+      "last_t": 1796083200,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
     },
     "a38410b37f30168a44": {
       "id": "a38410b37f30168a44",
@@ -1082,34 +1110,6 @@
         ]
       },
       "started_at": "2026-12-02T02:31:42.772102+00:00",
-      "last_t": 1796083200,
-      "observed_days": 0,
-      "closed_trades": 0,
-      "orders": 0,
-      "holding_days": 0,
-      "cash_usd": 20.0,
-      "units": 0.0,
-      "hold_units": null,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 0.0,
-      "status": "awaiting_new_daily_candle"
-    },
-    "12c1c9c99f9f162130": {
-      "id": "12c1c9c99f9f162130",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "ETHUSD",
-        "logic": "rsi_reversal",
-        "lookback_days": 40,
-        "threshold_pct": 0.5,
-        "max_hold_days": 3,
-        "rationale": "Chercher un rebond de survente sur ETHUSD combiné à une volatilité active, en évitant les sur-optimisations sur les mêmes fenêtres historiques.",
-        "confirmations": [
-          "active_volatility",
-          "rsi_oversold"
-        ]
-      },
-      "started_at": "2026-12-02T05:21:35.266788+00:00",
       "last_t": 1796083200,
       "observed_days": 0,
       "closed_trades": 0,

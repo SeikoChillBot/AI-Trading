@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-02T05:21:35.266788+00:00",
+  "generated_at": "2026-12-02T05:51:46.340564+00:00",
   "tracked": 36,
   "archived_trials": 36,
   "capacity_limit": 36,
   "deferred_hypotheses": 35,
-  "protected_immature_tracks": 35,
+  "protected_immature_tracks": 36,
   "robots_modified": false,
   "real_orders": false,
   "trials": [
@@ -109,6 +109,23 @@
       "inactive_vs_hold": true,
       "max_drawdown_pct": 0.0,
       "status": "observing_paper_only",
+      "sufficient_evidence": false
+    },
+    {
+      "id": "12c1c9c99f9f162130",
+      "source": "gemini_structured_hypothesis",
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
+      "observed_days": 0,
+      "closed_trades": 0,
+      "net_pct": null,
+      "excess_vs_hold_points": null,
+      "hold_net_pct": null,
+      "excess_vs_cash_points": null,
+      "orders": 0,
+      "inactive_vs_hold": true,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle",
       "sufficient_evidence": false
     },
     {
@@ -603,34 +620,8 @@
       "max_drawdown_pct": 0.0,
       "status": "awaiting_new_daily_candle",
       "sufficient_evidence": false
-    },
-    {
-      "id": "12c1c9c99f9f162130",
-      "source": "gemini_structured_hypothesis",
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "observed_days": 0,
-      "closed_trades": 0,
-      "net_pct": null,
-      "excess_vs_hold_points": null,
-      "hold_net_pct": null,
-      "excess_vs_cash_points": null,
-      "orders": 0,
-      "inactive_vs_hold": true,
-      "max_drawdown_pct": 0.0,
-      "status": "awaiting_new_daily_candle",
-      "sufficient_evidence": false
     }
   ],
-  "events": [
-    {
-      "id": "12c1c9c99f9f162130",
-      "status": "forward_paper_registered"
-    },
-    {
-      "id": "e00a58e368c731d64a",
-      "status": "archived_capacity_rotation"
-    }
-  ],
+  "events": [],
   "warning": "Forward paper fills are modeled after daily candle closure, not real executable orders; no profitability proven."
 }
