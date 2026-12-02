@@ -4,9 +4,9 @@ Statut : **model_reflection_completed**. Données historiques uniquement. Aucune
 
 ## Faits mesurés
 
-- BTCUSD : -3.18 % rendement net moyen, 4.79 points face au Hold, -5.66 % avec frais doublés, 9 trades clôturés, drawdown maximal 16.69 % sur 8 fenêtres ; blocages : twenty_or_more_closed_trades, positive_average_net_return, beats_hold_in_most_folds, positive_average_with_double_costs.
-- ETHUSD : 0.70 % rendement net moyen, 8.93 points face au Hold, -1.72 % avec frais doublés, 7 trades clôturés, drawdown maximal 19.60 % sur 8 fenêtres ; blocages : twenty_or_more_closed_trades, positive_average_with_double_costs.
-- SOLUSD : -4.54 % rendement net moyen, 2.23 points face au Hold, -7.54 % avec frais doublés, 12 trades clôturés, drawdown maximal 22.15 % sur 8 fenêtres ; blocages : twenty_or_more_closed_trades, positive_average_net_return, beats_hold_in_most_folds, positive_average_with_double_costs, drawdown_below_20_pct.
+- BTCUSD : -3.36 % rendement net moyen, 4.62 points face au Hold, -5.82 % avec frais doublés, 9 trades clôturés, drawdown maximal 16.69 % sur 8 fenêtres ; blocages : twenty_or_more_closed_trades, positive_average_net_return, beats_hold_in_most_folds, positive_average_with_double_costs.
+- ETHUSD : 0.46 % rendement net moyen, 9.25 points face au Hold, -1.95 % avec frais doublés, 7 trades clôturés, drawdown maximal 18.83 % sur 8 fenêtres ; blocages : twenty_or_more_closed_trades, beats_hold_in_most_folds, positive_average_with_double_costs.
+- SOLUSD : -5.16 % rendement net moyen, 1.98 points face au Hold, -8.11 % avec frais doublés, 12 trades clôturés, drawdown maximal 24.25 % sur 8 fenêtres ; blocages : twenty_or_more_closed_trades, positive_average_net_return, positive_average_with_double_costs, drawdown_below_20_pct.
 
 ## Pistes d'expériences
 

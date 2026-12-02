@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-01T23:41:57.418256+00:00",
-  "research_date_utc": "2026-12-01",
-  "review_slot": "2026-12-01T18:00Z",
-  "model_last_called_at": "2026-12-01T18:05:32.537282+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-02T02:31:39.151540+00:00",
+  "research_date_utc": "2026-12-02",
+  "review_slot": "2026-12-02T00:00Z",
+  "model_last_called_at": "2026-12-02T02:31:39.151540+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-01T18:05:32.537282+00:00",
+  "last_attempt_at": "2026-12-02T02:31:39.151540+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse du laboratoire Seiko au 2026-12-01. Les robots de trading (momentum, reversion, breakout, scalp) sur les actifs crypto affichent des pertes nettes importantes et des drawdowns élevés (souvent supérieurs à 70-80 %), tandis que les positions témoins 'hold' enregistrent des baisses modérées mais réelles (BTCUSD -26.5%, ETHUSD -29.6%, SOLUSD -29.2%). Les tests hors échantillon (OOS) et forward paper confirment la difficulté des approches actives à battre le simple maintien sur ces fenêtres, les rendements nets restant négatifs après frais. Aucune stratégie ne prouve une robustesse statistique universelle ou une supériorité prospective garantie face aux coûts de transaction et à la sensibilité aux frais doublés.",
+  "summary": "L'analyse des robots de la laboratoire Seiko montre une absence de rentabilité avérée après frais pour l'ensemble des stratégies historiques et de paper trading prospectif sur les actifs BTCUSD, ETHUSD et SOLUSD. Les historiques indiquent des performances nettes négatives (par exemple, BTCUSD affiche une moyenne OOS nette de -4.34 % et un paper trading de -6.13 %), confirmant la fragilité des approches de momentum, de retour à la moyenne ou de cassure. Les critères de recherche (nombre de trades suffisants, rendement net positif, résistance au doublement des frais et contrôle des drawdowns) échouent majoritairement sur les échantillons passés. Aucune stratégie ne surpasse durablement le témoin Hold de manière robuste. Les hypothèses formulées reposent sur des tests prospectifs non validés et les données de marché à court terme ne prouvent aucune corrélation causale.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -25,9 +25,9 @@
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 2,
         "closed_trades": 9,
-        "avg_net_return_pct": -3.1848,
-        "avg_excess_vs_hold_points": 4.7947,
-        "avg_net_return_double_cost_pct": -5.6646,
+        "avg_net_return_pct": -3.362,
+        "avg_excess_vs_hold_points": 4.6151,
+        "avg_net_return_double_cost_pct": -5.8226,
         "worst_drawdown_pct": 16.6905,
         "latest_research_parameters": {
           "window": 40,
@@ -48,13 +48,13 @@
         "asset": "ETHUSD",
         "folds": 8,
         "positive_oos_folds": 4,
-        "beats_hold_folds": 6,
-        "positive_double_cost_folds": 4,
+        "beats_hold_folds": 4,
+        "positive_double_cost_folds": 3,
         "closed_trades": 7,
-        "avg_net_return_pct": 0.7009,
-        "avg_excess_vs_hold_points": 8.9285,
-        "avg_net_return_double_cost_pct": -1.719,
-        "worst_drawdown_pct": 19.6035,
+        "avg_net_return_pct": 0.4568,
+        "avg_excess_vs_hold_points": 9.2465,
+        "avg_net_return_double_cost_pct": -1.9454,
+        "worst_drawdown_pct": 18.8267,
         "latest_research_parameters": {
           "window": 40,
           "buffer": 0.005
@@ -63,7 +63,7 @@
           "six_or_more_oos_folds": true,
           "twenty_or_more_closed_trades": false,
           "positive_average_net_return": true,
-          "beats_hold_in_most_folds": true,
+          "beats_hold_in_most_folds": false,
           "positive_average_with_double_costs": false,
           "drawdown_below_20_pct": true
         },
@@ -73,14 +73,14 @@
       {
         "asset": "SOLUSD",
         "folds": 8,
-        "positive_oos_folds": 2,
-        "beats_hold_folds": 4,
+        "positive_oos_folds": 1,
+        "beats_hold_folds": 5,
         "positive_double_cost_folds": 1,
         "closed_trades": 12,
-        "avg_net_return_pct": -4.5427,
-        "avg_excess_vs_hold_points": 2.2327,
-        "avg_net_return_double_cost_pct": -7.5382,
-        "worst_drawdown_pct": 22.1522,
+        "avg_net_return_pct": -5.156,
+        "avg_excess_vs_hold_points": 1.9804,
+        "avg_net_return_double_cost_pct": -8.1142,
+        "worst_drawdown_pct": 24.25,
         "latest_research_parameters": {
           "window": 10,
           "buffer": 0.02
@@ -89,7 +89,7 @@
           "six_or_more_oos_folds": true,
           "twenty_or_more_closed_trades": false,
           "positive_average_net_return": false,
-          "beats_hold_in_most_folds": false,
+          "beats_hold_in_most_folds": true,
           "positive_average_with_double_costs": false,
           "drawdown_below_20_pct": false
         },
@@ -111,20 +111,19 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées lorsque la volatilité est trop agressive pour limiter les faux signaux en période de baisse prolongée.",
+      "rationale": "Tester si un filtre de volatilité calme réduit l'exposition aux faux signaux en régime de tendance baissière sur BTCUSD, tout en maîtrisant les coûts.",
       "confirmations": [
         "quiet_volatility"
       ]
     },
     {
-      "asset": "ETHUSD",
+      "asset": "SOLUSD",
       "logic": "rsi_reversal",
       "lookback_days": 10,
       "threshold_pct": 0.5,
       "max_hold_days": 1,
-      "rationale": "Chercher de micro-rebonds de courte durée sur RSI survendu combiné à un momentum positif récent sur Ethereum après frais.",
+      "rationale": "Explorer un retournement de RSI à court terme sur SOLUSD avec un seuil strict pour limiter la fréquence des transactions et mesurer la résilience après frais.",
       "confirmations": [
-        "positive_momentum",
         "rsi_oversold"
       ]
     }
