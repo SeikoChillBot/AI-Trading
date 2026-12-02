@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-02T11:27:30.193313+00:00",
+  "generated_at": "2026-12-02T14:19:04.035119+00:00",
   "total_hypotheses": 80,
   "gemini_hypotheses": 43,
   "gemini_narratives_compiled_locally": 0,
@@ -11,47 +11,18 @@
   "director_hypotheses": 3,
   "local_adversarial_controls": 0,
   "tested_historically": 80,
-  "events": [],
-  "recent_ideas": [
+  "events": [
     {
-      "id": "c97262c9fe9a97c7ec",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "BTCUSD",
-        "logic": "trend_following",
-        "lookback_days": 40,
-        "threshold_pct": 2.0,
-        "max_hold_days": 7,
-        "rationale": "Exploiter une logique de suivi de tendance sur une fenêtre plus longue pour limiter le bruit à court terme sur Bitcoin.",
-        "confirmations": [
-          "ema_uptrend"
-        ]
-      },
-      "status": "historical_exploration_only",
-      "result": {
-        "evidence_kind": "exploratory_historical_replay_not_blind_oos",
-        "source": "Kraken closed daily OHLC snapshot; modeled fills at next open",
-        "model_has_seen_related_history": true,
-        "asset": "BTCUSD",
-        "average_net_pct": -4.3815,
-        "average_excess_vs_hold_points": 1.9873,
-        "average_double_cost_net_pct": -9.2608,
-        "max_drawdown_pct": 13.64964,
-        "closed_trades": 17,
-        "folds_beating_hold": 3,
-        "checks": {
-          "enough_closed_trades": false,
-          "positive_average_net": false,
-          "positive_with_double_costs": false,
-          "beats_hold_in_most_folds": false,
-          "drawdown_under_20_pct": true
-        },
-        "all_historical_checks_pass": false,
-        "qualified_for_live_trading": false,
-        "qualified_for_robot_promotion": false,
-        "next_step": "Prospective unseen paper data and execution-quality audit required"
-      }
+      "id": "773bbb595aa60986f7",
+      "status": "hypothesis_archived",
+      "source": "gemini_structured_hypothesis"
     },
+    {
+      "id": "773bbb595aa60986f7",
+      "status": "exploratory_replay_completed"
+    }
+  ],
+  "recent_ideas": [
     {
       "id": "baff541f2f05f70208",
       "source": "gemini_structured_hypothesis",
@@ -475,6 +446,45 @@
           "positive_with_double_costs": false,
           "beats_hold_in_most_folds": false,
           "drawdown_under_20_pct": true
+        },
+        "all_historical_checks_pass": false,
+        "qualified_for_live_trading": false,
+        "qualified_for_robot_promotion": false,
+        "next_step": "Prospective unseen paper data and execution-quality audit required"
+      }
+    },
+    {
+      "id": "773bbb595aa60986f7",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 40,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Explorer un rebond RSI couplé à une condition de survente sur ETHUSD pour évaluer la résistance nette après frais dans un contexte de forte volatilité.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "status": "historical_exploration_only",
+      "result": {
+        "evidence_kind": "exploratory_historical_replay_not_blind_oos",
+        "source": "Kraken closed daily OHLC snapshot; modeled fills at next open",
+        "model_has_seen_related_history": true,
+        "asset": "ETHUSD",
+        "average_net_pct": -6.3746,
+        "average_excess_vs_hold_points": 1.3695,
+        "average_double_cost_net_pct": -12.5678,
+        "max_drawdown_pct": 35.81066,
+        "closed_trades": 24,
+        "folds_beating_hold": 4,
+        "checks": {
+          "enough_closed_trades": true,
+          "positive_average_net": false,
+          "positive_with_double_costs": false,
+          "beats_hold_in_most_folds": true,
+          "drawdown_under_20_pct": false
         },
         "all_historical_checks_pass": false,
         "qualified_for_live_trading": false,

@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-02T11:27:30.069341+00:00",
+  "generated_at": "2026-12-02T14:19:00.874379+00:00",
   "research_date_utc": "2026-12-02",
-  "review_slot": "2026-12-02T06:00Z",
-  "model_last_called_at": "2026-12-02T08:41:50.193960+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-02T12:00Z",
+  "model_last_called_at": "2026-12-02T14:19:00.874379+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-02T08:41:50.193960+00:00",
+  "last_attempt_at": "2026-12-02T14:19:00.874379+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse quantitative critique du laboratoire Seiko montre des performances globales négatives sur les robots de cryptomonnaies évalués pour la période, avec des rendements nets historiques et OOS souvent déficitaires après frais. Les robots de type 'hold' affichent des pertes inévitables sur un marché globalement baissier à 30 jours, tandis que les stratégies actives (momentum, inversion, breakout) subissent des drawdowns importants et des pertes nettes accrues par les frais de transaction. Les tests répétés sur les mêmes échantillons historiques confirment l'absence de robustesse et la sensibilité marquée aux coûts de doublement. Aucune stratégie ne peut être qualifiée de rentable de manière prospective sans données indépendantes futures. Les expérimentations futures nécessitent des contrôles rigoureux sans généraliser les échantillons.",
+  "summary": "L'analyse des robots cryptographiques et des multiples tests historiques du laboratoire Seiko montre un constat persistant : la grande majorité des stratégies testées (momentum, retour à la moyenne, breakout, rsi_reversal) subissent des rendements nets négatifs sur leurs historiques respectifs, aggravés par les coûts de transaction et les drawdowns élevés. L'actif ETHUSD affiche de légers retours positifs historiques dans certaines configurations de repli, mais sans robustesse face au doublement des frais. Les robots hold témoins confirment également des performances négatives sur les 30 derniers jours (ex. BTCUSD -27.74 %, ETHUSD -30.24 %, SOLUSD -30.18 %) dans un climat de marché marqué par un indice de peur et de cupidité très bas (12). Aucune preuve de rentabilité future n'est établie.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,7 +111,7 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées sur BTCUSD lors de phases de faible volatilité historique pour réduire l'exposition aux faux signaux en période de tendance baissière.",
+      "rationale": "Tester une porte de volatilité sur BTCUSD pour filtrer les périodes de bruit excessif et limiter les faux signaux en régime de tendance baissière.",
       "confirmations": [
         "quiet_volatility"
       ]
@@ -122,9 +122,8 @@
       "lookback_days": 40,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Identifier des rebonds potentiels sur ETHUSD en combinant une condition de survente du RSI et une volatilité calme, en limitant la période de détention pour minimiser les coûts de transaction.",
+      "rationale": "Explorer un rebond RSI couplé à une condition de survente sur ETHUSD pour évaluer la résistance nette après frais dans un contexte de forte volatilité.",
       "confirmations": [
-        "quiet_volatility",
         "rsi_oversold"
       ]
     }
