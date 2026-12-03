@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-03T01:37:10.065901+00:00",
+  "generated_at": "2026-12-03T04:27:05.699830+00:00",
   "tracked": 36,
   "archived_trials": 41,
   "capacity_limit": 36,
   "deferred_hypotheses": 34,
-  "protected_immature_tracks": 32,
+  "protected_immature_tracks": 36,
   "robots_modified": false,
   "real_orders": false,
   "trials": [
@@ -24,6 +24,40 @@
       "inactive_vs_hold": true,
       "max_drawdown_pct": 0.0,
       "status": "observing_paper_only",
+      "sufficient_evidence": false
+    },
+    {
+      "id": "c2636589d11e0bd051",
+      "source": "gemini_structured_hypothesis",
+      "asset": "SOLUSD",
+      "logic": "trend_following",
+      "observed_days": 0,
+      "closed_trades": 0,
+      "net_pct": null,
+      "excess_vs_hold_points": null,
+      "hold_net_pct": null,
+      "excess_vs_cash_points": null,
+      "orders": 0,
+      "inactive_vs_hold": true,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle",
+      "sufficient_evidence": false
+    },
+    {
+      "id": "c2181ff9192e69c719",
+      "source": "gemini_structured_hypothesis",
+      "asset": "ETHUSD",
+      "logic": "trend_following",
+      "observed_days": 0,
+      "closed_trades": 0,
+      "net_pct": null,
+      "excess_vs_hold_points": null,
+      "hold_net_pct": null,
+      "excess_vs_cash_points": null,
+      "orders": 0,
+      "inactive_vs_hold": true,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle",
       "sufficient_evidence": false
     },
     {
@@ -554,23 +588,6 @@
       "sufficient_evidence": false
     },
     {
-      "id": "ee0a54777b421d20b0",
-      "source": "gemini_structured_hypothesis",
-      "asset": "SOLUSD",
-      "logic": "rsi_reversal",
-      "observed_days": 0,
-      "closed_trades": 0,
-      "net_pct": null,
-      "excess_vs_hold_points": null,
-      "hold_net_pct": null,
-      "excess_vs_cash_points": null,
-      "orders": 0,
-      "inactive_vs_hold": true,
-      "max_drawdown_pct": 0.0,
-      "status": "awaiting_new_daily_candle",
-      "sufficient_evidence": false
-    },
-    {
       "id": "0ca5b6bf8e7772cfaa",
       "source": "gemini_structured_hypothesis",
       "asset": "ETHUSD",
@@ -588,27 +605,10 @@
       "sufficient_evidence": false
     },
     {
-      "id": "c2181ff9192e69c719",
-      "source": "gemini_structured_hypothesis",
-      "asset": "ETHUSD",
-      "logic": "trend_following",
-      "observed_days": 0,
-      "closed_trades": 0,
-      "net_pct": null,
-      "excess_vs_hold_points": null,
-      "hold_net_pct": null,
-      "excess_vs_cash_points": null,
-      "orders": 0,
-      "inactive_vs_hold": true,
-      "max_drawdown_pct": 0.0,
-      "status": "awaiting_new_daily_candle",
-      "sufficient_evidence": false
-    },
-    {
-      "id": "c2636589d11e0bd051",
+      "id": "ee0a54777b421d20b0",
       "source": "gemini_structured_hypothesis",
       "asset": "SOLUSD",
-      "logic": "trend_following",
+      "logic": "rsi_reversal",
       "observed_days": 0,
       "closed_trades": 0,
       "net_pct": null,
@@ -622,39 +622,6 @@
       "sufficient_evidence": false
     }
   ],
-  "events": [
-    {
-      "id": "ee0a54777b421d20b0",
-      "status": "forward_paper_registered"
-    },
-    {
-      "id": "0ca5b6bf8e7772cfaa",
-      "status": "forward_paper_registered"
-    },
-    {
-      "id": "c2181ff9192e69c719",
-      "status": "forward_paper_registered"
-    },
-    {
-      "id": "c2636589d11e0bd051",
-      "status": "forward_paper_registered"
-    },
-    {
-      "id": "413b170a6a6a2c4ec2",
-      "status": "archived_capacity_rotation"
-    },
-    {
-      "id": "df778607f3ebd40009",
-      "status": "archived_capacity_rotation"
-    },
-    {
-      "id": "15e7dd6e622025250a",
-      "status": "archived_capacity_rotation"
-    },
-    {
-      "id": "1255643f6b319557ba",
-      "status": "archived_capacity_rotation"
-    }
-  ],
+  "events": [],
   "warning": "Forward paper fills are modeled after daily candle closure, not real executable orders; no profitability proven."
 }
