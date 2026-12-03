@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-03T10:27:51.553157+00:00",
+  "generated_at": "2026-12-03T13:19:20.163085+00:00",
   "research_date_utc": "2026-12-03",
-  "review_slot": "2026-12-03T06:00Z",
-  "model_last_called_at": "2026-12-03T07:12:44.828170+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-03T12:00Z",
+  "model_last_called_at": "2026-12-03T13:19:20.163085+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-03T07:12:44.828170+00:00",
+  "last_attempt_at": "2026-12-03T13:19:20.163085+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots de la laboratoire Seiko montre des performances nettes négatives généralisées sur les actifs crypto (BTCUSD, ETHUSD, SOLUSD), avec des rendements historiques et OOS souvent déficitaires face au simple achat-conservation (Hold). Les robots de momentum et de scalping affichent des drawdowns importants (souvent supérieurs à 70-80 %) et des nombres de transactions élevés qui pénalisent la performance nette après frais. Les robots 'hold' sur la crypto affichent des pertes nettes de l'ordre de -31 % à -35 %, tandis que les indices multi-actifs traditionnels montrent des variations plus modérées (ex: VNQ +1.9 %, AAPL -0.1 %). Les tests de stratégies alternatives et les régressions historiques confirment la sensibilité aux coûts de transaction et l'absence de robustesse statistique prédictive. Aucune promesse de rendement ni garantie future ne peut être établie à partir de ces observations historiques.",
+  "summary": "Analyse quantitative critique du laboratoire Seiko au 3 décembre 2026. L'examen des 36 robots indique des rendements nets historiques négatifs généralisés, en particulier pour les stratégies de momentum et de rupture (breakout) sur BTC, ETH et SOL, qui accusent des drawdowns dépassant 70 % à 84 %. Les robots de type 'hold' restent des témoins stables mais affichent également des pertes sensibles sur la période récente (-36% à -38%). Les historiques montrent que la majorité des configurations échouent aux critères de robustesse face aux doubles coûts de transaction et au maintien d'une espérance positive sur des plis hors échantillon (OOS). La macroéconomie est marquée par un indice de peur et d'avidité très bas (13) et des variations baissières sur 30 jours pour les cryptomonnaies principales. Aucune stratégie n'a prouvé sa rentabilité future, et l'augmentation des frais sans modification de signal ne change pas la sélectivité.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -107,24 +107,24 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "volatility_gate",
+      "logic": "trend_following",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées lorsque la volatilité est calme pour limiter l'impact des faux signaux en période de baisse tendancielle.",
+      "rationale": "Tester si un filtre combinant une volatilité calme et une moyenne mobile exponentielle sur 20 jours améliore la résilience face aux faux signaux en régime de tendance baissière.",
       "confirmations": [
+        "ema_uptrend",
         "quiet_volatility"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "rsi_reversal",
+      "logic": "mean_reversion",
       "lookback_days": 10,
       "threshold_pct": 2.0,
       "max_hold_days": 1,
-      "rationale": "Capturer de potentielles réactions de survente à court terme sur ETHUSD sous contrainte de volatilité active.",
+      "rationale": "Examiner si une stratégie de retour à la moyenne ultra-courte couplée à un RSI survendu permet de capturer des rebonds techniques sur Ethereum sans encourir de drawdowns excessifs.",
       "confirmations": [
-        "active_volatility",
         "rsi_oversold"
       ]
     }
