@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-03T04:27:04.638484+00:00",
+  "generated_at": "2026-12-03T07:12:44.828170+00:00",
   "research_date_utc": "2026-12-03",
-  "review_slot": "2026-12-03T00:00Z",
-  "model_last_called_at": "2026-12-03T01:37:06.172902+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-03T06:00Z",
+  "model_last_called_at": "2026-12-03T07:12:44.828170+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-03T01:37:06.172902+00:00",
+  "last_attempt_at": "2026-12-03T07:12:44.828170+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des données du laboratoire Seiko au 3 décembre 2026. Les robots crypto affichent des performances historiques négatives généralisées (rendements nets de -27.88% à -83.20% sur les périodes d'évaluation et de faux échantillons), confirmant la fragilité des stratégies de momentum, breakout et mean_reversion après déduction des frais. Les indicateurs de macro-sentiment signalent un niveau de peur extrême (Fear & Greed à 13), tandis que les actifs multi-actifs (AAPL, SPY, GLD, etc.) présentent des drawdowns plus modérés mais des rendements également neutres ou négatifs. Aucun robot n'est prouvé rentable pour l'avenir, et la répétition des recherches sur les mêmes holdouts présente un risque avéré de surajustement.",
+  "summary": "L'analyse des robots de la laboratoire Seiko montre des performances nettes négatives généralisées sur les actifs crypto (BTCUSD, ETHUSD, SOLUSD), avec des rendements historiques et OOS souvent déficitaires face au simple achat-conservation (Hold). Les robots de momentum et de scalping affichent des drawdowns importants (souvent supérieurs à 70-80 %) et des nombres de transactions élevés qui pénalisent la performance nette après frais. Les robots 'hold' sur la crypto affichent des pertes nettes de l'ordre de -31 % à -35 %, tandis que les indices multi-actifs traditionnels montrent des variations plus modérées (ex: VNQ +1.9 %, AAPL -0.1 %). Les tests de stratégies alternatives et les régressions historiques confirment la sensibilité aux coûts de transaction et l'absence de robustesse statistique prédictive. Aucune promesse de rendement ni garantie future ne peut être établie à partir de ces observations historiques.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -106,24 +106,25 @@
   "desk_notes": [],
   "strategy_designs": [
     {
-      "asset": "ETHUSD",
+      "asset": "BTCUSD",
       "logic": "volatility_gate",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les périodes de forte volatilité pour limiter l'exposition d'ETHUSD en régime baissier, en évaluant l'impact d'un seuil de volatilité calme sur le drawdown.",
+      "rationale": "Filtrer les entrées lorsque la volatilité est calme pour limiter l'impact des faux signaux en période de baisse tendancielle.",
       "confirmations": [
         "quiet_volatility"
       ]
     },
     {
-      "asset": "SOLUSD",
+      "asset": "ETHUSD",
       "logic": "rsi_reversal",
       "lookback_days": 10,
-      "threshold_pct": 1.0,
+      "threshold_pct": 2.0,
       "max_hold_days": 1,
-      "rationale": "Tester un rebond de courte durée sur SOLUSD uniquement lorsque le RSI indique une condition de survente en période de correction de marché.",
+      "rationale": "Capturer de potentielles réactions de survente à court terme sur ETHUSD sous contrainte de volatilité active.",
       "confirmations": [
+        "active_volatility",
         "rsi_oversold"
       ]
     }
