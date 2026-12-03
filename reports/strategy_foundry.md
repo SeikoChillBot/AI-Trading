@@ -1,6 +1,6 @@
 # AIT — Atelier autonome de stratégies
 
-Bilan du 2026-12-02T22:41:52.808477+00:00. Simulation et recherche seulement.
+Bilan du 2026-12-03T01:37:08.973249+00:00. Simulation et recherche seulement.
 
 Hypothèses conservées : 80 ; proposées par Gemini : 43 ; rejouées sur l'histoire : 80.
 
@@ -8,26 +8,26 @@ Les stratégies sont définies par un langage de règles borné ; aucun code IA 
 Les replay historiques ne sont PAS une preuve hors échantillon vierge : Gemini a pu voir les mêmes cours.
 Les 36 robots et leurs témoins ne sont jamais modifiés par cet atelier.
 
-- baff541f2f05f70208 ETHUSD / mean_reversion / 20 j / 1.0% : moyenne historique -13.7139%, 2/6 fenêtres au-dessus de Hold
+- 773bbb595aa60986f7 ETHUSD / rsi_reversal / 40 j / 1.0% : moyenne historique -3.0783%, 4/6 fenêtres au-dessus de Hold
 
-- 706819724610e5f68d BTCUSD / rsi_reversal / 10 j / 0.5% : moyenne historique -16.6931%, 2/6 fenêtres au-dessus de Hold
+- 0ca5b6bf8e7772cfaa ETHUSD / volatility_gate / 20 j / 1.0% : moyenne historique -5.966%, 3/6 fenêtres au-dessus de Hold
 
-- 390113302cee905a25 BTCUSD / ema_trend / 20 j / 1.0% : moyenne historique -5.4424%, 4/6 fenêtres au-dessus de Hold
+- ee0a54777b421d20b0 SOLUSD / rsi_reversal / 10 j / 1.0% : moyenne historique -20.6906%, 2/6 fenêtres au-dessus de Hold
 
-- a02b916ab00a94ea53 ETHUSD / rsi_reversal / 40 j / 1.0% : moyenne historique -5.5869%, 4/6 fenêtres au-dessus de Hold
+- 06c7731e7925bcb8e0 BTCUSD / volatility_gate / 20 j / 2.0% : moyenne historique 0.0%, 3/6 fenêtres au-dessus de Hold
 
-- b6a2ba1654a75bee91 ETHUSD / rsi_reversal / 40 j / 2.0% : moyenne historique -6.3692%, 4/6 fenêtres au-dessus de Hold
+- 0b2d83c77c53711937 ETHUSD / breakout / 40 j / 1.0% : moyenne historique 0.0%, 3/6 fenêtres au-dessus de Hold
 
-- b5783915ffbdfa4918 ETHUSD / mean_reversion / 20 j / 1.0% : moyenne historique -6.2368%, 3/6 fenêtres au-dessus de Hold
+- 3aff75344981cd247e SOLUSD / rsi_reversal / 40 j / 1.0% : moyenne historique 0.0%, 3/6 fenêtres au-dessus de Hold
 
-- 2a5f82983d6475af35 ETHUSD / mean_reversion / 20 j / 1.0% : moyenne historique -8.0156%, 3/6 fenêtres au-dessus de Hold
+- 19be65b78931d33b32 BTCUSD / ema_trend / 40 j / 2.0% : moyenne historique 0.0%, 3/6 fenêtres au-dessus de Hold
 
-- 6fa692fb932e400902 ETHUSD / trend_following / 40 j / 2.0% : moyenne historique -2.997%, 3/6 fenêtres au-dessus de Hold
+- 1ac01a3b7194417f10 BTCUSD / mean_reversion / 20 j / 1.0% : moyenne historique 0.0%, 3/6 fenêtres au-dessus de Hold
 
-- 0fdf072ab45e1fe9a3 ETHUSD / trend_following / 40 j / 2.0% : moyenne historique -5.7506%, 3/6 fenêtres au-dessus de Hold
+- 2896a2f3a90d41a2ab ETHUSD / rsi_reversal / 40 j / 1.0% : moyenne historique 0.0%, 3/6 fenêtres au-dessus de Hold
 
-- e44a181cca09927d8a SOLUSD / rsi_reversal / 10 j / 0.5% : moyenne historique -22.2861%, 2/6 fenêtres au-dessus de Hold
+- 3c4daeb96196d3a1d4 ETHUSD / rsi_reversal / 10 j / 0.5% : moyenne historique 0.0%, 3/6 fenêtres au-dessus de Hold
 
-- e81c1b30f2c8072a8b BTCUSD / volatility_gate / 20 j / 1.0% : moyenne historique -7.9504%, 3/6 fenêtres au-dessus de Hold
+- 1b844c1407f68b80fa SOLUSD / mean_reversion / 10 j / 2.0% : moyenne historique 0.0%, 3/6 fenêtres au-dessus de Hold
 
-- 773bbb595aa60986f7 ETHUSD / rsi_reversal / 40 j / 1.0% : moyenne historique -6.3746%, 4/6 fenêtres au-dessus de Hold
+- 466b33afdbd2477fb3 SOLUSD / rsi_reversal / 20 j / 1.0% : moyenne historique 0.0%, 3/6 fenêtres au-dessus de Hold
