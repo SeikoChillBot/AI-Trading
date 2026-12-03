@@ -1,33 +1,33 @@
 {
   "version": 1,
-  "updated": "2026-12-02T03:11:24.318253+00:00",
-  "last_bar": "2026-12-01",
+  "updated": "2026-12-03T07:36:59.886210+00:00",
+  "last_bar": "2026-12-02",
   "mode": "paper_only",
   "real_orders": false,
   "capital_real": 0,
   "paper_budget_usd": 1000,
   "data_source": "Kraken closed UTC daily OHLC",
   "legacy": {
-    "hypotheses": 107,
+    "hypotheses": 119,
     "failure_patterns": {
-      "positive_with_double_costs": 104,
-      "positive_average_net": 96,
-      "enough_closed_trades": 74,
-      "beats_hold_in_most_folds": 42,
-      "drawdown_under_20_pct": 40
+      "positive_with_double_costs": 116,
+      "positive_average_net": 108,
+      "enough_closed_trades": 83,
+      "beats_hold_in_most_folds": 82,
+      "drawdown_under_20_pct": 44
     },
     "tested_families": {
       "trend_following": 10,
-      "mean_reversion": 18,
-      "breakout": 24,
-      "ema_trend": 14,
-      "rsi_reversal": 36,
-      "volatility_gate": 5
+      "mean_reversion": 20,
+      "breakout": 25,
+      "ema_trend": 15,
+      "rsi_reversal": 42,
+      "volatility_gate": 7
     },
     "idea_count": 80,
     "source_hashes": {
-      "reports/scientific_memory.json": "653af106ba593a4dd7dae430f4929dc72dc54c3dbe4f4d746f3e20fbe1b1495e",
-      "state/strategy_knowledge_base.json": "268a538a3871a9ca9f01e52f366361f74a6b598fe539c91b8dd8380d5548292e"
+      "reports/scientific_memory.json": "ff16bb3978b898d5f1999908e6632d1de2771e560e4ef6739c840c197ae160e5",
+      "state/strategy_knowledge_base.json": "84692b9a8851d47f4b2aa66d2ae626fb3cefdad67850a28fdf9f1ab86d6ac8c6"
     },
     "policy": "Historical evidence informs cost stress and low-turnover grid; never counts as independent validation."
   },
