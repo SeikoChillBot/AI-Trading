@@ -1,13 +1,13 @@
 # Seiko Trading Lab — Recherche automatique
 
-Date UTC : 2026-12-04T06:07:09.853649+00:00
+Date UTC : 2026-12-04T06:51:58.194196+00:00
 
 **État : analyse statistique automatique. La disponibilité de l’IA générative est indiquée séparément.**
 **Aucune stratégie modifiée ni aucun ordre réel.**
 
 ## Données observées
-- **crypto** : 18 robots, 36.484 jour(s) de données, 360.00 $ fictifs de référence, 170.0566 $ de frais déjà enregistrés, **14 éligibles à une revue**.
-- **multi** : 18 robots, 36.388 jour(s) de données, 360.00 $ fictifs de référence, 0.6025 $ de frais déjà enregistrés, **0 éligibles à une revue**.
+- **crypto** : 18 robots, 36.512 jour(s) de données, 360.00 $ fictifs de référence, 170.3402 $ de frais déjà enregistrés, **14 éligibles à une revue**.
+- **multi** : 18 robots, 36.416 jour(s) de données, 360.00 $ fictifs de référence, 0.6025 $ de frais déjà enregistrés, **0 éligibles à une revue**.
 
 **Conclusion : 14 stratégie(s) suffisamment documentée(s) pour une revue ; aucune rentabilité démontrée.**
 
