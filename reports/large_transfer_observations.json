@@ -1,32 +1,32 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T00:36:08.750003+00:00",
+  "generated_at": "2026-12-04T03:16:47.253878+00:00",
   "source": "https://eth.blockscout.com/api/v2",
   "chain": "ethereum",
-  "state": "observing",
+  "state": "partial",
   "method": "sample_latest_public_token_transfers",
   "coverage": "NOT_EXHAUSTIVE_up_to_3_pages_per_contract",
   "max_pages_per_token": 3,
   "minimum_nominal_usd": 1000000,
   "sampled_records": {
-    "USDC": 150,
+    "USDC": 100,
     "USDT": 150
   },
   "validated_records": {
-    "USDC": 150,
+    "USDC": 100,
     "USDT": 150
   },
   "large_transfers_observed": 1,
   "large_transfers_new": [
     {
-      "id": "c3f19b7598949dadd767450b08c0933cdd08e04ba583ba4d1912d7c90c800cda",
-      "token": "USDC",
-      "quantity": "2000000",
-      "nominal_usd_approx": 2000000.0,
-      "timestamp": "2026-12-04T00:31:23+00:00",
-      "tx_hash": "0x163607afbb5d36619c06afce97235263f01b6cf2abfba2da3699168d40a15f5f",
-      "from_address": "0x7b54a1336ebfd24169ec12ed0b47960491bfd3a0",
-      "to_address": "0xb1692f0b21629ea06f6d402c99518ebdd8ac615f",
+      "id": "eb7b817ed58a36e7cb7efb602eeae04a9f9071ba031b4747d6e93c2e9bef8715",
+      "token": "USDT",
+      "quantity": "3499999.5223",
+      "nominal_usd_approx": 3499999.5223,
+      "timestamp": "2026-12-04T03:11:35+00:00",
+      "tx_hash": "0xa60486e6f849dbc120aa495f1d9aac72c008042c030fa5aaf9862ede1a40f259",
+      "from_address": "0xaa8ba7d4611437141192e7ceced531bc0a133efb",
+      "to_address": "0xe71c6541a4e3dfb9fac9ec40d09d6ade9dc972bb",
       "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
       "owner_identity": "unknown",
       "trade_inference": "unknown"
@@ -34,14 +34,14 @@
   ],
   "sample_highlights": [
     {
-      "id": "c3f19b7598949dadd767450b08c0933cdd08e04ba583ba4d1912d7c90c800cda",
-      "token": "USDC",
-      "quantity": "2000000",
-      "nominal_usd_approx": 2000000.0,
-      "timestamp": "2026-12-04T00:31:23+00:00",
-      "tx_hash": "0x163607afbb5d36619c06afce97235263f01b6cf2abfba2da3699168d40a15f5f",
-      "from_address": "0x7b54a1336ebfd24169ec12ed0b47960491bfd3a0",
-      "to_address": "0xb1692f0b21629ea06f6d402c99518ebdd8ac615f",
+      "id": "eb7b817ed58a36e7cb7efb602eeae04a9f9071ba031b4747d6e93c2e9bef8715",
+      "token": "USDT",
+      "quantity": "3499999.5223",
+      "nominal_usd_approx": 3499999.5223,
+      "timestamp": "2026-12-04T03:11:35+00:00",
+      "tx_hash": "0xa60486e6f849dbc120aa495f1d9aac72c008042c030fa5aaf9862ede1a40f259",
+      "from_address": "0xaa8ba7d4611437141192e7ceced531bc0a133efb",
+      "to_address": "0xe71c6541a4e3dfb9fac9ec40d09d6ade9dc972bb",
       "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
       "owner_identity": "unknown",
       "trade_inference": "unknown"
@@ -49,25 +49,25 @@
   ],
   "sampled_wallet_flows": [
     {
-      "address": "0x7b54a1336ebfd24169ec12ed0b47960491bfd3a0",
+      "address": "0xaa8ba7d4611437141192e7ceced531bc0a133efb",
       "incoming_nominal_usd": 0.0,
-      "outgoing_nominal_usd": 2000000.0,
-      "sample_net_nominal_usd": -2000000.0,
+      "outgoing_nominal_usd": 3499999.52,
+      "sample_net_nominal_usd": -3499999.52,
       "sample_observations": 1,
       "tokens": [
-        "USDC"
+        "USDT"
       ],
       "identity_verified": false,
       "trade_inference": "unknown"
     },
     {
-      "address": "0xb1692f0b21629ea06f6d402c99518ebdd8ac615f",
-      "incoming_nominal_usd": 2000000.0,
+      "address": "0xe71c6541a4e3dfb9fac9ec40d09d6ade9dc972bb",
+      "incoming_nominal_usd": 3499999.52,
       "outgoing_nominal_usd": 0.0,
-      "sample_net_nominal_usd": 2000000.0,
+      "sample_net_nominal_usd": 3499999.52,
       "sample_observations": 1,
       "tokens": [
-        "USDC"
+        "USDT"
       ],
       "identity_verified": false,
       "trade_inference": "unknown"
@@ -75,7 +75,9 @@
   ],
   "sampled_wallets_count": 2,
   "new_event_count": 1,
-  "errors": {},
+  "errors": {
+    "USDC": "HTTPError: 500 Server Error: Internal Server Error for url: https://eth.blockscout.com/api/v2/tokens/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb"
+  },
   "buy_sell_inference": false,
   "real_trades": false,
   "warning": "Large stablecoin transfers may be exchange movements, mint/redemption, custody or bridges; not proof of a whale purchase."

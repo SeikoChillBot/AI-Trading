@@ -1,29 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T00:37:29.385428+00:00",
+  "generated_at": "2026-12-04T03:17:50.058645+00:00",
   "type": "independent_forward_only_paper_scenarios",
-  "active": 10,
+  "active": 11,
   "trials": [
-    {
-      "id": "a7c6156bab89764",
-      "asset": "ETHUSD",
-      "trigger": "market_selloff",
-      "horizon_days": 3,
-      "created_at": "2026-11-13T04:01:24.410544+00:00",
-      "actor": "quantitative_auto_fallback",
-      "last_t": 1794787200,
-      "status": "completed_unvalidated_paper_trial",
-      "entry_price": 1927.29,
-      "entry_day": 1794528000,
-      "observations_after_entry": 3,
-      "units": 0.010284703158346464,
-      "equity_usd": 18.54552,
-      "estimated_net_pct": -7.2724,
-      "rationale": "Test automatique sur 3 jour(s) après évolution 7j -9.75 %, sans prévision de bénéfice.",
-      "observation_reason": "fresh_observation_present_not_predictive",
-      "paper_only": true,
-      "execution_type": "modeled_fills_at_later_observed_daily_close"
-    },
     {
       "id": "17374a83c3adbfe",
       "asset": "SOLUSD",
@@ -1203,45 +1183,41 @@
       "observation_reason": "fresh_observation_present_not_predictive",
       "paper_only": true,
       "execution_type": "modeled_fills_at_later_observed_daily_close"
+    },
+    {
+      "id": "575715825de07f1",
+      "asset": "BTCUSD",
+      "trigger": "market_selloff",
+      "horizon_days": 3,
+      "created_at": "2026-12-04T03:17:50.058645+00:00",
+      "actor": "quantitative_auto_fallback",
+      "last_t": 1796256000,
+      "status": "waiting_next_closed_day",
+      "entry_price": null,
+      "entry_day": null,
+      "observations_after_entry": 0,
+      "units": 0.0,
+      "equity_usd": 20.0,
+      "estimated_net_pct": 0.0,
+      "rationale": "Test automatique sur 3 jour(s) après évolution 7j -12.79 %, sans prévision de bénéfice.",
+      "observation_reason": "fresh_observation_present_not_predictive",
+      "paper_only": true,
+      "execution_type": "modeled_fills_at_later_observed_daily_close"
     }
   ],
   "events": [
     {
-      "asset": "SOLUSD",
-      "id": "f97bea690a5ad17",
-      "status": "paper_experiment_registered",
-      "actor": "quantitative_auto_fallback"
-    },
-    {
-      "asset": "SOLUSD",
-      "id": "d6c0de3c312c7d2",
-      "status": "paper_experiment_registered",
-      "actor": "quantitative_auto_fallback"
-    },
-    {
-      "asset": "SOLUSD",
-      "id": "06b2b47b8d21c20",
-      "status": "paper_experiment_registered",
-      "actor": "quantitative_auto_fallback"
-    },
-    {
       "asset": "BTCUSD",
-      "id": "8820283dbce8b9b",
-      "status": "completed_unvalidated_paper_trial",
-      "estimated_net_pct": -12.9641
-    },
-    {
-      "asset": "SOLUSD",
-      "id": "549b1cd3fb0f9e0",
-      "status": "completed_unvalidated_paper_trial",
-      "estimated_net_pct": -4.3206
+      "id": "575715825de07f1",
+      "status": "paper_experiment_registered",
+      "actor": "quantitative_auto_fallback"
     }
   ],
   "capacity": {
     "max_active": 12,
     "max_new_per_cycle": 4,
-    "created_this_cycle": 3,
-    "total_retained": 63
+    "created_this_cycle": 1,
+    "total_retained": 61
   },
   "no_user_approval_required": true,
   "model_decisions_executed_automatically": true,
