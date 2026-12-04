@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T03:17:48.260099+00:00",
+  "generated_at": "2026-12-04T06:07:10.201080+00:00",
   "research_date_utc": "2026-12-04",
-  "review_slot": "2026-12-04T00:00Z",
-  "model_last_called_at": "2026-12-04T00:37:02.144804+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-04T06:00Z",
+  "model_last_called_at": "2026-12-04T06:07:10.201080+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-04T00:37:02.144804+00:00",
+  "last_attempt_at": "2026-12-04T06:07:10.201080+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse quantitative du laboratoire Seiko au 4 décembre 2026. Les données confirment un régime de marché globalement baissier en crypto (tendance en repli sur BTC, ETH et SOL avec une volatilité annualisée supérieure à 57% et un indice Fear & Greed extrêmement bas à 6). Les robots historiques et les configurations de momentum, de rupture ou de retour à la moyenne affichent des rendements nets négatifs substantiels sur les périodes examinées, illustrant la difficulté chronique à surperformer une stratégie d'achat-conservation (Hold) sans générer des drawdowns importants. Les analyses historiques et les tests hors échantillon répétés (OOS) échouent régulièrement sur les critères de robustesse face aux doubles coûts de transaction et aux drawdowns. Aucune stratégie n'est prouvée rentable de manière prospective, et les variations de frais ou les ajustements conservateurs ne constituent en aucun cas une garantie de profit ou une réduction automatique du risque engagé.",
+  "summary": "Analyse quantitative du laboratoire Seiko au 2026-12-04 : Les régimes crypto observés affichent un net penchant baissier (downtrend) conjugué à une forte volatilité annualisée (BTC à 57.19%, ETH à 64.4%, SOL à 63.07%) et un sentiment de peur extrême (Fear & Greed Index à 6). Les robots de la famille crypto affichent des pertes nettes significatives en historique et en test prospectif, sans aucune preuve de rentabilité future ni de surperformance robuste face à une stratégie Hold témoin après frais. Les robots hold et les variantes testées confirment l'absence de garantie de gain. Les analyses de sensibilité aux coûts et les historiques de recherche (comme les 121 hypothèses et échecs enregistrés) démontrent que la répétition de backtests sur les mêmes holdouts ne constitue pas un OOS valide.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -107,22 +107,11 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "trend_following",
+      "logic": "volatility_gate",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Conception d'une règle de suivi de tendance avec filtre de volatilité active sur BTCUSD afin d'observer la résistance aux faux signaux en période de repli.",
-      "confirmations": [
-        "active_volatility"
-      ]
-    },
-    {
-      "asset": "ETHUSD",
-      "logic": "mean_reversion",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Test d'une stratégie de retour à la moyenne encadrée par une volatilité calme sur ETHUSD pour évaluer le comportement des ordres de rebond.",
+      "rationale": "Filtre de volatilité pour limiter l'exposition en période de forte instabilité du marché BTC, testé avec un capital fictif de 20 USD en position long spot.",
       "confirmations": [
         "quiet_volatility"
       ]
