@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T17:04:46.963637+00:00",
+  "generated_at": "2026-12-04T19:55:38.286303+00:00",
   "research_date_utc": "2026-12-04",
-  "review_slot": "2026-12-04T12:00Z",
-  "model_last_called_at": "2026-12-04T12:28:29.427269+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-04T18:00Z",
+  "model_last_called_at": "2026-12-04T19:55:38.286303+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-04T12:28:29.427269+00:00",
+  "last_attempt_at": "2026-12-04T19:55:38.286303+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots et des historiques de marché sur les actifs BTCUSD, ETHUSD et SOLUSD met en évidence des régimes de tendance baissière globale accompagnés d'une volatilité annualisée élevée (dépassant 57% à 64%). Les performances historiques en hors-échantillon (OOS) et les tests de paper trading prospectif confirment des rendements nets négatifs sur la majorité des stratégies de type momentum, retour à la moyenne ou cassure (breakout), souvent pénalisées par les frais de transaction et l'exposition au drawdown. Par exemple, sur BTCUSD, le robot btc_momentum affiche un rendement net de -84.49% avec un drawdown de 84.54%, tandis que le témoin btc_hold enregistre -36.72% sur la même période de 5202 observations. Les données historiques montrent que la sensibilité aux frais doublés échoue à maintenir des moyennes nettes positives, un constat partagé par l'ensemble des 121 populations mémorisées. Aucune stratégie n'a démontré de supériorité robuste et constante face au simple achat-co",
+  "summary": "L'analyse des observations de marché pour l'horizon du 2026-12-04 montre un régime de tendance baissière marquée sur les actifs crypto (BTCUSD, ETHUSD, SOLUSD) accompagné d'une volatilité annualisée élevée et d'un sentiment global de peur extrême (indice de peur et de cupidité à 6). Les robots témoins en conservation (hold) affichent tous des rendements nets négatifs (BTCUSD à -40,44 %, ETHUSD à -34,96 %, SOLUSD à -39,44 %), reflétant la baisse des cours subie sur l'échantillon. Les stratégies algorithmiques testées (momentum, réversion, breakout, etc.) subissent également des pertes importantes après frais, avec des drawdowns élevés dépassant souvent 70 ou 80 %. Les données historiques et hors échantillon (OOS) confirment qu'aucune stratégie n'établit de robustesse constante capable de battre durablement l'actif sous jacent dans toutes les conditions, en particulier sous l'effet cumulé des coûts de transaction et des sensibilités aux frais doublés. Aucune promesse de rendement ni cert",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,21 +111,20 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées en période de forte volatilité pour ne trader que lorsque la volatilité se calme (quiet_volatility), cherchant à réduire l'exposition aux drawdowns profonds observés dans les régimes de baisse.",
+      "rationale": "Filtrer les entrées sur BTCUSD en période de volatilité élevée pour éviter les faux signaux de breakout, en ne sélectionnant que les phases de calme relatif pour réduire la fréquence des transactions et les frais.",
       "confirmations": [
         "quiet_volatility"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "ema_trend",
-      "lookback_days": 40,
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
       "threshold_pct": 0.5,
-      "max_hold_days": 7,
-      "rationale": "Combiner une tendance de fond par moyenne mobile exponentielle longue (40 jours) avec des confirmations de momentum positif pour tenter de capturer des rebonds sélectifs tout en limitant la fréquence des transactions.",
+      "max_hold_days": 1,
+      "rationale": "Chercher un rebond de court terme sur ETHUSD lorsque le RSI indique une situation de survente confirmée, afin d'évaluer la pertinence de prises de positions ultra-courtes après des baisses journalières.",
       "confirmations": [
-        "ema_uptrend",
-        "positive_momentum"
+        "rsi_oversold"
       ]
     }
   ],
