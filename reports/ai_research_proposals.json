@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T09:37:17.005558+00:00",
+  "generated_at": "2026-12-04T12:28:29.427269+00:00",
   "research_date_utc": "2026-12-04",
-  "review_slot": "2026-12-04T06:00Z",
-  "model_last_called_at": "2026-12-04T06:07:10.201080+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-04T12:00Z",
+  "model_last_called_at": "2026-12-04T12:28:29.427269+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-04T06:07:10.201080+00:00",
+  "last_attempt_at": "2026-12-04T12:28:29.427269+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse quantitative du laboratoire Seiko au 2026-12-04 : Les régimes crypto observés affichent un net penchant baissier (downtrend) conjugué à une forte volatilité annualisée (BTC à 57.19%, ETH à 64.4%, SOL à 63.07%) et un sentiment de peur extrême (Fear & Greed Index à 6). Les robots de la famille crypto affichent des pertes nettes significatives en historique et en test prospectif, sans aucune preuve de rentabilité future ni de surperformance robuste face à une stratégie Hold témoin après frais. Les robots hold et les variantes testées confirment l'absence de garantie de gain. Les analyses de sensibilité aux coûts et les historiques de recherche (comme les 121 hypothèses et échecs enregistrés) démontrent que la répétition de backtests sur les mêmes holdouts ne constitue pas un OOS valide.",
+  "summary": "L'analyse des robots et des historiques de marché sur les actifs BTCUSD, ETHUSD et SOLUSD met en évidence des régimes de tendance baissière globale accompagnés d'une volatilité annualisée élevée (dépassant 57% à 64%). Les performances historiques en hors-échantillon (OOS) et les tests de paper trading prospectif confirment des rendements nets négatifs sur la majorité des stratégies de type momentum, retour à la moyenne ou cassure (breakout), souvent pénalisées par les frais de transaction et l'exposition au drawdown. Par exemple, sur BTCUSD, le robot btc_momentum affiche un rendement net de -84.49% avec un drawdown de 84.54%, tandis que le témoin btc_hold enregistre -36.72% sur la même période de 5202 observations. Les données historiques montrent que la sensibilité aux frais doublés échoue à maintenir des moyennes nettes positives, un constat partagé par l'ensemble des 121 populations mémorisées. Aucune stratégie n'a démontré de supériorité robuste et constante face au simple achat-co",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,9 +111,21 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtre de volatilité pour limiter l'exposition en période de forte instabilité du marché BTC, testé avec un capital fictif de 20 USD en position long spot.",
+      "rationale": "Filtrer les entrées en période de forte volatilité pour ne trader que lorsque la volatilité se calme (quiet_volatility), cherchant à réduire l'exposition aux drawdowns profonds observés dans les régimes de baisse.",
       "confirmations": [
         "quiet_volatility"
+      ]
+    },
+    {
+      "asset": "ETHUSD",
+      "logic": "ema_trend",
+      "lookback_days": 40,
+      "threshold_pct": 0.5,
+      "max_hold_days": 7,
+      "rationale": "Combiner une tendance de fond par moyenne mobile exponentielle longue (40 jours) avec des confirmations de momentum positif pour tenter de capturer des rebonds sélectifs tout en limitant la fréquence des transactions.",
+      "confirmations": [
+        "ema_uptrend",
+        "positive_momentum"
       ]
     }
   ],
