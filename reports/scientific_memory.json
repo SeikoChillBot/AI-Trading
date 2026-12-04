@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-03T21:46:17.963044+00:00",
+  "generated_at": "2026-12-04T00:37:29.219070+00:00",
   "state": "research_memory_recorded",
-  "recorded_hypotheses": 120,
-  "total_experiment_fingerprints": 120,
-  "new_revisions": 0,
+  "recorded_hypotheses": 121,
+  "total_experiment_fingerprints": 121,
+  "new_revisions": 80,
   "failure_patterns": {
-    "positive_with_double_costs": 117,
-    "positive_average_net": 109,
-    "beats_hold_in_most_folds": 83,
-    "enough_closed_trades": 83,
+    "positive_with_double_costs": 118,
+    "positive_average_net": 110,
+    "enough_closed_trades": 82,
+    "beats_hold_in_most_folds": 72,
     "drawdown_under_20_pct": 44
   },
   "research_agenda": [
     {
       "category": "cost_sensitivity",
-      "failed_historical_checks": 117,
-      "historical_population": 120,
+      "failed_historical_checks": 118,
+      "historical_population": 121,
       "hypothesis_to_falsify": "Tester moins d'ordres et des confirmations de volatilité, mais surveiller une perte de signaux utiles.",
       "experiment": "Comparer les règles simples et composées avec frais normaux/doublés sur des bougies futures.",
       "independent_future_data_required": true,
@@ -24,58 +24,42 @@
     },
     {
       "category": "net_return",
-      "failed_historical_checks": 109,
-      "historical_population": 120,
+      "failed_historical_checks": 110,
+      "historical_population": 121,
       "hypothesis_to_falsify": "Comparer familles de tendance, retour vers moyenne et abstention sans sélectionner sur le contrôle historique.",
       "experiment": "Conserver seulement les améliorations positives après frais sur de nouvelles journées distinctes.",
       "independent_future_data_required": true,
       "causal_proof": false
     },
     {
-      "category": "hold_comparison",
-      "failed_historical_checks": 83,
-      "historical_population": 120,
-      "hypothesis_to_falsify": "Tester si un signal ajoute de la valeur au simple achat-conservation sur les mêmes dates.",
-      "experiment": "Rejeter la supériorité si le différentiel futur au témoin Hold n'est pas positif.",
+      "category": "trade_density",
+      "failed_historical_checks": 82,
+      "historical_population": 121,
+      "hypothesis_to_falsify": "Tester des fenêtres plus courtes et des filtres moins restrictifs sans supposer un meilleur profit.",
+      "experiment": "Rejeter les hypothèses dont l'échantillon futur reste insuffisant ou net négatif après frais.",
       "independent_future_data_required": true,
       "causal_proof": false
     },
     {
-      "category": "trade_density",
-      "failed_historical_checks": 83,
-      "historical_population": 120,
-      "hypothesis_to_falsify": "Tester des fenêtres plus courtes et des filtres moins restrictifs sans supposer un meilleur profit.",
-      "experiment": "Rejeter les hypothèses dont l'échantillon futur reste insuffisant ou net négatif après frais.",
+      "category": "hold_comparison",
+      "failed_historical_checks": 72,
+      "historical_population": 121,
+      "hypothesis_to_falsify": "Tester si un signal ajoute de la valeur au simple achat-conservation sur les mêmes dates.",
+      "experiment": "Rejeter la supériorité si le différentiel futur au témoin Hold n'est pas positif.",
       "independent_future_data_required": true,
       "causal_proof": false
     }
   ],
   "tested_logic_families": {
-    "trend_following": 11,
+    "trend_following": 12,
     "mean_reversion": 20,
     "breakout": 25,
     "ema_trend": 15,
     "rsi_reversal": 42,
     "volatility_gate": 7
   },
-  "prospective_observed": 73,
+  "prospective_observed": 78,
   "recent_lessons": [
-    {
-      "id": "ee0a54777b421d20b0",
-      "asset": "SOLUSD",
-      "logic": "rsi_reversal",
-      "confirmations": [
-        "rsi_oversold"
-      ],
-      "historical_failure_reasons": [
-        "beats_hold_in_most_folds",
-        "drawdown_under_20_pct",
-        "positive_average_net",
-        "positive_with_double_costs"
-      ],
-      "historical_revisions": 1,
-      "forward_observed_days": 0
-    },
     {
       "id": "06c7731e7925bcb8e0",
       "asset": "BTCUSD",
@@ -90,7 +74,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -107,7 +91,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -118,12 +102,11 @@
         "rsi_strength"
       ],
       "historical_failure_reasons": [
-        "beats_hold_in_most_folds",
         "enough_closed_trades",
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -140,7 +123,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -157,7 +140,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -174,7 +157,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -191,7 +174,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -203,12 +186,11 @@
         "positive_momentum"
       ],
       "historical_failure_reasons": [
-        "beats_hold_in_most_folds",
         "enough_closed_trades",
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -220,12 +202,11 @@
         "rsi_strength"
       ],
       "historical_failure_reasons": [
-        "beats_hold_in_most_folds",
         "enough_closed_trades",
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -242,8 +223,8 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
-      "forward_observed_days": 0
+      "historical_revisions": 2,
+      "forward_observed_days": 1
     },
     {
       "id": "8d82525835e3c7d836",
@@ -255,6 +236,21 @@
       ],
       "historical_failure_reasons": [
         "beats_hold_in_most_folds",
+        "positive_average_net",
+        "positive_with_double_costs"
+      ],
+      "historical_revisions": 2,
+      "forward_observed_days": 0
+    },
+    {
+      "id": "e13efc5bd2a6a18a61",
+      "asset": "BTCUSD",
+      "logic": "trend_following",
+      "confirmations": [
+        "active_volatility"
+      ],
+      "historical_failure_reasons": [
+        "enough_closed_trades",
         "positive_average_net",
         "positive_with_double_costs"
       ],

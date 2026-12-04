@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-03T21:46:16.461328+00:00",
-  "research_date_utc": "2026-12-03",
-  "review_slot": "2026-12-03T18:00Z",
-  "model_last_called_at": "2026-12-03T18:55:51.148791+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-04T00:37:02.144804+00:00",
+  "research_date_utc": "2026-12-04",
+  "review_slot": "2026-12-04T00:00Z",
+  "model_last_called_at": "2026-12-04T00:37:02.144804+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-03T18:55:51.148791+00:00",
+  "last_attempt_at": "2026-12-04T00:37:02.144804+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques et multiactifs du laboratoire Seiko indique des performances historiques globales négatives ou sous-optimales par rapport au maintien spot de référence, avec des rendements nets et des drawdowns lourds. Les tests hors échantillon (OOS) sur BTC, ETH et SOL affichent des rendements nets forward négatifs compris entre -5.94 % et -9.92 %, confirmant que les stratégies actives testées ne surclassent pas durablement le simple achat-conservation après frais. Les données de marché montrent un régime de tendance baissière générale conjugué à une forte volatilité annualisée et un sentiment très bas (Fear & Greed à 13). Aucune stratégie historique n'a validé l'ensemble des critères de robustesse. En conséquence, les ajustements de robots et les propositions de stratégies restent des hypothèses strictement prospectives sans aucune promesse de rendement ni garantie de capital.",
+  "summary": "Analyse quantitative du laboratoire Seiko au 4 décembre 2026. Les données confirment un régime de marché globalement baissier en crypto (tendance en repli sur BTC, ETH et SOL avec une volatilité annualisée supérieure à 57% et un indice Fear & Greed extrêmement bas à 6). Les robots historiques et les configurations de momentum, de rupture ou de retour à la moyenne affichent des rendements nets négatifs substantiels sur les périodes examinées, illustrant la difficulté chronique à surperformer une stratégie d'achat-conservation (Hold) sans générer des drawdowns importants. Les analyses historiques et les tests hors échantillon répétés (OOS) échouent régulièrement sur les critères de robustesse face aux doubles coûts de transaction et aux drawdowns. Aucune stratégie n'est prouvée rentable de manière prospective, et les variations de frais ou les ajustements conservateurs ne constituent en aucun cas une garantie de profit ou une réduction automatique du risque engagé.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -25,9 +25,9 @@
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 2,
         "closed_trades": 9,
-        "avg_net_return_pct": -3.248,
-        "avg_excess_vs_hold_points": 4.2303,
-        "avg_net_return_double_cost_pct": -5.7165,
+        "avg_net_return_pct": -3.062,
+        "avg_excess_vs_hold_points": 5.8478,
+        "avg_net_return_double_cost_pct": -5.5287,
         "worst_drawdown_pct": 16.6905,
         "latest_research_parameters": {
           "window": 40,
@@ -47,13 +47,13 @@
       {
         "asset": "ETHUSD",
         "folds": 8,
-        "positive_oos_folds": 3,
+        "positive_oos_folds": 2,
         "beats_hold_folds": 4,
-        "positive_double_cost_folds": 3,
-        "closed_trades": 7,
-        "avg_net_return_pct": -0.2369,
-        "avg_excess_vs_hold_points": 8.034,
-        "avg_net_return_double_cost_pct": -2.6172,
+        "positive_double_cost_folds": 2,
+        "closed_trades": 6,
+        "avg_net_return_pct": 1.4256,
+        "avg_excess_vs_hold_points": 10.2591,
+        "avg_net_return_double_cost_pct": -0.7676,
         "worst_drawdown_pct": 18.8267,
         "latest_research_parameters": {
           "window": 40,
@@ -62,7 +62,7 @@
         "research_checks": {
           "six_or_more_oos_folds": true,
           "twenty_or_more_closed_trades": false,
-          "positive_average_net_return": false,
+          "positive_average_net_return": true,
           "beats_hold_in_most_folds": false,
           "positive_average_with_double_costs": false,
           "drawdown_below_20_pct": true
@@ -76,10 +76,10 @@
         "positive_oos_folds": 1,
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 1,
-        "closed_trades": 12,
-        "avg_net_return_pct": -4.8474,
-        "avg_excess_vs_hold_points": 1.489,
-        "avg_net_return_double_cost_pct": -7.8227,
+        "closed_trades": 14,
+        "avg_net_return_pct": -4.4201,
+        "avg_excess_vs_hold_points": 2.6272,
+        "avg_net_return_double_cost_pct": -7.6866,
         "worst_drawdown_pct": 24.25,
         "latest_research_parameters": {
           "window": 10,
@@ -104,7 +104,30 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [],
+  "strategy_designs": [
+    {
+      "asset": "BTCUSD",
+      "logic": "trend_following",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Conception d'une règle de suivi de tendance avec filtre de volatilité active sur BTCUSD afin d'observer la résistance aux faux signaux en période de repli.",
+      "confirmations": [
+        "active_volatility"
+      ]
+    },
+    {
+      "asset": "ETHUSD",
+      "logic": "mean_reversion",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Test d'une stratégie de retour à la moyenne encadrée par une volatilité calme sur ETHUSD pour évaluer le comportement des ordres de rebond.",
+      "confirmations": [
+        "quiet_volatility"
+      ]
+    }
+  ],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
