@@ -1,49 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-05T01:02:08.497391+00:00",
+  "generated_at": "2026-12-05T03:51:34.887547+00:00",
   "type": "independent_forward_only_paper_scenarios",
-  "active": 9,
+  "active": 11,
   "trials": [
-    {
-      "id": "17374a83c3adbfe",
-      "asset": "SOLUSD",
-      "trigger": "market_selloff",
-      "horizon_days": 1,
-      "created_at": "2026-11-13T04:01:24.410544+00:00",
-      "actor": "quantitative_auto_fallback",
-      "last_t": 1794614400,
-      "status": "completed_unvalidated_paper_trial",
-      "entry_price": 78.09,
-      "entry_day": 1794528000,
-      "observations_after_entry": 1,
-      "units": 0.25383026700025046,
-      "equity_usd": 17.66858,
-      "estimated_net_pct": -11.6571,
-      "rationale": "Test automatique sur 1 jour(s) après évolution 7j -8.52 %, sans prévision de bénéfice.",
-      "observation_reason": "fresh_observation_present_not_predictive",
-      "paper_only": true,
-      "execution_type": "modeled_fills_at_later_observed_daily_close"
-    },
-    {
-      "id": "41f68a1d7e9e4e4",
-      "asset": "SOLUSD",
-      "trigger": "market_selloff",
-      "horizon_days": 3,
-      "created_at": "2026-11-13T04:01:24.410544+00:00",
-      "actor": "quantitative_auto_fallback",
-      "last_t": 1794787200,
-      "status": "completed_unvalidated_paper_trial",
-      "entry_price": 78.09,
-      "entry_day": 1794528000,
-      "observations_after_entry": 3,
-      "units": 0.25383026700025046,
-      "equity_usd": 17.98804,
-      "estimated_net_pct": -10.0598,
-      "rationale": "Test automatique sur 3 jour(s) après évolution 7j -8.52 %, sans prévision de bénéfice.",
-      "observation_reason": "fresh_observation_present_not_predictive",
-      "paper_only": true,
-      "execution_type": "modeled_fills_at_later_observed_daily_close"
-    },
     {
       "id": "51aedcbdb1e9b67",
       "asset": "SOLUSD",
@@ -1203,27 +1163,67 @@
       "observation_reason": "fresh_observation_present_not_predictive",
       "paper_only": true,
       "execution_type": "modeled_fills_at_later_observed_daily_close"
+    },
+    {
+      "id": "5f0f0a80325de79",
+      "asset": "BTCUSD",
+      "trigger": "market_selloff",
+      "horizon_days": 1,
+      "created_at": "2026-12-05T03:51:34.887547+00:00",
+      "actor": "quantitative_auto_fallback",
+      "last_t": 1796342400,
+      "status": "waiting_next_closed_day",
+      "entry_price": null,
+      "entry_day": null,
+      "observations_after_entry": 0,
+      "units": 0.0,
+      "equity_usd": 20.0,
+      "estimated_net_pct": 0.0,
+      "rationale": "Test automatique sur 1 jour(s) après évolution 7j -24.11 %, sans prévision de bénéfice.",
+      "observation_reason": "fresh_observation_present_not_predictive",
+      "paper_only": true,
+      "execution_type": "modeled_fills_at_later_observed_daily_close"
+    },
+    {
+      "id": "cb35c970b0399e8",
+      "asset": "ETHUSD",
+      "trigger": "market_selloff",
+      "horizon_days": 1,
+      "created_at": "2026-12-05T03:51:34.887547+00:00",
+      "actor": "quantitative_auto_fallback",
+      "last_t": 1796342400,
+      "status": "waiting_next_closed_day",
+      "entry_price": null,
+      "entry_day": null,
+      "observations_after_entry": 0,
+      "units": 0.0,
+      "equity_usd": 20.0,
+      "estimated_net_pct": 0.0,
+      "rationale": "Test automatique sur 1 jour(s) après évolution 7j -15.03 %, sans prévision de bénéfice.",
+      "observation_reason": "fresh_observation_present_not_predictive",
+      "paper_only": true,
+      "execution_type": "modeled_fills_at_later_observed_daily_close"
     }
   ],
   "events": [
     {
-      "asset": "ETHUSD",
-      "id": "d2739277425bf39",
-      "status": "completed_unvalidated_paper_trial",
-      "estimated_net_pct": -13.9689
+      "asset": "BTCUSD",
+      "id": "5f0f0a80325de79",
+      "status": "paper_experiment_registered",
+      "actor": "quantitative_auto_fallback"
     },
     {
-      "asset": "BTCUSD",
-      "id": "b41b2ca6e685544",
-      "status": "completed_unvalidated_paper_trial",
-      "estimated_net_pct": -15.4253
+      "asset": "ETHUSD",
+      "id": "cb35c970b0399e8",
+      "status": "paper_experiment_registered",
+      "actor": "quantitative_auto_fallback"
     }
   ],
   "capacity": {
     "max_active": 12,
     "max_new_per_cycle": 4,
-    "created_this_cycle": 0,
-    "total_retained": 60
+    "created_this_cycle": 2,
+    "total_retained": 62
   },
   "no_user_approval_required": true,
   "model_decisions_executed_automatically": true,
