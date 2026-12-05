@@ -1,30 +1,299 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-05T19:26:14.084406+00:00",
+  "generated_at": "2026-12-05T20:36:06.266117+00:00",
   "source": "https://eth.blockscout.com/api/v2",
   "chain": "ethereum",
-  "state": "partial",
+  "state": "observing",
   "method": "sample_latest_public_token_transfers",
   "coverage": "NOT_EXHAUSTIVE_up_to_3_pages_per_contract",
   "max_pages_per_token": 3,
   "minimum_nominal_usd": 1000000,
   "sampled_records": {
-    "USDC": 0,
+    "USDC": 150,
     "USDT": 150
   },
   "validated_records": {
-    "USDC": 0,
+    "USDC": 150,
     "USDT": 150
   },
-  "large_transfers_observed": 0,
-  "large_transfers_new": [],
-  "sample_highlights": [],
-  "sampled_wallet_flows": [],
-  "sampled_wallets_count": 0,
-  "new_event_count": 0,
-  "errors": {
-    "USDC": "HTTPError: 500 Server Error: Internal Server Error for url: https://eth.blockscout.com/api/v2/tokens/0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb"
-  },
+  "large_transfers_observed": 11,
+  "large_transfers_new": [
+    {
+      "id": "5ac61006a4f30a59bc6514d0360b0758a7fcc9a90837148e5b8c268280c75927",
+      "token": "USDC",
+      "quantity": "1000000",
+      "nominal_usd_approx": 1000000.0,
+      "timestamp": "2026-12-05T20:30:59+00:00",
+      "tx_hash": "0x8f8ddfaefb876e25a2f8b57fa7d7266b652a77016989d2956bf5f3f56b88aca7",
+      "from_address": "0xfd78ee919681417d192449715b2594ab58f5d002",
+      "to_address": "0x0000000000000000000000000000000000000000",
+      "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
+      "owner_identity": "unknown",
+      "trade_inference": "unknown"
+    },
+    {
+      "id": "d9c5f38134fcbbb835f1c671f2d94d658f164f209a58e87619cf5544ab66947a",
+      "token": "USDC",
+      "quantity": "1000000",
+      "nominal_usd_approx": 1000000.0,
+      "timestamp": "2026-12-05T20:30:59+00:00",
+      "tx_hash": "0x8f8ddfaefb876e25a2f8b57fa7d7266b652a77016989d2956bf5f3f56b88aca7",
+      "from_address": "0xbf825ea5ce9d2aa69ad6ca16fb4e339c00674fe6",
+      "to_address": "0xfd78ee919681417d192449715b2594ab58f5d002",
+      "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
+      "owner_identity": "unknown",
+      "trade_inference": "unknown"
+    },
+    {
+      "id": "aa0557dfc18eda78dabf9f4839248cda23128e9c31f7274b312f8a80307a4749",
+      "token": "USDC",
+      "quantity": "2474640.129265",
+      "nominal_usd_approx": 2474640.129265,
+      "timestamp": "2026-12-05T20:30:59+00:00",
+      "tx_hash": "0x881ff16e835d56d761f0ba071f2e0533ca192de0775e402bf3b00cefda16435b",
+      "from_address": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "to_address": "0xf567d9f94fb01e5646710e54a4301cff8064321d",
+      "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
+      "owner_identity": "unknown",
+      "trade_inference": "unknown"
+    },
+    {
+      "id": "03985ff42710812ce9f75bb60b16df9f1ac3b21a7dc90649f0caf0c205a44299",
+      "token": "USDC",
+      "quantity": "2474641.262963",
+      "nominal_usd_approx": 2474641.262963,
+      "timestamp": "2026-12-05T20:30:59+00:00",
+      "tx_hash": "0x881ff16e835d56d761f0ba071f2e0533ca192de0775e402bf3b00cefda16435b",
+      "from_address": "0xd301a9f757fcc828af5122834bcea1c683f57b76",
+      "to_address": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
+      "owner_identity": "unknown",
+      "trade_inference": "unknown"
+    },
+    {
+      "id": "8f43dd4a793b6c1798b5d11e8c7215b3590253bfa6d20ae66ccc6e522266c0e9",
+      "token": "USDC",
+      "quantity": "1242228.185942",
+      "nominal_usd_approx": 1242228.185942,
+      "timestamp": "2026-12-05T20:30:59+00:00",
+      "tx_hash": "0x881ff16e835d56d761f0ba071f2e0533ca192de0775e402bf3b00cefda16435b",
+      "from_address": "0x37305b1cd40574e4c5ce33f8e8306be057fd7341",
+      "to_address": "0xd301a9f757fcc828af5122834bcea1c683f57b76",
+      "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
+      "owner_identity": "unknown",
+      "trade_inference": "unknown"
+    },
+    {
+      "id": "4357c3011c126d1002255a67b494d95a95c29e585d50fc5a0727fc4bf5a0baa6",
+      "token": "USDC",
+      "quantity": "1014101.384627",
+      "nominal_usd_approx": 1014101.384627,
+      "timestamp": "2026-12-05T20:30:59+00:00",
+      "tx_hash": "0x881ff16e835d56d761f0ba071f2e0533ca192de0775e402bf3b00cefda16435b",
+      "from_address": "0xaef2ad7abb651945e6d24276715f25bded0ad41e",
+      "to_address": "0xd301a9f757fcc828af5122834bcea1c683f57b76",
+      "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
+      "owner_identity": "unknown",
+      "trade_inference": "unknown"
+    },
+    {
+      "id": "b77c1d9cdf0ca8c1d767651357d55c37dd159ab252f9281dd2e493a160c2c861",
+      "token": "USDT",
+      "quantity": "1243665.4896",
+      "nominal_usd_approx": 1243665.4896,
+      "timestamp": "2026-12-05T20:30:59+00:00",
+      "tx_hash": "0x881ff16e835d56d761f0ba071f2e0533ca192de0775e402bf3b00cefda16435b",
+      "from_address": "0xd301a9f757fcc828af5122834bcea1c683f57b76",
+      "to_address": "0x000000000004444c5dc75cb358380d2e3de08a90",
+      "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
+      "owner_identity": "unknown",
+      "trade_inference": "unknown"
+    },
+    {
+      "id": "fe1b93bc72be6f7284d672c9e3392c0a564cab3fc14deca6b89e093c5af5f70e",
+      "token": "USDT",
+      "quantity": "1015287.696",
+      "nominal_usd_approx": 1015287.696,
+      "timestamp": "2026-12-05T20:30:59+00:00",
+      "tx_hash": "0x881ff16e835d56d761f0ba071f2e0533ca192de0775e402bf3b00cefda16435b",
+      "from_address": "0x99ab7c1c5eab47801f7937075998527a550fba8a",
+      "to_address": "0xaef2ad7abb651945e6d24276715f25bded0ad41e",
+      "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
+      "owner_identity": "unknown",
+      "trade_inference": "unknown"
+    }
+  ],
+  "sample_highlights": [
+    {
+      "id": "763ecc6ab72ea0a4ae8f5843b0c0d17db08bd323b1f414825866fa4856c949b1",
+      "token": "USDT",
+      "quantity": "2477520",
+      "nominal_usd_approx": 2477520.0,
+      "timestamp": "2026-12-05T20:30:59+00:00",
+      "tx_hash": "0x881ff16e835d56d761f0ba071f2e0533ca192de0775e402bf3b00cefda16435b",
+      "from_address": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "to_address": "0xd301a9f757fcc828af5122834bcea1c683f57b76",
+      "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
+      "owner_identity": "unknown",
+      "trade_inference": "unknown"
+    },
+    {
+      "id": "59b907d200034eb5c9f52e4348eebd8712fb84bdd11b8c1a3907936c83a4db96",
+      "token": "USDT",
+      "quantity": "2477520",
+      "nominal_usd_approx": 2477520.0,
+      "timestamp": "2026-12-05T20:30:59+00:00",
+      "tx_hash": "0x881ff16e835d56d761f0ba071f2e0533ca192de0775e402bf3b00cefda16435b",
+      "from_address": "0xf567d9f94fb01e5646710e54a4301cff8064321d",
+      "to_address": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
+      "owner_identity": "unknown",
+      "trade_inference": "unknown"
+    },
+    {
+      "id": "03985ff42710812ce9f75bb60b16df9f1ac3b21a7dc90649f0caf0c205a44299",
+      "token": "USDC",
+      "quantity": "2474641.262963",
+      "nominal_usd_approx": 2474641.262963,
+      "timestamp": "2026-12-05T20:30:59+00:00",
+      "tx_hash": "0x881ff16e835d56d761f0ba071f2e0533ca192de0775e402bf3b00cefda16435b",
+      "from_address": "0xd301a9f757fcc828af5122834bcea1c683f57b76",
+      "to_address": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
+      "owner_identity": "unknown",
+      "trade_inference": "unknown"
+    },
+    {
+      "id": "aa0557dfc18eda78dabf9f4839248cda23128e9c31f7274b312f8a80307a4749",
+      "token": "USDC",
+      "quantity": "2474640.129265",
+      "nominal_usd_approx": 2474640.129265,
+      "timestamp": "2026-12-05T20:30:59+00:00",
+      "tx_hash": "0x881ff16e835d56d761f0ba071f2e0533ca192de0775e402bf3b00cefda16435b",
+      "from_address": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "to_address": "0xf567d9f94fb01e5646710e54a4301cff8064321d",
+      "classification": "PUBLIC_STABLECOIN_TRANSFER_NOT_VERIFIED_TRADE",
+      "owner_identity": "unknown",
+      "trade_inference": "unknown"
+    }
+  ],
+  "sampled_wallet_flows": [
+    {
+      "address": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+      "incoming_nominal_usd": 4952161.26,
+      "outgoing_nominal_usd": 4952160.13,
+      "sample_net_nominal_usd": 1.13,
+      "sample_observations": 4,
+      "tokens": [
+        "USDC",
+        "USDT"
+      ],
+      "identity_verified": false,
+      "trade_inference": "unknown"
+    },
+    {
+      "address": "0xd301a9f757fcc828af5122834bcea1c683f57b76",
+      "incoming_nominal_usd": 4733849.57,
+      "outgoing_nominal_usd": 4733594.45,
+      "sample_net_nominal_usd": 255.12,
+      "sample_observations": 6,
+      "tokens": [
+        "USDC",
+        "USDT"
+      ],
+      "identity_verified": false,
+      "trade_inference": "unknown"
+    },
+    {
+      "address": "0xf567d9f94fb01e5646710e54a4301cff8064321d",
+      "incoming_nominal_usd": 2474640.13,
+      "outgoing_nominal_usd": 2477520.0,
+      "sample_net_nominal_usd": -2879.87,
+      "sample_observations": 2,
+      "tokens": [
+        "USDC",
+        "USDT"
+      ],
+      "identity_verified": false,
+      "trade_inference": "unknown"
+    },
+    {
+      "address": "0x99ab7c1c5eab47801f7937075998527a550fba8a",
+      "incoming_nominal_usd": 1015287.7,
+      "outgoing_nominal_usd": 1015287.7,
+      "sample_net_nominal_usd": 0.0,
+      "sample_observations": 2,
+      "tokens": [
+        "USDT"
+      ],
+      "identity_verified": false,
+      "trade_inference": "unknown"
+    },
+    {
+      "address": "0xaef2ad7abb651945e6d24276715f25bded0ad41e",
+      "incoming_nominal_usd": 1015287.7,
+      "outgoing_nominal_usd": 1014101.38,
+      "sample_net_nominal_usd": 1186.31,
+      "sample_observations": 2,
+      "tokens": [
+        "USDC",
+        "USDT"
+      ],
+      "identity_verified": false,
+      "trade_inference": "unknown"
+    },
+    {
+      "address": "0xfd78ee919681417d192449715b2594ab58f5d002",
+      "incoming_nominal_usd": 1000000.0,
+      "outgoing_nominal_usd": 1000000.0,
+      "sample_net_nominal_usd": 0.0,
+      "sample_observations": 2,
+      "tokens": [
+        "USDC"
+      ],
+      "identity_verified": false,
+      "trade_inference": "unknown"
+    },
+    {
+      "address": "0x000000000004444c5dc75cb358380d2e3de08a90",
+      "incoming_nominal_usd": 1243665.49,
+      "outgoing_nominal_usd": 0.0,
+      "sample_net_nominal_usd": 1243665.49,
+      "sample_observations": 1,
+      "tokens": [
+        "USDT"
+      ],
+      "identity_verified": false,
+      "trade_inference": "unknown"
+    },
+    {
+      "address": "0x37305b1cd40574e4c5ce33f8e8306be057fd7341",
+      "incoming_nominal_usd": 0.0,
+      "outgoing_nominal_usd": 1242228.19,
+      "sample_net_nominal_usd": -1242228.19,
+      "sample_observations": 1,
+      "tokens": [
+        "USDC"
+      ],
+      "identity_verified": false,
+      "trade_inference": "unknown"
+    },
+    {
+      "address": "0xbf825ea5ce9d2aa69ad6ca16fb4e339c00674fe6",
+      "incoming_nominal_usd": 0.0,
+      "outgoing_nominal_usd": 1000000.0,
+      "sample_net_nominal_usd": -1000000.0,
+      "sample_observations": 1,
+      "tokens": [
+        "USDC"
+      ],
+      "identity_verified": false,
+      "trade_inference": "unknown"
+    }
+  ],
+  "sampled_wallets_count": 9,
+  "new_event_count": 8,
+  "errors": {},
   "buy_sell_inference": false,
   "real_trades": false,
   "warning": "Large stablecoin transfers may be exchange movements, mint/redemption, custody or bridges; not proof of a whale purchase."
