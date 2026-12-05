@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-05T10:50:33.442148+00:00",
+  "generated_at": "2026-12-05T13:43:22.748972+00:00",
   "total_hypotheses": 80,
   "gemini_hypotheses": 44,
   "gemini_narratives_compiled_locally": 0,
@@ -11,48 +11,18 @@
   "director_hypotheses": 3,
   "local_adversarial_controls": 0,
   "tested_historically": 80,
-  "events": [],
-  "recent_ideas": [
+  "events": [
     {
-      "id": "19be65b78931d33b32",
-      "source": "autonomous_crossover",
-      "spec": {
-        "asset": "BTCUSD",
-        "logic": "ema_trend",
-        "lookback_days": 40,
-        "threshold_pct": 2.0,
-        "max_hold_days": 3,
-        "rationale": "Croisement expérimental de deux hypothèses antérieures avec deux confirmations distinctes; les profits restent inconnus.",
-        "confirmations": [
-          "quiet_volatility",
-          "rsi_oversold"
-        ]
-      },
-      "status": "historical_exploration_only",
-      "result": {
-        "evidence_kind": "exploratory_historical_replay_not_blind_oos",
-        "source": "Kraken closed daily OHLC snapshot; modeled fills at next open",
-        "model_has_seen_related_history": true,
-        "asset": "BTCUSD",
-        "average_net_pct": 0.0,
-        "average_excess_vs_hold_points": 9.2521,
-        "average_double_cost_net_pct": 0.0,
-        "max_drawdown_pct": 0.0,
-        "closed_trades": 0,
-        "folds_beating_hold": 4,
-        "checks": {
-          "enough_closed_trades": false,
-          "positive_average_net": false,
-          "positive_with_double_costs": false,
-          "beats_hold_in_most_folds": true,
-          "drawdown_under_20_pct": true
-        },
-        "all_historical_checks_pass": false,
-        "qualified_for_live_trading": false,
-        "qualified_for_robot_promotion": false,
-        "next_step": "Prospective unseen paper data and execution-quality audit required"
-      }
+      "id": "84bf60fe7613ca8118",
+      "status": "hypothesis_archived",
+      "source": "gemini_structured_hypothesis"
     },
+    {
+      "id": "84bf60fe7613ca8118",
+      "status": "exploratory_replay_completed"
+    }
+  ],
+  "recent_ideas": [
     {
       "id": "1ac01a3b7194417f10",
       "source": "autonomous_crossover",
@@ -463,6 +433,46 @@
         "rationale": "Tester un retour à la moyenne combiné à un filtre de volatilité calme pour éviter les faux signaux dans les phases de forte baisse observées actuellement.",
         "confirmations": [
           "quiet_volatility"
+        ]
+      },
+      "status": "historical_exploration_only",
+      "result": {
+        "evidence_kind": "exploratory_historical_replay_not_blind_oos",
+        "source": "Kraken closed daily OHLC snapshot; modeled fills at next open",
+        "model_has_seen_related_history": true,
+        "asset": "ETHUSD",
+        "average_net_pct": -10.3161,
+        "average_excess_vs_hold_points": -0.6979,
+        "average_double_cost_net_pct": -12.9544,
+        "max_drawdown_pct": 32.37396,
+        "closed_trades": 13,
+        "folds_beating_hold": 2,
+        "checks": {
+          "enough_closed_trades": false,
+          "positive_average_net": false,
+          "positive_with_double_costs": false,
+          "beats_hold_in_most_folds": false,
+          "drawdown_under_20_pct": false
+        },
+        "all_historical_checks_pass": false,
+        "qualified_for_live_trading": false,
+        "qualified_for_robot_promotion": false,
+        "next_step": "Prospective unseen paper data and execution-quality audit required"
+      }
+    },
+    {
+      "id": "84bf60fe7613ca8118",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Recherche d'un rebond technique sur ETHUSD suite à une survente en période de volatilité modérée, mesurée sur des cours clôturés.",
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
         ]
       },
       "status": "historical_exploration_only",

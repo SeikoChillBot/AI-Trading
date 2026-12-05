@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-05T10:50:33.320159+00:00",
+  "generated_at": "2026-12-05T13:43:20.177203+00:00",
   "research_date_utc": "2026-12-05",
-  "review_slot": "2026-12-05T06:00Z",
-  "model_last_called_at": "2026-12-05T06:36:36.401771+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-05T12:00Z",
+  "model_last_called_at": "2026-12-05T13:43:20.177203+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-05T06:36:36.401771+00:00",
+  "last_attempt_at": "2026-12-05T13:43:20.177203+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques et des indicateurs de marché au 5 décembre 2026 révèle un régime de tendance baissière prononcée et de forte volatilité (volatilité annualisée sur 30 jours autour de 71% à 84%). Les robots basés sur le momentum, le breakout ou les croisements de moyenne mobile affichent des pertes nettes substantielles et des drawdowns profonds (souvent supérieurs à 75%), similaires ou pires que les positions témoins 'hold'. Historiquement, la quasi-totalité des configurations testées échoue sur des critères de robustesse tels que le rendement net positif après frais doubles ou un nombre suffisant de transactions. Aucune stratégie ne peut être qualifiée de robuste à ce stade. Les observations macroéconomiques et les flux de stablecoins (échantillonnage de transferts importants) ne démontrent aucune causalité directe avec l'action des prix.",
+  "summary": "Analyse du laboratoire Seiko : les observations des 36 robots et des historiques OOS montrent une prédominance de régimes baissiers sur les actifs cryptographiques (BTC, ETH, SOL) avec des rendements nets négatifs et des drawdowns marqués. Aucun robot n'établit une rentabilité future prouvée. Les stratégies testées montrent une sensibilité importante aux coûts de transaction et échouent régulièrement à battre durablement le témoin Hold sur l'ensemble des plis historiques. Les indicateurs macroéconomiques confirment un sentiment de forte contraction (Fear & Greed à 9) et une volatilité annualisée élevée supérieure à 70 %. Les hypothèses formulées doivent être testées prospectivement sans confondre ajustement historique et gain garanti.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,9 +111,10 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Tester un retour à la moyenne combiné à un filtre de volatilité calme pour éviter les faux signaux dans les phases de forte baisse observées actuellement.",
+      "rationale": "Recherche d'un rebond technique sur ETHUSD suite à une survente en période de volatilité modérée, mesurée sur des cours clôturés.",
       "confirmations": [
-        "quiet_volatility"
+        "quiet_volatility",
+        "rsi_oversold"
       ]
     }
   ],
