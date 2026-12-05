@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-05T03:51:33.353468+00:00",
+  "generated_at": "2026-12-05T06:36:36.401771+00:00",
   "research_date_utc": "2026-12-05",
-  "review_slot": "2026-12-05T00:00Z",
-  "model_last_called_at": "2026-12-05T01:02:02.486466+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-05T06:00Z",
+  "model_last_called_at": "2026-12-05T06:36:36.401771+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-05T01:02:02.486466+00:00",
+  "last_attempt_at": "2026-12-05T06:36:36.401771+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des données du laboratoire Seiko au 5 décembre 2026. Le marché crypto subit un régime baissier prononcé couplé à une volatilité élevée (BTCUSD -13.88% sur 1j, -24.10% sur 7j ; ETHUSD -12.40% sur 1j ; SOLUSD -16.16% sur 1j) et un sentiment de peur extrême (Fear & Greed à 9). L'examen des 36 robots montre des rendements nets négatifs généralisés, reflétant la difficulté des approches systématiques testées (momentum, breakout, RSI reversal) dans ce contexte de repli aigu. Les robots hold témoins confirment des baisses importantes mais restent des références immuables. L'analyse historique OOS et forward paper indique des performances nettes négatives et l'échec aux critères stricts de validation (notamment sur le coût des frais doublés et le drawdown). Aucune stratégie n'a prouvé sa robustesse future. Aucun ordre réel ni effet de levier n'est autorisé.",
+  "summary": "L'analyse des robots cryptographiques et des indicateurs de marché au 5 décembre 2026 révèle un régime de tendance baissière prononcée et de forte volatilité (volatilité annualisée sur 30 jours autour de 71% à 84%). Les robots basés sur le momentum, le breakout ou les croisements de moyenne mobile affichent des pertes nettes substantielles et des drawdowns profonds (souvent supérieurs à 75%), similaires ou pires que les positions témoins 'hold'. Historiquement, la quasi-totalité des configurations testées échoue sur des critères de robustesse tels que le rendement net positif après frais doubles ou un nombre suffisant de transactions. Aucune stratégie ne peut être qualifiée de robuste à ce stade. Les observations macroéconomiques et les flux de stablecoins (échantillonnage de transferts importants) ne démontrent aucune causalité directe avec l'action des prix.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -106,25 +106,14 @@
   "desk_notes": [],
   "strategy_designs": [
     {
-      "asset": "BTCUSD",
-      "logic": "volatility_gate",
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées en période de forte volatilité baissière pour limiter l'exposition aux faux signaux de breakout.",
+      "rationale": "Tester un retour à la moyenne combiné à un filtre de volatilité calme pour éviter les faux signaux dans les phases de forte baisse observées actuellement.",
       "confirmations": [
-        "active_volatility"
-      ]
-    },
-    {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 10,
-      "threshold_pct": 2.0,
-      "max_hold_days": 1,
-      "rationale": "Tenter de capturer un rebond technique de court terme sur seuil de survente en période de repli marqué.",
-      "confirmations": [
-        "rsi_oversold"
+        "quiet_volatility"
       ]
     }
   ],
