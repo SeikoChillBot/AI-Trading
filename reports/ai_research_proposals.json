@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-05T16:35:14.396425+00:00",
+  "generated_at": "2026-12-05T19:26:39.944672+00:00",
   "research_date_utc": "2026-12-05",
-  "review_slot": "2026-12-05T12:00Z",
-  "model_last_called_at": "2026-12-05T13:43:20.177203+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-05T18:00Z",
+  "model_last_called_at": "2026-12-05T19:26:39.944672+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-05T13:43:20.177203+00:00",
+  "last_attempt_at": "2026-12-05T19:26:39.944672+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse du laboratoire Seiko : les observations des 36 robots et des historiques OOS montrent une prédominance de régimes baissiers sur les actifs cryptographiques (BTC, ETH, SOL) avec des rendements nets négatifs et des drawdowns marqués. Aucun robot n'établit une rentabilité future prouvée. Les stratégies testées montrent une sensibilité importante aux coûts de transaction et échouent régulièrement à battre durablement le témoin Hold sur l'ensemble des plis historiques. Les indicateurs macroéconomiques confirment un sentiment de forte contraction (Fear & Greed à 9) et une volatilité annualisée élevée supérieure à 70 %. Les hypothèses formulées doivent être testées prospectivement sans confondre ajustement historique et gain garanti.",
+  "summary": "Analyse du laboratoire Seiko (5 décembre 2026) : les indicateurs de marché reflètent une correction prononcée sur les cryptos (régime de tendance baissière et volatilité élevée, sentiment à l'indice de peur à 9). Les robots actifs affichent des performances historiques négatives généralisées après frais, confirmant la difficulté des approches de momentum et de réversion à battre le simple maintien (Hold) de manière robuste. Aucune preuve de rentabilité future n'est avérée. Les tests prospectifs exigent une prudence absolue et l'utilisation de données entièrement inédites.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -106,12 +106,23 @@
   "desk_notes": [],
   "strategy_designs": [
     {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
+      "asset": "BTCUSD",
+      "logic": "volatility_gate",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Recherche d'un rebond technique sur ETHUSD suite à une survente en période de volatilité modérée, mesurée sur des cours clôturés.",
+      "rationale": "Filtrer les entrées sur BTCUSD lorsque la volatilité dépasse le seuil critique pour éviter les faux signaux en période de panique baissière.",
+      "confirmations": [
+        "active_volatility"
+      ]
+    },
+    {
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Tenter de capturer des rebonds de survente sur ETHUSD uniquement lorsque la volatilité sous-jacente se calme, limitant ainsi l'exposition aux chutes continues.",
       "confirmations": [
         "quiet_volatility",
         "rsi_oversold"
