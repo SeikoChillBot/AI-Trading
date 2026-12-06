@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-05T23:23:24.133648+00:00",
-  "research_date_utc": "2026-12-05",
-  "review_slot": "2026-12-05T18:00Z",
-  "model_last_called_at": "2026-12-05T19:26:39.944672+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-06T02:13:24.528947+00:00",
+  "research_date_utc": "2026-12-06",
+  "review_slot": "2026-12-06T00:00Z",
+  "model_last_called_at": "2026-12-06T02:13:24.528947+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-05T19:26:39.944672+00:00",
+  "last_attempt_at": "2026-12-06T02:13:24.528947+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse du laboratoire Seiko (5 décembre 2026) : les indicateurs de marché reflètent une correction prononcée sur les cryptos (régime de tendance baissière et volatilité élevée, sentiment à l'indice de peur à 9). Les robots actifs affichent des performances historiques négatives généralisées après frais, confirmant la difficulté des approches de momentum et de réversion à battre le simple maintien (Hold) de manière robuste. Aucune preuve de rentabilité future n'est avérée. Les tests prospectifs exigent une prudence absolue et l'utilisation de données entièrement inédites.",
+  "summary": "Analyse critique des données de laboratoire Seiko : sur la base des observations de marché (changements négatifs sur 1j/7j/30j, volatilité annualisée élevée autour de 70-82 % et sentiment de peur extrême à 8), les robots testés affichent des performances historiques dégradées et des rendements nets négatifs après frais et drawdowns importants. Aucune stratégie ne prouve une robustesse future face aux coûts et aux régimes de baisses. Les robots hold et les variantes testées montrent que le simple achat-conservation ou l'application de règles basiques ne garantit pas la rentabilité. Les hypothèses antérieures échouent majoritairement sur les critères de rentabilité nette positive et de résistance aux frais doublés. Aucune promesse de rendement n'est formulée.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -25,10 +25,10 @@
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 2,
         "closed_trades": 8,
-        "avg_net_return_pct": -3.0924,
-        "avg_excess_vs_hold_points": 7.09,
-        "avg_net_return_double_cost_pct": -5.4721,
-        "worst_drawdown_pct": 21.4862,
+        "avg_net_return_pct": -3.3304,
+        "avg_excess_vs_hold_points": 7.4586,
+        "avg_net_return_double_cost_pct": -5.7001,
+        "worst_drawdown_pct": 23.0321,
         "latest_research_parameters": {
           "window": 40,
           "buffer": 0.02
@@ -50,11 +50,11 @@
         "positive_oos_folds": 3,
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 3,
-        "closed_trades": 6,
-        "avg_net_return_pct": 0.0504,
-        "avg_excess_vs_hold_points": 10.4966,
-        "avg_net_return_double_cost_pct": -2.0897,
-        "worst_drawdown_pct": 26.917,
+        "closed_trades": 7,
+        "avg_net_return_pct": -1.0436,
+        "avg_excess_vs_hold_points": 10.7354,
+        "avg_net_return_double_cost_pct": -3.3724,
+        "worst_drawdown_pct": 26.9191,
         "latest_research_parameters": {
           "window": 40,
           "buffer": 0.005
@@ -62,7 +62,7 @@
         "research_checks": {
           "six_or_more_oos_folds": true,
           "twenty_or_more_closed_trades": false,
-          "positive_average_net_return": true,
+          "positive_average_net_return": false,
           "beats_hold_in_most_folds": false,
           "positive_average_with_double_costs": false,
           "drawdown_below_20_pct": false
@@ -76,10 +76,10 @@
         "positive_oos_folds": 1,
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 1,
-        "closed_trades": 14,
-        "avg_net_return_pct": -6.2248,
-        "avg_excess_vs_hold_points": 2.6147,
-        "avg_net_return_double_cost_pct": -9.5466,
+        "closed_trades": 16,
+        "avg_net_return_pct": -7.1405,
+        "avg_excess_vs_hold_points": 3.1984,
+        "avg_net_return_double_cost_pct": -10.414,
         "worst_drawdown_pct": 35.0085,
         "latest_research_parameters": {
           "window": 10,
@@ -104,31 +104,7 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [
-    {
-      "asset": "BTCUSD",
-      "logic": "volatility_gate",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Filtrer les entrées sur BTCUSD lorsque la volatilité dépasse le seuil critique pour éviter les faux signaux en période de panique baissière.",
-      "confirmations": [
-        "active_volatility"
-      ]
-    },
-    {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 10,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Tenter de capturer des rebonds de survente sur ETHUSD uniquement lorsque la volatilité sous-jacente se calme, limitant ainsi l'exposition aux chutes continues.",
-      "confirmations": [
-        "quiet_volatility",
-        "rsi_oversold"
-      ]
-    }
-  ],
+  "strategy_designs": [],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,

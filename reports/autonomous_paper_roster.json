@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-05T23:23:25.750005+00:00",
+  "generated_at": "2026-12-06T02:13:27.894096+00:00",
   "mode": "autonomous_independent_paper_research_roster",
   "active_candidate_ids": [],
   "active_candidate_count": 0,
@@ -9,6 +9,7 @@
     "btc_momentum",
     "btc_reversion",
     "btc_rsi",
+    "btc_scalp_conservative",
     "btc_scalp_momentum",
     "eth_ema_cross",
     "eth_momentum",
@@ -19,7 +20,7 @@
     "sol_reversion",
     "sol_scalp_microtrend"
   ],
-  "research_archived_legacy_count": 13,
+  "research_archived_legacy_count": 14,
   "historical_robots": [
     {
       "id": "aapl_hold",
@@ -60,36 +61,36 @@
       "id": "btc_hold",
       "role": "immutable_hold_benchmark",
       "status": "immutable_hold",
-      "historical_net_pct": -47.4405,
+      "historical_net_pct": -48.0705,
       "research_archived": false
     },
     {
       "id": "btc_momentum",
       "role": "tunable_paper_robot",
       "status": "legacy_reference_retained",
-      "historical_net_pct": -86.6922,
+      "historical_net_pct": -86.6205,
       "research_archived": true
     },
     {
       "id": "btc_reversion",
       "role": "tunable_paper_robot",
       "status": "legacy_reference_retained",
-      "historical_net_pct": -56.6729,
+      "historical_net_pct": -57.1802,
       "research_archived": true
     },
     {
       "id": "btc_rsi",
       "role": "tunable_paper_robot",
       "status": "legacy_reference_retained",
-      "historical_net_pct": -87.1174,
+      "historical_net_pct": -87.1145,
       "research_archived": true
     },
     {
       "id": "btc_scalp_conservative",
       "role": "tunable_paper_robot",
       "status": "legacy_reference_retained",
-      "historical_net_pct": -49.6965,
-      "research_archived": false
+      "historical_net_pct": -51.003,
+      "research_archived": true
     },
     {
       "id": "btc_scalp_momentum",
@@ -109,21 +110,21 @@
       "id": "eth_ema_cross",
       "role": "tunable_paper_robot",
       "status": "legacy_reference_retained",
-      "historical_net_pct": -63.6734,
+      "historical_net_pct": -64.8419,
       "research_archived": true
     },
     {
       "id": "eth_hold",
       "role": "immutable_hold_benchmark",
       "status": "immutable_hold",
-      "historical_net_pct": -44.7739,
+      "historical_net_pct": -44.6997,
       "research_archived": false
     },
     {
       "id": "eth_momentum",
       "role": "tunable_paper_robot",
       "status": "legacy_reference_retained",
-      "historical_net_pct": -76.7936,
+      "historical_net_pct": -77.578,
       "research_archived": true
     },
     {
@@ -137,7 +138,7 @@
       "id": "eth_scalp_trailing",
       "role": "tunable_paper_robot",
       "status": "legacy_reference_retained",
-      "historical_net_pct": -85.2462,
+      "historical_net_pct": -85.3879,
       "research_archived": true
     },
     {
@@ -221,7 +222,7 @@
       "id": "sol_hold",
       "role": "immutable_hold_benchmark",
       "status": "immutable_hold",
-      "historical_net_pct": -45.2054,
+      "historical_net_pct": -45.6707,
       "research_archived": false
     },
     {
@@ -235,14 +236,14 @@
       "id": "sol_reversion",
       "role": "tunable_paper_robot",
       "status": "legacy_reference_retained",
-      "historical_net_pct": -64.3287,
+      "historical_net_pct": -64.8548,
       "research_archived": true
     },
     {
       "id": "sol_scalp_microtrend",
       "role": "tunable_paper_robot",
       "status": "legacy_reference_retained",
-      "historical_net_pct": -85.7438,
+      "historical_net_pct": -85.8472,
       "research_archived": true
     },
     {
@@ -392,6 +393,15 @@
       "net_pct": -30.8134,
       "drawdown_pct": 31.9598,
       "closed_roundtrips": 22
+    },
+    {
+      "at": "2026-12-06T02:13:27.894096+00:00",
+      "action": "legacy_research_archived",
+      "robot": "btc_scalp_conservative",
+      "reason": "seven_distinct_daily_reviews",
+      "net_pct": -51.003,
+      "drawdown_pct": 51.4339,
+      "closed_roundtrips": 41
     }
   ],
   "legacy_robots_modified": false,
