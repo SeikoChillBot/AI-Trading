@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T03:17:24.459944+00:00",
+  "generated_at": "2026-12-06T06:03:20.017181+00:00",
   "research_date_utc": "2026-12-06",
-  "review_slot": "2026-12-06T00:00Z",
-  "model_last_called_at": "2026-12-06T02:13:24.528947+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-06T06:00Z",
+  "model_last_called_at": "2026-12-06T06:03:20.017181+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-06T02:13:24.528947+00:00",
+  "last_attempt_at": "2026-12-06T06:03:20.017181+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des données de laboratoire Seiko : sur la base des observations de marché (changements négatifs sur 1j/7j/30j, volatilité annualisée élevée autour de 70-82 % et sentiment de peur extrême à 8), les robots testés affichent des performances historiques dégradées et des rendements nets négatifs après frais et drawdowns importants. Aucune stratégie ne prouve une robustesse future face aux coûts et aux régimes de baisses. Les robots hold et les variantes testées montrent que le simple achat-conservation ou l'application de règles basiques ne garantit pas la rentabilité. Les hypothèses antérieures échouent majoritairement sur les critères de rentabilité nette positive et de résistance aux frais doublés. Aucune promesse de rendement n'est formulée.",
+  "summary": "Analyse du laboratoire Seiko : les robots de la gamme crypto affichent des performances historiques négatives généralisées, subissant des rendements nets fortement déficitaires ainsi que des drawdowns prononcés (souvent supérieurs à 70-80 %), tandis que les robots de type 'hold' jouent un rôle de témoins immuables. Les essais hors échantillon (OOS) et le forward paper (sur 355 observations) confirment des difficultés similaires pour BTCUSD, ETHUSD et SOLUSD. Les indicateurs macroéconomiques et de marché (tels que l'indice de peur et de cupidité à 8, une volatilité annualisée à 30 jours élevée entre 69% et 82%, et des variations négatives marquées sur 7j et 30j) traduisent un régime de marché baissier et volatil. Les tests de robustesse face aux coûts et les recherches de stratégies alternatives (telles que rsi_reversal ou trend_following) échouent systématiquement sur les critères de rentabilité nette positive, de résistance aux doubles frais et de réduction du drawdown sous 20 %. Aucu",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,7 +104,32 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [],
+  "strategy_designs": [
+    {
+      "asset": "BTCUSD",
+      "logic": "trend_following",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Évaluer une approche de suivi de tendance avec filtre de volatilité calme pour tenter de limiter l'exposition lors des phases de forte instabilité baissière observées sur le BTC.",
+      "confirmations": [
+        "ema_uptrend",
+        "quiet_volatility"
+      ]
+    },
+    {
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
+      "threshold_pct": 2.0,
+      "max_hold_days": 1,
+      "rationale": "Tester une règle de retour à la moyenne à court terme combinant un RSI survendu et une volatilité active sur l'ETH, tout en respectant la stricte discipline des coûts.",
+      "confirmations": [
+        "active_volatility",
+        "rsi_oversold"
+      ]
+    }
+  ],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
