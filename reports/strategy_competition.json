@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T11:44:32.423854+00:00",
+  "generated_at": "2026-12-06T13:37:01.383262+00:00",
   "state": "observing_prospective_paper",
   "ranked": [
     {
@@ -199,22 +199,6 @@
       "id": "0ca5b6bf8e7772cfaa",
       "asset": "ETHUSD",
       "logic": "volatility_gate",
-      "source": "gemini_structured_hypothesis",
-      "observed_days": 3,
-      "closed_trades": 0,
-      "net_pct": 0.0,
-      "excess_vs_hold_points": 20.72673,
-      "drawdown_pct": 0.0,
-      "score": 6.218,
-      "stage": "paper_observing",
-      "consecutive_qualified_days": 0,
-      "history_checks_pass": false,
-      "real_orders": false
-    },
-    {
-      "id": "c2181ff9192e69c719",
-      "asset": "ETHUSD",
-      "logic": "trend_following",
       "source": "gemini_structured_hypothesis",
       "observed_days": 3,
       "closed_trades": 0,
@@ -575,6 +559,22 @@
       "drawdown_pct": 24.39718,
       "score": -37.0632,
       "stage": "paper_observing",
+      "consecutive_qualified_days": 0,
+      "history_checks_pass": false,
+      "real_orders": false
+    },
+    {
+      "id": "f69e4c764448028be0",
+      "asset": "ETHUSD",
+      "logic": "mean_reversion",
+      "source": "gemini_structured_hypothesis",
+      "observed_days": 0,
+      "closed_trades": 0,
+      "net_pct": null,
+      "excess_vs_hold_points": null,
+      "drawdown_pct": 0.0,
+      "score": null,
+      "stage": "awaiting_prospective_evidence",
       "consecutive_qualified_days": 0,
       "history_checks_pass": false,
       "real_orders": false

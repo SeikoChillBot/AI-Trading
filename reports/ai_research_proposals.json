@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T11:44:30.914606+00:00",
+  "generated_at": "2026-12-06T13:36:57.200074+00:00",
   "research_date_utc": "2026-12-06",
-  "review_slot": "2026-12-06T06:00Z",
-  "model_last_called_at": "2026-12-06T06:03:20.017181+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-06T12:00Z",
+  "model_last_called_at": "2026-12-06T13:36:57.200074+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-06T06:03:20.017181+00:00",
+  "last_attempt_at": "2026-12-06T13:36:57.200074+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse du laboratoire Seiko : les robots de la gamme crypto affichent des performances historiques négatives généralisées, subissant des rendements nets fortement déficitaires ainsi que des drawdowns prononcés (souvent supérieurs à 70-80 %), tandis que les robots de type 'hold' jouent un rôle de témoins immuables. Les essais hors échantillon (OOS) et le forward paper (sur 355 observations) confirment des difficultés similaires pour BTCUSD, ETHUSD et SOLUSD. Les indicateurs macroéconomiques et de marché (tels que l'indice de peur et de cupidité à 8, une volatilité annualisée à 30 jours élevée entre 69% et 82%, et des variations négatives marquées sur 7j et 30j) traduisent un régime de marché baissier et volatil. Les tests de robustesse face aux coûts et les recherches de stratégies alternatives (telles que rsi_reversal ou trend_following) échouent systématiquement sur les critères de rentabilité nette positive, de résistance aux doubles frais et de réduction du drawdown sous 20 %. Aucu",
+  "summary": "Analyse quantitative du laboratoire Seiko au 6 décembre 2026. Les données de marché montrent un régime persistant de tendance baissière (downtrend) combiné à une volatilité élevée sur BTCUSD, ETHUSD et SOLUSD, avec des variations sur 30 jours comprises entre -36.60% et -43.37% et un indice de peur et d'avidité (Fear & Greed) extrêmement bas à 8. Les historiques de robots de trading (momentum, reversion, breakout, RSI, etc.) affichent des pertes nettes substantielles et des drawdowns élevés dépassant fréquemment 70-85 %, confirmant la vulnérabilité de ces stratégies aux marchés baissiers prolongés et aux frottements de frais. Les robots 'hold' témoins restent négatifs mais subissent des drawdowns moindres que la majorité des approches actives. Les tests historiques sur les folds OOS échouent régulièrement aux critères rigoureux de rentabilité nette positive et de résistance aux frais doublés. Aucune stratégie ne prouve de supériorité future garantie. Les propositions de stratégies et d'",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -107,25 +107,23 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "trend_following",
+      "logic": "volatility_gate",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Évaluer une approche de suivi de tendance avec filtre de volatilité calme pour tenter de limiter l'exposition lors des phases de forte instabilité baissière observées sur le BTC.",
+      "rationale": "Filtrer les périodes de panique par un seuil de volatilité modérée pour éviter les faux signaux de breakout en tendance baissière forte, testé en portefeuille fictif séparé de 20 USD.",
       "confirmations": [
-        "ema_uptrend",
         "quiet_volatility"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "rsi_reversal",
+      "logic": "mean_reversion",
       "lookback_days": 10,
       "threshold_pct": 2.0,
       "max_hold_days": 1,
-      "rationale": "Tester une règle de retour à la moyenne à court terme combinant un RSI survendu et une volatilité active sur l'ETH, tout en respectant la stricte discipline des coûts.",
+      "rationale": "Chercher des rebonds techniques de court terme sur ETHUSD lors de conditions de survente prononcée, évalué strictement hors échantillon avec un budget fictif de 20 USD.",
       "confirmations": [
-        "active_volatility",
         "rsi_oversold"
       ]
     }
