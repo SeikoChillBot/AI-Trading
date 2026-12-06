@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T16:26:41.438237+00:00",
+  "generated_at": "2026-12-06T19:12:44.833895+00:00",
   "research_date_utc": "2026-12-06",
-  "review_slot": "2026-12-06T12:00Z",
-  "model_last_called_at": "2026-12-06T13:36:57.200074+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-06T18:00Z",
+  "model_last_called_at": "2026-12-06T19:12:44.833895+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-06T13:36:57.200074+00:00",
+  "last_attempt_at": "2026-12-06T19:12:44.833895+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse quantitative du laboratoire Seiko au 6 décembre 2026. Les données de marché montrent un régime persistant de tendance baissière (downtrend) combiné à une volatilité élevée sur BTCUSD, ETHUSD et SOLUSD, avec des variations sur 30 jours comprises entre -36.60% et -43.37% et un indice de peur et d'avidité (Fear & Greed) extrêmement bas à 8. Les historiques de robots de trading (momentum, reversion, breakout, RSI, etc.) affichent des pertes nettes substantielles et des drawdowns élevés dépassant fréquemment 70-85 %, confirmant la vulnérabilité de ces stratégies aux marchés baissiers prolongés et aux frottements de frais. Les robots 'hold' témoins restent négatifs mais subissent des drawdowns moindres que la majorité des approches actives. Les tests historiques sur les folds OOS échouent régulièrement aux critères rigoureux de rentabilité nette positive et de résistance aux frais doublés. Aucune stratégie ne prouve de supériorité future garantie. Les propositions de stratégies et d'",
+  "summary": "L'analyse des robots cryptographiques montre des rendements nets historiques négatifs généralisés, avec des drawdowns importants (ex. BTC Momentum à -86.26%). Aucun robot n'affiche une rentabilité avérée ou une supériorité systématique par rapport au simple maintien (Hold), dont les témoins restent immuables. Les tests historiques sur les folds et les scénarios de doublement des coûts confirment que les stratégies basées sur la tendance ou le retour à la moyenne échouent majoritairement à maintenir un rendement positif après frais. Les données du marché (Fear & Greed à 8, fortes baisses sur 30 jours) s'inscrivent dans un régime de forte volatilité baissière.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -107,22 +107,23 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "volatility_gate",
+      "logic": "trend_following",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les périodes de panique par un seuil de volatilité modérée pour éviter les faux signaux de breakout en tendance baissière forte, testé en portefeuille fictif séparé de 20 USD.",
+      "rationale": "Tester une logique de suivi de tendance avec confirmation par moyenne mobile exponentielle en période de volatilité active, afin d'observer la résistance aux coûts de transaction.",
       "confirmations": [
-        "quiet_volatility"
+        "active_volatility",
+        "ema_uptrend"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "mean_reversion",
+      "logic": "rsi_reversal",
       "lookback_days": 10,
-      "threshold_pct": 2.0,
+      "threshold_pct": 1.0,
       "max_hold_days": 1,
-      "rationale": "Chercher des rebonds techniques de court terme sur ETHUSD lors de conditions de survente prononcée, évalué strictement hors échantillon avec un budget fictif de 20 USD.",
+      "rationale": "Évaluer un retournement basé sur le RSI en zone de survente sur des horizons courts, pour vérifier si l'ajustement du seuil améliore la sélectivité des ordres.",
       "confirmations": [
         "rsi_oversold"
       ]

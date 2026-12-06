@@ -1,16 +1,12 @@
 # AIT — Atelier autonome de stratégies
 
-Bilan du 2026-12-06T16:26:41.560460+00:00. Simulation et recherche seulement.
+Bilan du 2026-12-06T19:12:47.340018+00:00. Simulation et recherche seulement.
 
-Hypothèses conservées : 80 ; proposées par Gemini : 44 ; rejouées sur l'histoire : 80.
+Hypothèses conservées : 80 ; proposées par Gemini : 45 ; rejouées sur l'histoire : 80.
 
 Les stratégies sont définies par un langage de règles borné ; aucun code IA n'est exécuté.
 Les replay historiques ne sont PAS une preuve hors échantillon vierge : Gemini a pu voir les mêmes cours.
 Les 36 robots et leurs témoins ne sont jamais modifiés par cet atelier.
-
-- 3c4daeb96196d3a1d4 ETHUSD / rsi_reversal / 10 j / 0.5% : moyenne historique 0.0%, 3/6 fenêtres au-dessus de Hold
-
-- 1b844c1407f68b80fa SOLUSD / mean_reversion / 10 j / 2.0% : moyenne historique 0.0%, 4/6 fenêtres au-dessus de Hold
 
 - 466b33afdbd2477fb3 SOLUSD / rsi_reversal / 20 j / 1.0% : moyenne historique 0.0%, 4/6 fenêtres au-dessus de Hold
 
@@ -31,3 +27,7 @@ Les 36 robots et leurs témoins ne sont jamais modifiés par cet atelier.
 - 471075410323282bfc ETHUSD / rsi_reversal / 10 j / 1.0% : moyenne historique -8.4247%, 3/6 fenêtres au-dessus de Hold
 
 - f69e4c764448028be0 ETHUSD / mean_reversion / 10 j / 2.0% : moyenne historique -21.9634%, 2/6 fenêtres au-dessus de Hold
+
+- 3b16048734ea34d93e BTCUSD / trend_following / 20 j / 1.0% : moyenne historique -2.3805%, 3/6 fenêtres au-dessus de Hold
+
+- f2cb6c653558baa4d9 ETHUSD / rsi_reversal / 10 j / 1.0% : moyenne historique -21.9444%, 2/6 fenêtres au-dessus de Hold

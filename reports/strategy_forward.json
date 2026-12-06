@@ -1,31 +1,14 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T16:26:42.880590+00:00",
+  "generated_at": "2026-12-06T19:12:48.469143+00:00",
   "tracked": 36,
-  "archived_trials": 44,
+  "archived_trials": 45,
   "capacity_limit": 36,
   "deferred_hypotheses": 33,
-  "protected_immature_tracks": 36,
+  "protected_immature_tracks": 35,
   "robots_modified": false,
   "real_orders": false,
   "trials": [
-    {
-      "id": "a24cc20211caa35b68",
-      "source": "gemini_structured_hypothesis",
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "observed_days": 4,
-      "closed_trades": 1,
-      "net_pct": -16.49463,
-      "excess_vs_hold_points": 5.00877,
-      "hold_net_pct": -21.5034,
-      "excess_vs_cash_points": -16.49463,
-      "orders": 2,
-      "inactive_vs_hold": false,
-      "max_drawdown_pct": 16.57265,
-      "status": "observing_paper_only",
-      "sufficient_evidence": false
-    },
     {
       "id": "12c1c9c99f9f162130",
       "source": "gemini_structured_hypothesis",
@@ -620,8 +603,34 @@
       "max_drawdown_pct": 0.0,
       "status": "awaiting_new_daily_candle",
       "sufficient_evidence": false
+    },
+    {
+      "id": "f2cb6c653558baa4d9",
+      "source": "gemini_structured_hypothesis",
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
+      "observed_days": 0,
+      "closed_trades": 0,
+      "net_pct": null,
+      "excess_vs_hold_points": null,
+      "hold_net_pct": null,
+      "excess_vs_cash_points": null,
+      "orders": 0,
+      "inactive_vs_hold": true,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle",
+      "sufficient_evidence": false
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "id": "f2cb6c653558baa4d9",
+      "status": "forward_paper_registered"
+    },
+    {
+      "id": "a24cc20211caa35b68",
+      "status": "archived_capacity_rotation"
+    }
+  ],
   "warning": "Forward paper fills are modeled after daily candle closure, not real executable orders; no profitability proven."
 }
