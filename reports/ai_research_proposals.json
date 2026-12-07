@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-07T11:59:48.203526+00:00",
+  "generated_at": "2026-12-07T14:50:26.708417+00:00",
   "research_date_utc": "2026-12-07",
-  "review_slot": "2026-12-07T06:00Z",
-  "model_last_called_at": "2026-12-07T06:19:11.627312+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-07T12:00Z",
+  "model_last_called_at": "2026-12-07T14:50:26.708417+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-07T06:19:11.627312+00:00",
+  "last_attempt_at": "2026-12-07T14:50:26.708417+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse du laboratoire Seiko au 7 décembre 2026. Les données de marché indiquent un régime persistant de tendance baissière (downtrend) conjugué à une forte volatilité annualisée (entre 76 % et 87 %) sur les cryptomonnaies BTCUSD, ETHUSD et SOLUSD, avec un indice de peur et d'avarice extrêmement bas (Fear & Greed à 6). Les robots de la catégorie 'crypto' affichent des rendements nets historiques largement négatifs et des drawdowns prononcés (souvent supérieurs à 75-85 %), confirmant les échecs récurrents des stratégies de momentum, de rupture ou de retour à la moyenne face aux frais et à la structure de marché. Les tests historiques sur les folds et les optimisations indépendantes démontrent l'échec récurrent face aux coûts doublés et l'incapacité à surpassement constant le simple témoin Hold, qui reste lui-même en perte sur la période. Aucune stratégie n'a prouvé de robustesse prospective. Les ajustements et propositions de stratégies doivent être traités comme des hypothèses strictem",
+  "summary": "Analyse du laboratoire Seiko : les robots de la catégorie crypto affichent des performances historiques nettes négatives après frais (ex. BTC Momentum à -86.25 % et des drawdowns similaires), tandis que les portefeuilles multi-actifs résistent mieux (VNQ Hold positif à +3.20 %, SPY Trend20 à -0.91 %). Les indicateurs de sentiment indiquent un régime de peur extrême (Fear & Greed à 6) couplé à une volatilité annualisée élevée (>75 % sur l'ensemble des cryptos). Aucun robot ne démontre de supériorité validée prospectivement et les rediffusions historiques montrent des échecs récurrents face aux doubles coûts et aux tests de robustesse (ex. e479ae72b99b4fe77f). L'hypothèse de base reste l'absence de rentabilité garantie : l'ajustement des seuils (conservative/responsive) ne modifie que les conditions de déclenchement du signal et en aucun cas les risques engagés ou les garanties de capital.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,30 +104,7 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [
-    {
-      "asset": "BTCUSD",
-      "logic": "volatility_gate",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Filtrer les périodes de forte volatilité pour éviter les faux signaux de breakout en régime baissier.",
-      "confirmations": [
-        "active_volatility"
-      ]
-    },
-    {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 40,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Identifier des conditions de survente prononcée en phase de correction prolongée pour tester un rebond.",
-      "confirmations": [
-        "rsi_oversold"
-      ]
-    }
-  ],
+  "strategy_designs": [],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
