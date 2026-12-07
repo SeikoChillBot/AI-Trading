@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-07T15:31:15.013138+00:00",
+  "generated_at": "2026-12-07T18:21:38.071425+00:00",
   "research_date_utc": "2026-12-07",
-  "review_slot": "2026-12-07T12:00Z",
-  "model_last_called_at": "2026-12-07T14:50:26.708417+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-07T18:00Z",
+  "model_last_called_at": "2026-12-07T18:21:38.071425+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-07T14:50:26.708417+00:00",
+  "last_attempt_at": "2026-12-07T18:21:38.071425+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse du laboratoire Seiko : les robots de la catégorie crypto affichent des performances historiques nettes négatives après frais (ex. BTC Momentum à -86.25 % et des drawdowns similaires), tandis que les portefeuilles multi-actifs résistent mieux (VNQ Hold positif à +3.20 %, SPY Trend20 à -0.91 %). Les indicateurs de sentiment indiquent un régime de peur extrême (Fear & Greed à 6) couplé à une volatilité annualisée élevée (>75 % sur l'ensemble des cryptos). Aucun robot ne démontre de supériorité validée prospectivement et les rediffusions historiques montrent des échecs récurrents face aux doubles coûts et aux tests de robustesse (ex. e479ae72b99b4fe77f). L'hypothèse de base reste l'absence de rentabilité garantie : l'ajustement des seuils (conservative/responsive) ne modifie que les conditions de déclenchement du signal et en aucun cas les risques engagés ou les garanties de capital.",
+  "summary": "Analyse critique des robots et des historiques des laboratoires Seiko au 2026-12-07. Les marchés crypto observent des régimes de forte volatilité et de tendance baissière marquée sur 30 jours (BTCUSD -38.76%, ETHUSD -36.00%, SOLUSD -32.08%), malgré un rebond sur 1 jour. Les robots testés affichent majoritairement des pertes nettes importantes et des drawdowns élevés, dépassant souvent -70% à -86%, ce qui échoue à prouver une robustesse face au simple Hold ou à la résistance aux frais de transaction. Les performances historiques hors échantillon (OOS) et les simulations prospectives sur BTC, ETH et SOL confirment la difficulté récurrente des stratégies de momentum, de retour à la moyenne ou de breakout à générer un rendement net positif après frais et coûts de doublement. Aucune stratégie ne peut être qualifiée de rentable de manière prospective sans validation indépendante future, la recherche répétée sur les mêmes holdouts présentant un risque élevé de surajustement (overfitting).",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,7 +104,31 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [],
+  "strategy_designs": [
+    {
+      "asset": "BTCUSD",
+      "logic": "volatility_gate",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Filtrer les périodes de forte volatilité pour éviter les faux signaux de breakout tout en limitant l'exposition en tendance baissière.",
+      "confirmations": [
+        "active_volatility"
+      ]
+    },
+    {
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
+      "threshold_pct": 1.0,
+      "max_hold_days": 1,
+      "rationale": "Rechercher des rebonds de court terme dans des contextes de survente modérée avec un filtre de volatilité calme.",
+      "confirmations": [
+        "quiet_volatility",
+        "rsi_oversold"
+      ]
+    }
+  ],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
