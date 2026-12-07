@@ -1,95 +1,65 @@
 {
   "version": 1,
-  "updated": "2026-12-06T03:17:56.688611+00:00",
-  "last_bar": "2026-12-05",
+  "updated": "2026-12-07T03:34:28.661945+00:00",
+  "last_bar": "2026-12-06",
   "mode": "paper_only",
   "real_orders": false,
   "capital_real": 0,
   "paper_budget_usd": 1000,
   "data_source": "Kraken closed UTC daily OHLC",
   "legacy": {
-    "hypotheses": 125,
+    "hypotheses": 127,
     "failure_patterns": {
-      "positive_with_double_costs": 122,
-      "positive_average_net": 115,
-      "enough_closed_trades": 87,
-      "beats_hold_in_most_folds": 77,
-      "drawdown_under_20_pct": 47
+      "positive_with_double_costs": 124,
+      "positive_average_net": 117,
+      "enough_closed_trades": 88,
+      "beats_hold_in_most_folds": 80,
+      "drawdown_under_20_pct": 48
     },
     "tested_families": {
-      "trend_following": 12,
+      "trend_following": 13,
       "mean_reversion": 20,
       "breakout": 25,
       "ema_trend": 15,
-      "rsi_reversal": 45,
+      "rsi_reversal": 46,
       "volatility_gate": 8
     },
     "idea_count": 80,
     "source_hashes": {
-      "reports/scientific_memory.json": "51e59dfef3fc86ff9ba3252ffc88168464deb35c6362e28edc290b70fd9fb7ab",
-      "state/strategy_knowledge_base.json": "b182cd7a8ff04b285e494f866363a65ef515162d6c7d9915371b90ce50fec2fe"
+      "reports/scientific_memory.json": "be8ba22df464c3807a1871551d746b45a0970fde124ce2eea9af95c517818b58",
+      "state/strategy_knowledge_base.json": "e1ca1c0c5a6dd7c4fddaef6ee5e6e1bccef202bd89c7ec52d08d0859d02d00bf"
     },
     "policy": "Historical evidence informs cost stress and low-turnover grid; never counts as independent validation."
   },
   "advice": "gemini_no_compatible_idea",
   "status": "cash_research",
   "current": {
-    "id": 1,
-    "frozen_at": "2026-11-29T21:04:00.696970+00:00",
-    "start": "2026-11-30",
-    "history_hash": "900271ae4fbd677143f2be37bd23b687b55b1885ec72601cb10e32da7d3b5769",
+    "id": 2,
+    "frozen_at": "2026-12-07T03:34:28.660736+00:00",
+    "start": "2026-12-08",
+    "history_hash": "ea30b182ffda763ce963567a236fb589784385f924b078ad71179ac1b31e3086",
     "code_version": 1,
     "screen": {
-      "tested": 40,
+      "tested": 39,
       "screen_score": 0.0,
       "candidate": null,
-      "screen_end": "2026-07-07",
-      "historical_end": "2026-11-28",
+      "screen_end": "2026-07-13",
+      "historical_end": "2026-12-06",
       "top": {
         "family": "mean_reversion",
         "assets": [
-          "ETH"
+          "BTC"
         ],
-        "lookback": 60
+        "lookback": 150
       },
       "screen_scores": [
         {
           "spec": {
             "family": "mean_reversion",
             "assets": [
-              "ETH"
+              "BTC"
             ],
-            "lookback": 60
-          },
-          "min_stress_net": 0.0
-        },
-        {
-          "spec": {
-            "family": "breakout",
-            "assets": [
-              "ETH"
-            ],
-            "lookback": 120
-          },
-          "min_stress_net": 0.0
-        },
-        {
-          "spec": {
-            "family": "mean_reversion",
-            "assets": [
-              "ETH"
-            ],
-            "lookback": 30
-          },
-          "min_stress_net": 0.0
-        },
-        {
-          "spec": {
-            "family": "breakout",
-            "assets": [
-              "SOL"
-            ],
-            "lookback": 60
+            "lookback": 150
           },
           "min_stress_net": 0.0
         },
@@ -99,17 +69,37 @@
             "assets": [
               "SOL"
             ],
-            "lookback": 30
+            "lookback": 150
           },
           "min_stress_net": 0.0
         },
         {
           "spec": {
-            "family": "mean_reversion",
+            "family": "breakout",
             "assets": [
               "ETH"
             ],
-            "lookback": 120
+            "lookback": 150
+          },
+          "min_stress_net": 0.0
+        },
+        {
+          "spec": {
+            "family": "breakout",
+            "assets": [
+              "BTC"
+            ],
+            "lookback": 90
+          },
+          "min_stress_net": 0.0
+        },
+        {
+          "spec": {
+            "family": "breakout",
+            "assets": [
+              "ETH"
+            ],
+            "lookback": 45
           },
           "min_stress_net": 0.0
         },
@@ -119,17 +109,17 @@
             "assets": [
               "SOL"
             ],
-            "lookback": 120
+            "lookback": 45
           },
           "min_stress_net": 0.0
         },
         {
           "spec": {
-            "family": "mean_reversion",
+            "family": "breakout",
             "assets": [
-              "ETH"
+              "BTC"
             ],
-            "lookback": 20
+            "lookback": 150
           },
           "min_stress_net": 0.0
         },
@@ -139,7 +129,37 @@
             "assets": [
               "BTC"
             ],
-            "lookback": 60
+            "lookback": 45
+          },
+          "min_stress_net": 0.0
+        },
+        {
+          "spec": {
+            "family": "breakout",
+            "assets": [
+              "SOL"
+            ],
+            "lookback": 150
+          },
+          "min_stress_net": 0.0
+        },
+        {
+          "spec": {
+            "family": "mean_reversion",
+            "assets": [
+              "ETH"
+            ],
+            "lookback": 45
+          },
+          "min_stress_net": 0.0
+        },
+        {
+          "spec": {
+            "family": "breakout",
+            "assets": [
+              "SOL"
+            ],
+            "lookback": 90
           },
           "min_stress_net": 0.0
         },
@@ -149,7 +169,37 @@
             "assets": [
               "SOL"
             ],
-            "lookback": 120
+            "lookback": 90
+          },
+          "min_stress_net": 0.0
+        },
+        {
+          "spec": {
+            "family": "mean_reversion",
+            "assets": [
+              "BTC"
+            ],
+            "lookback": 90
+          },
+          "min_stress_net": 0.0
+        },
+        {
+          "spec": {
+            "family": "mean_reversion",
+            "assets": [
+              "ETH"
+            ],
+            "lookback": 90
+          },
+          "min_stress_net": 0.0
+        },
+        {
+          "spec": {
+            "family": "mean_reversion",
+            "assets": [
+              "ETH"
+            ],
+            "lookback": 150
           },
           "min_stress_net": 0.0
         },
@@ -159,17 +209,7 @@
             "assets": [
               "SOL"
             ],
-            "lookback": 60
-          },
-          "min_stress_net": 0.0
-        },
-        {
-          "spec": {
-            "family": "breakout",
-            "assets": [
-              "BTC"
-            ],
-            "lookback": 120
+            "lookback": 45
           },
           "min_stress_net": 0.0
         },
@@ -179,49 +219,9 @@
             "assets": [
               "ETH"
             ],
-            "lookback": 30
+            "lookback": 90
           },
-          "min_stress_net": -0.025855248792327812
-        },
-        {
-          "spec": {
-            "family": "breakout",
-            "assets": [
-              "ETH"
-            ],
-            "lookback": 60
-          },
-          "min_stress_net": -0.025855248792327812
-        },
-        {
-          "spec": {
-            "family": "mean_reversion",
-            "assets": [
-              "BTC"
-            ],
-            "lookback": 120
-          },
-          "min_stress_net": -0.03342381694078389
-        },
-        {
-          "spec": {
-            "family": "mean_reversion",
-            "assets": [
-              "BTC"
-            ],
-            "lookback": 30
-          },
-          "min_stress_net": -0.03342381694078389
-        },
-        {
-          "spec": {
-            "family": "trend",
-            "assets": [
-              "BTC"
-            ],
-            "lookback": 30
-          },
-          "min_stress_net": -0.040933817978791365
+          "min_stress_net": 0.0
         },
         {
           "spec": {
@@ -229,79 +229,9 @@
             "assets": [
               "BTC"
             ],
-            "lookback": 120
+            "lookback": 150
           },
-          "min_stress_net": -0.04241784322121589
-        },
-        {
-          "spec": {
-            "family": "breakout",
-            "assets": [
-              "BTC"
-            ],
-            "lookback": 30
-          },
-          "min_stress_net": -0.053518160346119004
-        },
-        {
-          "spec": {
-            "family": "breakout",
-            "assets": [
-              "BTC"
-            ],
-            "lookback": 60
-          },
-          "min_stress_net": -0.053518160346119004
-        },
-        {
-          "spec": {
-            "family": "trend",
-            "assets": [
-              "ETH"
-            ],
-            "lookback": 60
-          },
-          "min_stress_net": -0.06483538339096084
-        },
-        {
-          "spec": {
-            "family": "trend",
-            "assets": [
-              "BTC"
-            ],
-            "lookback": 60
-          },
-          "min_stress_net": -0.07082928215047757
-        },
-        {
-          "spec": {
-            "family": "breakout",
-            "assets": [
-              "SOL"
-            ],
-            "lookback": 30
-          },
-          "min_stress_net": -0.07232022684217443
-        },
-        {
-          "spec": {
-            "family": "trend",
-            "assets": [
-              "ETH"
-            ],
-            "lookback": 120
-          },
-          "min_stress_net": -0.0850007856087347
-        },
-        {
-          "spec": {
-            "family": "momentum",
-            "assets": [
-              "SOL"
-            ],
-            "lookback": 60
-          },
-          "min_stress_net": -0.0868508767692382
+          "min_stress_net": -0.050206141460501286
         },
         {
           "spec": {
@@ -311,19 +241,19 @@
               "ETH",
               "SOL"
             ],
-            "lookback": 30
+            "lookback": 150
           },
-          "min_stress_net": -0.1003005872526943
+          "min_stress_net": -0.056252910600343986
         },
         {
           "spec": {
-            "family": "momentum",
+            "family": "breakout",
             "assets": [
               "BTC"
             ],
-            "lookback": 60
+            "lookback": 45
           },
-          "min_stress_net": -0.11024309801531729
+          "min_stress_net": -0.06578954221066335
         },
         {
           "spec": {
@@ -331,9 +261,19 @@
             "assets": [
               "BTC"
             ],
-            "lookback": 120
+            "lookback": 45
           },
-          "min_stress_net": -0.11024309801531729
+          "min_stress_net": -0.06578954221066335
+        },
+        {
+          "spec": {
+            "family": "trend",
+            "assets": [
+              "BTC"
+            ],
+            "lookback": 150
+          },
+          "min_stress_net": -0.06578954221066335
         },
         {
           "spec": {
@@ -341,9 +281,9 @@
             "assets": [
               "ETH"
             ],
-            "lookback": 30
+            "lookback": 45
           },
-          "min_stress_net": -0.11113178755268516
+          "min_stress_net": -0.07965770592954713
         },
         {
           "spec": {
@@ -351,9 +291,29 @@
             "assets": [
               "ETH"
             ],
-            "lookback": 120
+            "lookback": 45
           },
-          "min_stress_net": -0.12134039294000121
+          "min_stress_net": -0.07965770592954713
+        },
+        {
+          "spec": {
+            "family": "trend",
+            "assets": [
+              "ETH"
+            ],
+            "lookback": 90
+          },
+          "min_stress_net": -0.07965770592954713
+        },
+        {
+          "spec": {
+            "family": "momentum",
+            "assets": [
+              "SOL"
+            ],
+            "lookback": 45
+          },
+          "min_stress_net": -0.08239029551792831
         },
         {
           "spec": {
@@ -361,9 +321,39 @@
             "assets": [
               "SOL"
             ],
-            "lookback": 60
+            "lookback": 150
           },
-          "min_stress_net": -0.12220457581499966
+          "min_stress_net": -0.08298920166490154
+        },
+        {
+          "spec": {
+            "family": "momentum",
+            "assets": [
+              "SOL"
+            ],
+            "lookback": 150
+          },
+          "min_stress_net": -0.08298920166490154
+        },
+        {
+          "spec": {
+            "family": "momentum",
+            "assets": [
+              "SOL"
+            ],
+            "lookback": 90
+          },
+          "min_stress_net": -0.08298920166490154
+        },
+        {
+          "spec": {
+            "family": "trend",
+            "assets": [
+              "ETH"
+            ],
+            "lookback": 150
+          },
+          "min_stress_net": -0.08903049487152936
         },
         {
           "spec": {
@@ -371,19 +361,9 @@
             "assets": [
               "ETH"
             ],
-            "lookback": 30
+            "lookback": 150
           },
-          "min_stress_net": -0.1298205235627492
-        },
-        {
-          "spec": {
-            "family": "momentum",
-            "assets": [
-              "BTC"
-            ],
-            "lookback": 30
-          },
-          "min_stress_net": -0.13526809599882927
+          "min_stress_net": -0.08903049487152936
         },
         {
           "spec": {
@@ -391,9 +371,49 @@
             "assets": [
               "SOL"
             ],
-            "lookback": 120
+            "lookback": 90
           },
-          "min_stress_net": -0.13542757205231437
+          "min_stress_net": -0.09441449648069389
+        },
+        {
+          "spec": {
+            "family": "trend",
+            "assets": [
+              "SOL"
+            ],
+            "lookback": 45
+          },
+          "min_stress_net": -0.11886984794021527
+        },
+        {
+          "spec": {
+            "family": "momentum",
+            "assets": [
+              "BTC"
+            ],
+            "lookback": 45
+          },
+          "min_stress_net": -0.12219206765828394
+        },
+        {
+          "spec": {
+            "family": "trend",
+            "assets": [
+              "BTC"
+            ],
+            "lookback": 90
+          },
+          "min_stress_net": -0.12219206765828394
+        },
+        {
+          "spec": {
+            "family": "momentum",
+            "assets": [
+              "BTC"
+            ],
+            "lookback": 90
+          },
+          "min_stress_net": -0.13143317348758043
         },
         {
           "spec": {
@@ -403,9 +423,9 @@
               "ETH",
               "SOL"
             ],
-            "lookback": 120
+            "lookback": 45
           },
-          "min_stress_net": -0.14695223844069938
+          "min_stress_net": -0.14274647841162746
         },
         {
           "spec": {
@@ -415,39 +435,9 @@
               "ETH",
               "SOL"
             ],
-            "lookback": 60
+            "lookback": 90
           },
-          "min_stress_net": -0.14899964051567882
-        },
-        {
-          "spec": {
-            "family": "momentum",
-            "assets": [
-              "SOL"
-            ],
-            "lookback": 30
-          },
-          "min_stress_net": -0.151912951065166
-        },
-        {
-          "spec": {
-            "family": "trend",
-            "assets": [
-              "SOL"
-            ],
-            "lookback": 30
-          },
-          "min_stress_net": -0.1577136512989995
-        },
-        {
-          "spec": {
-            "family": "momentum",
-            "assets": [
-              "SOL"
-            ],
-            "lookback": 120
-          },
-          "min_stress_net": -0.15960503519954994
+          "min_stress_net": -0.14921938228942588
         },
         {
           "spec": {
@@ -455,26 +445,20 @@
             "assets": [
               "ETH"
             ],
-            "lookback": 60
+            "lookback": 90
           },
-          "min_stress_net": -0.17257678884118188
+          "min_stress_net": -0.16774384573644419
         }
       ],
       "reason": "no_positive_stress_in_every_fold"
     },
     "advice": {
-      "source": "gemini_inspiration_local_compilation",
-      "timestamp": "2026-11-29T19:05:15.198637+00:00",
-      "ideas": [
-        {
-          "family": "mean_reversion",
-          "assets": [
-            "ETH"
-          ],
-          "lookback": 20
-        }
-      ],
-      "note": "Local rule compilation; thresholds, exits and confirmations are not direct Gemini execution."
+      "source": "gemini_no_compatible_idea",
+      "timestamp": "2026-12-07T00:43:55.358777+00:00",
+      "report_timestamp": "2026-12-07T03:33:29.885381+00:00",
+      "used_cache": true,
+      "ideas": [],
+      "note": "Local rule compilation only; thresholds, exits and confirmations are not direct Gemini execution."
     },
     "assessment": {
       "status": "cash_research",
@@ -487,6 +471,12 @@
       "start": "2026-11-30",
       "status": "cash_research",
       "tested": 40
+    },
+    {
+      "id": 2,
+      "start": "2026-12-08",
+      "status": "cash_research",
+      "tested": 39
     }
   ]
 }
