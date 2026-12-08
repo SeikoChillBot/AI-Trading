@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-07T23:57:24.721973+00:00",
-  "research_date_utc": "2026-12-07",
-  "review_slot": "2026-12-07T18:00Z",
-  "model_last_called_at": "2026-12-07T18:21:38.071425+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-08T02:47:34.947968+00:00",
+  "research_date_utc": "2026-12-08",
+  "review_slot": "2026-12-08T00:00Z",
+  "model_last_called_at": "2026-12-08T02:47:34.947968+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-07T18:21:38.071425+00:00",
+  "last_attempt_at": "2026-12-08T02:47:34.947968+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des robots et des historiques des laboratoires Seiko au 2026-12-07. Les marchés crypto observent des régimes de forte volatilité et de tendance baissière marquée sur 30 jours (BTCUSD -38.76%, ETHUSD -36.00%, SOLUSD -32.08%), malgré un rebond sur 1 jour. Les robots testés affichent majoritairement des pertes nettes importantes et des drawdowns élevés, dépassant souvent -70% à -86%, ce qui échoue à prouver une robustesse face au simple Hold ou à la résistance aux frais de transaction. Les performances historiques hors échantillon (OOS) et les simulations prospectives sur BTC, ETH et SOL confirment la difficulté récurrente des stratégies de momentum, de retour à la moyenne ou de breakout à générer un rendement net positif après frais et coûts de doublement. Aucune stratégie ne peut être qualifiée de rentable de manière prospective sans validation indépendante future, la recherche répétée sur les mêmes holdouts présentant un risque élevé de surajustement (overfitting).",
+  "summary": "Analyse critique des robots Seiko et des observations de marché pour BTCUSD, ETHUSD et SOLUSD. Les historiques montrent des rendements négatifs généralisés pour les robots actifs comparés ou non au Hold, avec des échecs récurrents aux critères de validation (notamment sur les coûts doubles et les drawdowns). Aucun gain futur n'est garanti. Les transferts de stablecoins observés ne prouvent pas l'activité des baleines. Les stratégies de type momentum, rsi ou breakout affichent des drawdowns sévères. Aucune règle de trading ne s'est montrée robuste de manière universelle sur les holdouts.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -24,11 +24,11 @@
         "positive_oos_folds": 2,
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 2,
-        "closed_trades": 9,
-        "avg_net_return_pct": -3.7068,
-        "avg_excess_vs_hold_points": 7.0024,
-        "avg_net_return_double_cost_pct": -6.0697,
-        "worst_drawdown_pct": 24.4052,
+        "closed_trades": 10,
+        "avg_net_return_pct": -2.7215,
+        "avg_excess_vs_hold_points": 7.4495,
+        "avg_net_return_double_cost_pct": -5.2171,
+        "worst_drawdown_pct": 19.1024,
         "latest_research_parameters": {
           "window": 40,
           "buffer": 0.02
@@ -39,7 +39,7 @@
           "positive_average_net_return": false,
           "beats_hold_in_most_folds": false,
           "positive_average_with_double_costs": false,
-          "drawdown_below_20_pct": false
+          "drawdown_below_20_pct": true
         },
         "status": "fails_one_or_more_research_checks",
         "automatic_promotion": false
@@ -47,14 +47,14 @@
       {
         "asset": "ETHUSD",
         "folds": 8,
-        "positive_oos_folds": 2,
+        "positive_oos_folds": 3,
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 2,
-        "closed_trades": 6,
-        "avg_net_return_pct": -0.9622,
-        "avg_excess_vs_hold_points": 11.025,
-        "avg_net_return_double_cost_pct": -3.0743,
-        "worst_drawdown_pct": 27.0267,
+        "closed_trades": 5,
+        "avg_net_return_pct": -1.0114,
+        "avg_excess_vs_hold_points": 10.4545,
+        "avg_net_return_double_cost_pct": -2.9444,
+        "worst_drawdown_pct": 26.9191,
         "latest_research_parameters": {
           "window": 40,
           "buffer": 0.005
@@ -76,10 +76,10 @@
         "positive_oos_folds": 1,
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 1,
-        "closed_trades": 16,
-        "avg_net_return_pct": -6.9857,
-        "avg_excess_vs_hold_points": 3.7164,
-        "avg_net_return_double_cost_pct": -10.235,
+        "closed_trades": 15,
+        "avg_net_return_pct": -5.8009,
+        "avg_excess_vs_hold_points": 4.6367,
+        "avg_net_return_double_cost_pct": -8.8567,
         "worst_drawdown_pct": 35.0085,
         "latest_research_parameters": {
           "window": 10,
@@ -111,20 +111,19 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les périodes de forte volatilité pour éviter les faux signaux de breakout tout en limitant l'exposition en tendance baissière.",
+      "rationale": "Filtrer les périodes de forte volatilité pour limiter le drawdown des robots de tendance sur BTCUSD.",
       "confirmations": [
-        "active_volatility"
+        "quiet_volatility"
       ]
     },
     {
-      "asset": "ETHUSD",
+      "asset": "SOLUSD",
       "logic": "rsi_reversal",
       "lookback_days": 10,
-      "threshold_pct": 1.0,
+      "threshold_pct": 2.0,
       "max_hold_days": 1,
-      "rationale": "Rechercher des rebonds de court terme dans des contextes de survente modérée avec un filtre de volatilité calme.",
+      "rationale": "Capturer des rebonds de survente à court terme sur SOLUSD tout en limitant l'exposition temporelle.",
       "confirmations": [
-        "quiet_volatility",
         "rsi_oversold"
       ]
     }
