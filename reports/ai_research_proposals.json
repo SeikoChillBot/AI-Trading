@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-08T21:24:46.616583+00:00",
-  "research_date_utc": "2026-12-08",
-  "review_slot": "2026-12-08T18:00Z",
-  "model_last_called_at": "2026-12-08T18:39:04.292290+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-09T00:15:46.053839+00:00",
+  "research_date_utc": "2026-12-09",
+  "review_slot": "2026-12-09T00:00Z",
+  "model_last_called_at": "2026-12-09T00:15:46.053839+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-08T18:39:04.292290+00:00",
+  "last_attempt_at": "2026-12-09T00:15:46.053839+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse quantitative du laboratoire Seiko au 2026-12-08. Les robots de trading actif sur crypto (momentum, reversion, breakout, RSI, scalp) enregistrent des pertes nettes substantielles et des drawdowns élevés (souvent >75%), subissant fortement les frais et les régimes de forte volatilité baissière observés sur BTCUSD, ETHUSD et SOLUSD (volatilité annualisée entre 76% et 88%). Le sentiment de marché se maintient à un niveau de peur extrême (Fear & Greed Index à 7). Les analyses historiques confirment que la quasi-totalité des stratégies testées échouent aux critères rigoureux de rentabilité nette positive, de résistance aux doubles coûts et de maîtrise du drawdown sous 20%. Les robots de type 'hold' restent des témoins passifs subissant également la baisse des actifs. Aucune stratégie n'a prouvé de supériorité robuste hors échantillon sans biais de surajustement.",
+  "summary": "L'analyse des robots cryptographiques et multi-actifs du laboratoire Seiko montre des performances historiques globalement négatives, avec des rendements nets et des drawdowns sévères qui reflètent des régimes de marché baissiers et fortement volatils. Aucun robot n'a démontré de rentabilité future garantie. L'examen des historiques OOS et des tests de robustesse indique que les stratégies basées sur le momentum, le retour à la moyenne ou les croisements de moyenne mobile échouent fréquemment face aux critères de coûts de transaction et de performance par rapport à une détention simple (Hold). Aucune promesse de rendement n'est formulée.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -25,10 +25,10 @@
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 2,
         "closed_trades": 10,
-        "avg_net_return_pct": -2.7215,
-        "avg_excess_vs_hold_points": 7.4495,
-        "avg_net_return_double_cost_pct": -5.2171,
-        "worst_drawdown_pct": 19.1024,
+        "avg_net_return_pct": -2.8086,
+        "avg_excess_vs_hold_points": 7.2276,
+        "avg_net_return_double_cost_pct": -5.2855,
+        "worst_drawdown_pct": 19.5062,
         "latest_research_parameters": {
           "window": 40,
           "buffer": 0.02
@@ -49,11 +49,11 @@
         "folds": 8,
         "positive_oos_folds": 3,
         "beats_hold_folds": 4,
-        "positive_double_cost_folds": 2,
-        "closed_trades": 5,
-        "avg_net_return_pct": -1.0114,
-        "avg_excess_vs_hold_points": 10.4545,
-        "avg_net_return_double_cost_pct": -2.9444,
+        "positive_double_cost_folds": 3,
+        "closed_trades": 7,
+        "avg_net_return_pct": -0.7204,
+        "avg_excess_vs_hold_points": 10.6271,
+        "avg_net_return_double_cost_pct": -2.6534,
         "worst_drawdown_pct": 26.9191,
         "latest_research_parameters": {
           "window": 40,
@@ -77,9 +77,9 @@
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 1,
         "closed_trades": 15,
-        "avg_net_return_pct": -5.8009,
-        "avg_excess_vs_hold_points": 4.6367,
-        "avg_net_return_double_cost_pct": -8.8567,
+        "avg_net_return_pct": -5.7463,
+        "avg_excess_vs_hold_points": 4.5111,
+        "avg_net_return_double_cost_pct": -8.7785,
         "worst_drawdown_pct": 35.0085,
         "latest_research_parameters": {
           "window": 10,
@@ -106,27 +106,27 @@
   "desk_notes": [],
   "strategy_designs": [
     {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Exploiter les conditions de survente du RSI combinées à une volatilité modérée pour tenter des rebonds de court terme sur Ethereum.",
-      "confirmations": [
-        "quiet_volatility",
-        "rsi_oversold"
-      ]
-    },
-    {
       "asset": "BTCUSD",
-      "logic": "trend_following",
+      "logic": "ema_trend",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Rechercher une confirmation de tendance par moyenne mobile exponentielle en période de forte activité pour filtrer les faux signaux baissiers.",
+      "rationale": "Exploiter une confirmation de tendance haussière par EMA combinée à une volatilité active pour filtrer les faux signaux de breakout sur BTCUSD, tout en maintenant un horizon de détention court pour limiter l'exposition au drawdown.",
       "confirmations": [
         "active_volatility",
         "ema_uptrend"
+      ]
+    },
+    {
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
+      "threshold_pct": 0.5,
+      "max_hold_days": 1,
+      "rationale": "Tester un retour à la moyenne ultra-court sur ETHUSD déclenché uniquement en situation de survente RSI et de volatilité calme, afin d'observer la résilience aux frais de transaction par rapport aux échecs historiques observés.",
+      "confirmations": [
+        "quiet_volatility",
+        "rsi_oversold"
       ]
     }
   ],
