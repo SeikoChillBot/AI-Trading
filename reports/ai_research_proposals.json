@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T10:26:21.205012+00:00",
+  "generated_at": "2026-12-09T13:12:18.304184+00:00",
   "research_date_utc": "2026-12-09",
-  "review_slot": "2026-12-09T06:00Z",
-  "model_last_called_at": "2026-12-09T07:40:36.678951+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-09T12:00Z",
+  "model_last_called_at": "2026-12-09T13:12:18.304184+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-09T07:40:36.678951+00:00",
+  "last_attempt_at": "2026-12-09T13:12:18.304184+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques et des indicateurs de marché sur BTCUSD, ETHUSD et SOLUSD met en évidence des régimes de tendance baissière persistants couplés à une forte volatilité annualisée (entre 75 % et 88 %). Les robots de type momentum, breakout et RSI affichent des pertes nettes importantes et des drawdowns élevés, dépassant souvent 80 %. Les données historiques confirment qu'aucune stratégie actuelle n'est robuste et ne surpasse de manière constante et prouvée l'achat-conservation après frais et prise en compte des coûts de stress. Les tests d'optimisation répétés sur les mêmes holdouts tendent à surajuster les performances passées sans garantir de rentabilité future. Aucun robot réel n'a montré une supériorité prospective indiscutable.",
+  "summary": "Analyse critique des données du laboratoire Seiko : les robots sur les crypto-actifs (BTCUSD, ETHUSD, SOLUSD) affichent des performances historiques négatives et des drawdowns prononcés, reflétant un régime de forte volatilité baissière. Les tests de robustesse (coûts doublés, tests hors échantillon) confirment la sensibilité des stratégies aux frais et aux conditions de marché. Aucune stratégie ne prouve une rentabilité future garantie. Les robots hold et les témoins multi-actifs restent essentiels pour contextualiser les performances. Les expériences narratives et de placement fictif sont formulées à titre d'hypothèses falsifiables exclusivement.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,20 +111,20 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées lorsque la volatilité est élevée pour éviter les faux signaux en régime de forte instabilité baissière.",
+      "rationale": "Filtrer les entrées en période de forte volatilité pour limiter les drawdowns excessifs observés sur les robots de momentum.",
       "confirmations": [
         "quiet_volatility"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "mean_reversion",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Rechercher des rebonds techniques de court terme suite à des mouvements de vente excessifs validés par le RSI.",
+      "logic": "trend_following",
+      "lookback_days": 40,
+      "threshold_pct": 2.0,
+      "max_hold_days": 7,
+      "rationale": "Tester une logique de suivi de tendance à moyen terme avec une exigence de confirmation par moyenne mobile exponentielle.",
       "confirmations": [
-        "rsi_oversold"
+        "ema_uptrend"
       ]
     }
   ],
