@@ -1,14 +1,12 @@
 # AIT — Atelier autonome de stratégies
 
-Bilan du 2026-12-09T16:03:40.621271+00:00. Simulation et recherche seulement.
+Bilan du 2026-12-09T18:50:09.408280+00:00. Simulation et recherche seulement.
 
-Hypothèses conservées : 80 ; proposées par Gemini : 50 ; rejouées sur l'histoire : 80.
+Hypothèses conservées : 80 ; proposées par Gemini : 51 ; rejouées sur l'histoire : 80.
 
 Les stratégies sont définies par un langage de règles borné ; aucun code IA n'est exécuté.
 Les replay historiques ne sont PAS une preuve hors échantillon vierge : Gemini a pu voir les mêmes cours.
 Les 36 robots et leurs témoins ne sont jamais modifiés par cet atelier.
-
-- e479ae72b99b4fe77f ETHUSD / rsi_reversal / 20 j / 1.0% : moyenne historique -10.1624%, 2/6 fenêtres au-dessus de Hold
 
 - 84bf60fe7613ca8118 ETHUSD / rsi_reversal / 20 j / 1.0% : moyenne historique -10.1624%, 2/6 fenêtres au-dessus de Hold
 
@@ -31,3 +29,5 @@ Les 36 robots et leurs témoins ne sont jamais modifiés par cet atelier.
 - 97a03622060f20d676 ETHUSD / rsi_reversal / 10 j / 0.5% : moyenne historique -10.8994%, 2/6 fenêtres au-dessus de Hold
 
 - 9b20a38f9e997ac025 ETHUSD / mean_reversion / 20 j / 1.0% : moyenne historique -14.5384%, 2/6 fenêtres au-dessus de Hold
+
+- e014ee1f6b663e4161 ETHUSD / mean_reversion / 10 j / 1.0% : moyenne historique -24.8942%, 0/6 fenêtres au-dessus de Hold

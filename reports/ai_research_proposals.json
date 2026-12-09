@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T16:03:40.499901+00:00",
+  "generated_at": "2026-12-09T18:49:59.872670+00:00",
   "research_date_utc": "2026-12-09",
-  "review_slot": "2026-12-09T12:00Z",
-  "model_last_called_at": "2026-12-09T13:12:18.304184+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-09T18:00Z",
+  "model_last_called_at": "2026-12-09T18:49:59.872670+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-09T13:12:18.304184+00:00",
+  "last_attempt_at": "2026-12-09T18:49:59.872670+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des données du laboratoire Seiko : les robots sur les crypto-actifs (BTCUSD, ETHUSD, SOLUSD) affichent des performances historiques négatives et des drawdowns prononcés, reflétant un régime de forte volatilité baissière. Les tests de robustesse (coûts doublés, tests hors échantillon) confirment la sensibilité des stratégies aux frais et aux conditions de marché. Aucune stratégie ne prouve une rentabilité future garantie. Les robots hold et les témoins multi-actifs restent essentiels pour contextualiser les performances. Les expériences narratives et de placement fictif sont formulées à titre d'hypothèses falsifiables exclusivement.",
+  "summary": "L'analyse des robots cryptographiques et multi-actifs du laboratoire Seiko au 9 décembre 2026 révèle un régime de marché globalement baissier (downtrend) avec une volatilité annualisée élevée (75% à 88%) et un sentiment de marché très bas (Fear & Greed index à 5). Les robots actifs affichent des pertes nettes substantielles et des drawdowns prononcés sur les données historiques et en forward paper (par exemple, BTCUSD forward net -31.98% sur 439 observations). Les tests historiques des challengers montrent des échecs récurrents face aux critères de rentabilité nette, de robustesse face aux coûts doublés, et de surperformance systématique du Hold. Aucune stratégie ne prouve une supériorité prospective robuste, et les recherches itératives sur les mêmes holdouts confirment un risque de surajustement (overfitting). Les transferts de stablecoins observés ne prouvent aucune intention d'achat ou de vente de la part des baleines.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -107,24 +107,25 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "volatility_gate",
+      "logic": "trend_following",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées en période de forte volatilité pour limiter les drawdowns excessifs observés sur les robots de momentum.",
+      "rationale": "Exploiter un filtre de tendance sur moyenne mobile exponentielle couplé à une volatilité active pour identifier des mouvements directionnels sur le Bitcoin tout en limitant l'exposition en période de forte baisse.",
       "confirmations": [
-        "quiet_volatility"
+        "active_volatility",
+        "ema_uptrend"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "trend_following",
-      "lookback_days": 40,
-      "threshold_pct": 2.0,
-      "max_hold_days": 7,
-      "rationale": "Tester une logique de suivi de tendance à moyen terme avec une exigence de confirmation par moyenne mobile exponentielle.",
+      "logic": "mean_reversion",
+      "lookback_days": 10,
+      "threshold_pct": 1.0,
+      "max_hold_days": 1,
+      "rationale": "Tester un rebond de survente à court terme sur Ethereum lorsque le RSI indique un excès baissier, avec une détention maximale d'un jour pour minimiser le risque de tendance prolongée.",
       "confirmations": [
-        "ema_uptrend"
+        "rsi_oversold"
       ]
     }
   ],
