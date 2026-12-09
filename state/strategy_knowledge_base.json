@@ -1,177 +1,7 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-09T04:50:23.793568+00:00",
+  "updated_at": "2026-12-09T07:40:39.539950+00:00",
   "ideas": [
-    {
-      "id": "20d4298f229535de9e",
-      "source": "autonomous_crossover",
-      "spec": {
-        "asset": "ETHUSD",
-        "logic": "breakout",
-        "lookback_days": 20,
-        "threshold_pct": 2.0,
-        "max_hold_days": 3,
-        "rationale": "Croisement expérimental de deux hypothèses antérieures avec deux confirmations distinctes; les profits restent inconnus.",
-        "confirmations": [
-          "quiet_volatility",
-          "rsi_oversold"
-        ]
-      },
-      "created_at": "2026-11-19T00:27:26.102066+00:00",
-      "review_count": 21,
-      "history": [
-        {
-          "reviewed_at": "2026-12-02T02:31:42.062628+00:00",
-          "data_sha256": "6a0db573e7d0d7d31de3768287fce5d53ee3c3a19bb9a95177125d8616930e01",
-          "average_net_pct": 0.0,
-          "folds_beating_hold": 4,
-          "historical_checks_pass": false
-        },
-        {
-          "reviewed_at": "2026-12-03T01:37:08.973249+00:00",
-          "data_sha256": "d0e2cc6027f11b6e3e5b0e8b12437c7d6616e820098c98a2d25667a6eef688ee",
-          "average_net_pct": 0.0,
-          "folds_beating_hold": 3,
-          "historical_checks_pass": false
-        },
-        {
-          "reviewed_at": "2026-12-04T00:37:27.695748+00:00",
-          "data_sha256": "4cb6e5928c63c9203f996551c137acfe7ee479d0c280485849e8b3055378e815",
-          "average_net_pct": 0.0,
-          "folds_beating_hold": 3,
-          "historical_checks_pass": false
-        },
-        {
-          "reviewed_at": "2026-12-05T01:02:06.764454+00:00",
-          "data_sha256": "6a2bf0d82be7ac44fa3bece81fb688aec89f5d97bb2e4d9cbfb8031923f9baba",
-          "average_net_pct": 0.0,
-          "folds_beating_hold": 3,
-          "historical_checks_pass": false
-        },
-        {
-          "reviewed_at": "2026-12-06T02:13:26.777444+00:00",
-          "data_sha256": "5a071383aaff57399c06b027ccecc7338de74bca6a48b119416252af2b8139b5",
-          "average_net_pct": 0.0,
-          "folds_beating_hold": 3,
-          "historical_checks_pass": false
-        },
-        {
-          "reviewed_at": "2026-12-07T00:43:58.027498+00:00",
-          "data_sha256": "8fccedfeb3b6c47826615b8786e17711943974fcde5fc1a70d9ec0bc398cbe29",
-          "average_net_pct": 0.0,
-          "folds_beating_hold": 3,
-          "historical_checks_pass": false
-        },
-        {
-          "reviewed_at": "2026-12-08T02:48:02.154323+00:00",
-          "data_sha256": "03a6b5b63785a54b93d431a0e3869d745339d20c6a3688c1662dec1a2cd1e8c1",
-          "average_net_pct": 0.0,
-          "folds_beating_hold": 3,
-          "historical_checks_pass": false
-        },
-        {
-          "reviewed_at": "2026-12-09T00:15:49.614227+00:00",
-          "data_sha256": "c439c3e7a3750aa9edbc43cc5bd9778361ba63797dcf4a627f1f6ae4b432bbab",
-          "average_net_pct": 0.0,
-          "folds_beating_hold": 3,
-          "historical_checks_pass": false
-        }
-      ],
-      "status": "historical_exploration_only",
-      "latest_data_sha256": "c439c3e7a3750aa9edbc43cc5bd9778361ba63797dcf4a627f1f6ae4b432bbab",
-      "latest_result": {
-        "evidence_kind": "exploratory_historical_replay_not_blind_oos",
-        "source": "Kraken closed daily OHLC snapshot; modeled fills at next open",
-        "model_has_seen_related_history": true,
-        "asset": "ETHUSD",
-        "folds": [
-          {
-            "first_day": 1765670400,
-            "last_day": 1770768000,
-            "net_pct": 0.0,
-            "drawdown_pct": 0.0,
-            "closed_trades": 0,
-            "orders": 0,
-            "double_cost_net_pct": 0.0,
-            "hold_net_pct": -38.81534,
-            "excess_vs_hold_points": 38.81534
-          },
-          {
-            "first_day": 1770854400,
-            "last_day": 1775952000,
-            "net_pct": 0.0,
-            "drawdown_pct": 0.0,
-            "closed_trades": 0,
-            "orders": 0,
-            "double_cost_net_pct": 0.0,
-            "hold_net_pct": 10.95093,
-            "excess_vs_hold_points": -10.95093
-          },
-          {
-            "first_day": 1776038400,
-            "last_day": 1781136000,
-            "net_pct": 0.0,
-            "drawdown_pct": 0.0,
-            "closed_trades": 0,
-            "orders": 0,
-            "double_cost_net_pct": 0.0,
-            "hold_net_pct": -25.09555,
-            "excess_vs_hold_points": 25.09555
-          },
-          {
-            "first_day": 1781222400,
-            "last_day": 1786320000,
-            "net_pct": 0.0,
-            "drawdown_pct": 0.0,
-            "closed_trades": 0,
-            "orders": 0,
-            "double_cost_net_pct": 0.0,
-            "hold_net_pct": 9.94076,
-            "excess_vs_hold_points": -9.94076
-          },
-          {
-            "first_day": 1786406400,
-            "last_day": 1791504000,
-            "net_pct": 0.0,
-            "drawdown_pct": 0.0,
-            "closed_trades": 0,
-            "orders": 0,
-            "double_cost_net_pct": 0.0,
-            "hold_net_pct": 30.44353,
-            "excess_vs_hold_points": -30.44353
-          },
-          {
-            "first_day": 1791590400,
-            "last_day": 1796688000,
-            "net_pct": 0.0,
-            "drawdown_pct": 0.0,
-            "closed_trades": 0,
-            "orders": 0,
-            "double_cost_net_pct": 0.0,
-            "hold_net_pct": -43.56293,
-            "excess_vs_hold_points": 43.56293
-          }
-        ],
-        "average_net_pct": 0.0,
-        "average_excess_vs_hold_points": 9.3564,
-        "average_double_cost_net_pct": 0.0,
-        "max_drawdown_pct": 0.0,
-        "closed_trades": 0,
-        "folds_beating_hold": 3,
-        "checks": {
-          "enough_closed_trades": false,
-          "positive_average_net": false,
-          "positive_with_double_costs": false,
-          "beats_hold_in_most_folds": false,
-          "drawdown_under_20_pct": true
-        },
-        "all_historical_checks_pass": false,
-        "qualified_for_live_trading": false,
-        "qualified_for_robot_promotion": false,
-        "next_step": "Prospective unseen paper data and execution-quality audit required"
-      },
-      "last_reviewed_at": "2026-12-09T00:15:49.614227+00:00"
-    },
     {
       "id": "2357ac39137aa2f4e8",
       "source": "autonomous_crossover",
@@ -13048,6 +12878,126 @@
         "next_step": "Prospective unseen paper data and execution-quality audit required"
       },
       "last_reviewed_at": "2026-12-09T00:15:49.614227+00:00"
+    },
+    {
+      "id": "9b20a38f9e997ac025",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "mean_reversion",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Rechercher des rebonds techniques de court terme suite à des mouvements de vente excessifs validés par le RSI.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "created_at": "2026-12-09T07:40:39.539950+00:00",
+      "review_count": 1,
+      "history": [
+        {
+          "reviewed_at": "2026-12-09T07:40:39.539950+00:00",
+          "data_sha256": "c439c3e7a3750aa9edbc43cc5bd9778361ba63797dcf4a627f1f6ae4b432bbab",
+          "average_net_pct": -14.5384,
+          "folds_beating_hold": 2,
+          "historical_checks_pass": false
+        }
+      ],
+      "status": "historical_exploration_only",
+      "latest_data_sha256": "c439c3e7a3750aa9edbc43cc5bd9778361ba63797dcf4a627f1f6ae4b432bbab",
+      "latest_result": {
+        "evidence_kind": "exploratory_historical_replay_not_blind_oos",
+        "source": "Kraken closed daily OHLC snapshot; modeled fills at next open",
+        "model_has_seen_related_history": true,
+        "asset": "ETHUSD",
+        "folds": [
+          {
+            "first_day": 1765670400,
+            "last_day": 1770768000,
+            "net_pct": -23.27093,
+            "drawdown_pct": 31.92419,
+            "closed_trades": 5,
+            "orders": 10,
+            "double_cost_net_pct": -29.8761,
+            "hold_net_pct": -38.81534,
+            "excess_vs_hold_points": 15.54441
+          },
+          {
+            "first_day": 1770854400,
+            "last_day": 1775952000,
+            "net_pct": 10.84826,
+            "drawdown_pct": 5.52158,
+            "closed_trades": 4,
+            "orders": 8,
+            "double_cost_net_pct": 3.14632,
+            "hold_net_pct": 10.95093,
+            "excess_vs_hold_points": -0.10267
+          },
+          {
+            "first_day": 1776038400,
+            "last_day": 1781136000,
+            "net_pct": -21.50042,
+            "drawdown_pct": 27.26406,
+            "closed_trades": 7,
+            "orders": 14,
+            "double_cost_net_pct": -30.79525,
+            "hold_net_pct": -25.09555,
+            "excess_vs_hold_points": 3.59513
+          },
+          {
+            "first_day": 1781222400,
+            "last_day": 1786320000,
+            "net_pct": -1.0162,
+            "drawdown_pct": 4.02347,
+            "closed_trades": 2,
+            "orders": 4,
+            "double_cost_net_pct": -4.51689,
+            "hold_net_pct": 9.94076,
+            "excess_vs_hold_points": -10.95696
+          },
+          {
+            "first_day": 1786406400,
+            "last_day": 1791504000,
+            "net_pct": -1.28987,
+            "drawdown_pct": 1.28987,
+            "closed_trades": 1,
+            "orders": 2,
+            "double_cost_net_pct": -3.05108,
+            "hold_net_pct": 30.44353,
+            "excess_vs_hold_points": -31.7334
+          },
+          {
+            "first_day": 1791590400,
+            "last_day": 1796688000,
+            "net_pct": -51.00124,
+            "drawdown_pct": 53.30938,
+            "closed_trades": 16,
+            "orders": 32,
+            "double_cost_net_pct": -63.26461,
+            "hold_net_pct": -43.56293,
+            "excess_vs_hold_points": -7.43831
+          }
+        ],
+        "average_net_pct": -14.5384,
+        "average_excess_vs_hold_points": -5.182,
+        "average_double_cost_net_pct": -21.3929,
+        "max_drawdown_pct": 53.30938,
+        "closed_trades": 35,
+        "folds_beating_hold": 2,
+        "checks": {
+          "enough_closed_trades": true,
+          "positive_average_net": false,
+          "positive_with_double_costs": false,
+          "beats_hold_in_most_folds": false,
+          "drawdown_under_20_pct": false
+        },
+        "all_historical_checks_pass": false,
+        "qualified_for_live_trading": false,
+        "qualified_for_robot_promotion": false,
+        "next_step": "Prospective unseen paper data and execution-quality audit required"
+      },
+      "last_reviewed_at": "2026-12-09T07:40:39.539950+00:00"
     }
   ],
   "never_run_model_code": true,
