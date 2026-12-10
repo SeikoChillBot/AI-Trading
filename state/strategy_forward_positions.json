@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-10T02:51:43.257013+00:00",
+  "updated_at": "2026-12-10T05:41:34.478817+00:00",
   "tracks": {
     "cb949299bb64871260": {
       "id": "cb949299bb64871260",
@@ -749,6 +749,61 @@
       "hold_net_pct": -9.86271,
       "excess_vs_hold_points": 4.74882
     },
+    "e479ae72b99b4fe77f": {
+      "id": "e479ae72b99b4fe77f",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Tester un retour à la moyenne combiné à un filtre de volatilité calme pour éviter les faux signaux dans les phases de forte baisse observées actuellement.",
+        "confirmations": [
+          "quiet_volatility"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
+    },
+    "84bf60fe7613ca8118": {
+      "id": "84bf60fe7613ca8118",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Recherche d'un rebond technique sur ETHUSD suite à une survente en période de volatilité modérée, mesurée sur des cours clôturés.",
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
+    },
     "471075410323282bfc": {
       "id": "471075410323282bfc",
       "source": "gemini_structured_hypothesis",
@@ -812,6 +867,34 @@
       "hold_net_pct": 11.68786,
       "excess_vs_hold_points": -8.73843
     },
+    "3b16048734ea34d93e": {
+      "id": "3b16048734ea34d93e",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "BTCUSD",
+        "logic": "trend_following",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Tester une logique de suivi de tendance avec confirmation par moyenne mobile exponentielle en période de volatilité active, afin d'observer la résistance aux coûts de transaction.",
+        "confirmations": [
+          "active_volatility",
+          "ema_uptrend"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
+    },
     "f2cb6c653558baa4d9": {
       "id": "f2cb6c653558baa4d9",
       "source": "gemini_structured_hypothesis",
@@ -843,72 +926,45 @@
       "hold_net_pct": 11.68786,
       "excess_vs_hold_points": -8.73843
     },
-    "e014ee1f6b663e4161": {
-      "id": "e014ee1f6b663e4161",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "ETHUSD",
-        "logic": "mean_reversion",
-        "lookback_days": 10,
-        "threshold_pct": 1.0,
-        "max_hold_days": 1,
-        "rationale": "Tester un rebond de survente à court terme sur Ethereum lorsque le RSI indique un excès baissier, avec une détention maximale d'un jour pour minimiser le risque de tendance prolongée.",
-        "confirmations": [
-          "rsi_oversold"
-        ]
-      },
-      "started_at": "2026-12-10T02:51:43.257013+00:00",
-      "last_t": 1796774400,
-      "observed_days": 0,
-      "closed_trades": 0,
-      "orders": 0,
-      "holding_days": 0,
-      "cash_usd": 20.0,
-      "units": 0.0,
-      "hold_units": null,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 0.0,
-      "status": "awaiting_new_daily_candle"
-    },
-    "9b20a38f9e997ac025": {
-      "id": "9b20a38f9e997ac025",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "ETHUSD",
-        "logic": "mean_reversion",
-        "lookback_days": 20,
-        "threshold_pct": 1.0,
-        "max_hold_days": 3,
-        "rationale": "Rechercher des rebonds techniques de court terme suite à des mouvements de vente excessifs validés par le RSI.",
-        "confirmations": [
-          "rsi_oversold"
-        ]
-      },
-      "started_at": "2026-12-10T02:51:43.257013+00:00",
-      "last_t": 1796774400,
-      "observed_days": 0,
-      "closed_trades": 0,
-      "orders": 0,
-      "holding_days": 0,
-      "cash_usd": 20.0,
-      "units": 0.0,
-      "hold_units": null,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 0.0,
-      "status": "awaiting_new_daily_candle"
-    },
-    "97a03622060f20d676": {
-      "id": "97a03622060f20d676",
+    "d1f4e013c015f3241b": {
+      "id": "d1f4e013c015f3241b",
       "source": "gemini_structured_hypothesis",
       "spec": {
         "asset": "ETHUSD",
         "logic": "rsi_reversal",
         "lookback_days": 10,
-        "threshold_pct": 0.5,
+        "threshold_pct": 1.0,
         "max_hold_days": 1,
-        "rationale": "Tester un retour à la moyenne ultra-court sur ETHUSD déclenché uniquement en situation de survente RSI et de volatilité calme, afin d'observer la résilience aux frais de transaction par rapport aux échecs historiques observés.",
+        "rationale": "Rechercher des rebonds de court terme dans des contextes de survente modérée avec un filtre de volatilité calme.",
         "confirmations": [
           "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
+    },
+    "804c7f82bd34981386": {
+      "id": "804c7f82bd34981386",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "SOLUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 2.0,
+        "max_hold_days": 1,
+        "rationale": "Capturer des rebonds de survente à court terme sur SOLUSD tout en limitant l'exposition temporelle.",
+        "confirmations": [
           "rsi_oversold"
         ]
       },
@@ -953,43 +1009,16 @@
       "max_drawdown_pct": 0.0,
       "status": "awaiting_new_daily_candle"
     },
-    "804c7f82bd34981386": {
-      "id": "804c7f82bd34981386",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "SOLUSD",
-        "logic": "rsi_reversal",
-        "lookback_days": 10,
-        "threshold_pct": 2.0,
-        "max_hold_days": 1,
-        "rationale": "Capturer des rebonds de survente à court terme sur SOLUSD tout en limitant l'exposition temporelle.",
-        "confirmations": [
-          "rsi_oversold"
-        ]
-      },
-      "started_at": "2026-12-10T02:51:43.257013+00:00",
-      "last_t": 1796774400,
-      "observed_days": 0,
-      "closed_trades": 0,
-      "orders": 0,
-      "holding_days": 0,
-      "cash_usd": 20.0,
-      "units": 0.0,
-      "hold_units": null,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 0.0,
-      "status": "awaiting_new_daily_candle"
-    },
-    "d1f4e013c015f3241b": {
-      "id": "d1f4e013c015f3241b",
+    "97a03622060f20d676": {
+      "id": "97a03622060f20d676",
       "source": "gemini_structured_hypothesis",
       "spec": {
         "asset": "ETHUSD",
         "logic": "rsi_reversal",
         "lookback_days": 10,
-        "threshold_pct": 1.0,
+        "threshold_pct": 0.5,
         "max_hold_days": 1,
-        "rationale": "Rechercher des rebonds de court terme dans des contextes de survente modérée avec un filtre de volatilité calme.",
+        "rationale": "Tester un retour à la moyenne ultra-court sur ETHUSD déclenché uniquement en situation de survente RSI et de volatilité calme, afin d'observer la résilience aux frais de transaction par rapport aux échecs historiques observés.",
         "confirmations": [
           "quiet_volatility",
           "rsi_oversold"
@@ -1008,46 +1037,17 @@
       "max_drawdown_pct": 0.0,
       "status": "awaiting_new_daily_candle"
     },
-    "3b16048734ea34d93e": {
-      "id": "3b16048734ea34d93e",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "BTCUSD",
-        "logic": "trend_following",
-        "lookback_days": 20,
-        "threshold_pct": 1.0,
-        "max_hold_days": 3,
-        "rationale": "Tester une logique de suivi de tendance avec confirmation par moyenne mobile exponentielle en période de volatilité active, afin d'observer la résistance aux coûts de transaction.",
-        "confirmations": [
-          "active_volatility",
-          "ema_uptrend"
-        ]
-      },
-      "started_at": "2026-12-10T02:51:43.257013+00:00",
-      "last_t": 1796774400,
-      "observed_days": 0,
-      "closed_trades": 0,
-      "orders": 0,
-      "holding_days": 0,
-      "cash_usd": 20.0,
-      "units": 0.0,
-      "hold_units": null,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 0.0,
-      "status": "awaiting_new_daily_candle"
-    },
-    "84bf60fe7613ca8118": {
-      "id": "84bf60fe7613ca8118",
+    "9b20a38f9e997ac025": {
+      "id": "9b20a38f9e997ac025",
       "source": "gemini_structured_hypothesis",
       "spec": {
         "asset": "ETHUSD",
-        "logic": "rsi_reversal",
+        "logic": "mean_reversion",
         "lookback_days": 20,
         "threshold_pct": 1.0,
         "max_hold_days": 3,
-        "rationale": "Recherche d'un rebond technique sur ETHUSD suite à une survente en période de volatilité modérée, mesurée sur des cours clôturés.",
+        "rationale": "Rechercher des rebonds techniques de court terme suite à des mouvements de vente excessifs validés par le RSI.",
         "confirmations": [
-          "quiet_volatility",
           "rsi_oversold"
         ]
       },
@@ -1064,18 +1064,18 @@
       "max_drawdown_pct": 0.0,
       "status": "awaiting_new_daily_candle"
     },
-    "e479ae72b99b4fe77f": {
-      "id": "e479ae72b99b4fe77f",
+    "e014ee1f6b663e4161": {
+      "id": "e014ee1f6b663e4161",
       "source": "gemini_structured_hypothesis",
       "spec": {
         "asset": "ETHUSD",
-        "logic": "rsi_reversal",
-        "lookback_days": 20,
+        "logic": "mean_reversion",
+        "lookback_days": 10,
         "threshold_pct": 1.0,
-        "max_hold_days": 3,
-        "rationale": "Tester un retour à la moyenne combiné à un filtre de volatilité calme pour éviter les faux signaux dans les phases de forte baisse observées actuellement.",
+        "max_hold_days": 1,
+        "rationale": "Tester un rebond de survente à court terme sur Ethereum lorsque le RSI indique un excès baissier, avec une détention maximale d'un jour pour minimiser le risque de tendance prolongée.",
         "confirmations": [
-          "quiet_volatility"
+          "rsi_oversold"
         ]
       },
       "started_at": "2026-12-10T02:51:43.257013+00:00",
