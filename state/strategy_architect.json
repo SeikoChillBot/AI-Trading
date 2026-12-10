@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-10T00:01:51.630074+00:00",
+  "updated_at": "2026-12-10T02:51:39.594161+00:00",
   "candidates": [
     {
       "id": "09fcd0e2b0dab27ef7",
@@ -2233,20 +2233,392 @@
       "historical_candidate_only": true,
       "eligible_for_live_trading": false,
       "created_at": "2026-12-03T01:37:03.964970+00:00"
+    },
+    {
+      "id": "2045dcc5fd955b934d",
+      "source": "autonomous_crossover",
+      "asset": "BTCUSD",
+      "parent_ids": [
+        "08705b3f164d652c6a",
+        "9287e992c63bb7b0f4"
+      ],
+      "hypothesis": "Le croisement et les confirmations peuvent filtrer des signaux; effet à mesurer.",
+      "rejection_rule": "Rejeter l'amélioration si les nouvelles performances fictives après frais ne surpassent pas le témoin.",
+      "spec": {
+        "asset": "BTCUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 40,
+        "threshold_pct": 0.5,
+        "max_hold_days": 3,
+        "rationale": "Croisement expérimental de deux hypothèses antérieures avec deux confirmations distinctes; les profits restent inconnus.",
+        "confirmations": [
+          "active_volatility",
+          "rsi_strength"
+        ]
+      },
+      "selection_metrics": {
+        "score": -3.88953,
+        "avg_net_pct": 0.0,
+        "avg_double_cost_net_pct": 0.0,
+        "avg_excess_vs_hold_points": 8.44187,
+        "max_drawdown_pct": 0.0,
+        "closed_trades": 0,
+        "positive_folds": 0,
+        "beating_hold_folds": 3,
+        "fold_count": 4,
+        "selection_window": "four_preceding_60_day_folds_only"
+      },
+      "historical_challenge": {
+        "period": "reused_historical_challenge_not_pristine_oos",
+        "folds": [
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": -28.15891,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          },
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": 40.26204,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          }
+        ],
+        "net_average_pct": 0.0,
+        "both_positive_after_costs": false,
+        "positive_double_costs": false,
+        "beats_hold_both": false
+      },
+      "registered_on_closed_day": 1796774400,
+      "historical_candidate_only": true,
+      "eligible_for_live_trading": false,
+      "created_at": "2026-12-10T02:51:39.594161+00:00"
+    },
+    {
+      "id": "21089d113596972255",
+      "source": "autonomous_crossover",
+      "asset": "BTCUSD",
+      "parent_ids": [
+        "06c7731e7925bcb8e0",
+        "9287e992c63bb7b0f4"
+      ],
+      "hypothesis": "Le croisement et les confirmations peuvent filtrer des signaux; effet à mesurer.",
+      "rejection_rule": "Rejeter l'amélioration si les nouvelles performances fictives après frais ne surpassent pas le témoin.",
+      "spec": {
+        "asset": "BTCUSD",
+        "logic": "volatility_gate",
+        "lookback_days": 40,
+        "threshold_pct": 2.0,
+        "max_hold_days": 3,
+        "rationale": "Croisement expérimental de deux hypothèses antérieures avec deux confirmations distinctes; les profits restent inconnus.",
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "selection_metrics": {
+        "score": -3.88953,
+        "avg_net_pct": 0.0,
+        "avg_double_cost_net_pct": 0.0,
+        "avg_excess_vs_hold_points": 8.44187,
+        "max_drawdown_pct": 0.0,
+        "closed_trades": 0,
+        "positive_folds": 0,
+        "beating_hold_folds": 3,
+        "fold_count": 4,
+        "selection_window": "four_preceding_60_day_folds_only"
+      },
+      "historical_challenge": {
+        "period": "reused_historical_challenge_not_pristine_oos",
+        "folds": [
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": -28.15891,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          },
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": 40.26204,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          }
+        ],
+        "net_average_pct": 0.0,
+        "both_positive_after_costs": false,
+        "positive_double_costs": false,
+        "beats_hold_both": false
+      },
+      "registered_on_closed_day": 1796774400,
+      "historical_candidate_only": true,
+      "eligible_for_live_trading": false,
+      "created_at": "2026-12-10T02:51:39.594161+00:00"
+    },
+    {
+      "id": "34992b7e52e42ff759",
+      "source": "autonomous_crossover",
+      "asset": "ETHUSD",
+      "parent_ids": [
+        "0b2d83c77c53711937",
+        "b311e984e978290b8e"
+      ],
+      "hypothesis": "Le croisement et les confirmations peuvent filtrer des signaux; effet à mesurer.",
+      "rejection_rule": "Rejeter l'amélioration si les nouvelles performances fictives après frais ne surpassent pas le témoin.",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "breakout",
+        "lookback_days": 40,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Croisement expérimental de deux hypothèses antérieures avec deux confirmations distinctes; les profits restent inconnus.",
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "selection_metrics": {
+        "score": -3.61864,
+        "avg_net_pct": 0.0,
+        "avg_double_cost_net_pct": 0.0,
+        "avg_excess_vs_hold_points": 9.52544,
+        "max_drawdown_pct": 0.0,
+        "closed_trades": 0,
+        "positive_folds": 0,
+        "beating_hold_folds": 2,
+        "fold_count": 4,
+        "selection_window": "four_preceding_60_day_folds_only"
+      },
+      "historical_challenge": {
+        "period": "reused_historical_challenge_not_pristine_oos",
+        "folds": [
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": -30.75058,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          },
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": 40.77346,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          }
+        ],
+        "net_average_pct": 0.0,
+        "both_positive_after_costs": false,
+        "positive_double_costs": false,
+        "beats_hold_both": false
+      },
+      "registered_on_closed_day": 1796774400,
+      "historical_candidate_only": true,
+      "eligible_for_live_trading": false,
+      "created_at": "2026-12-10T02:51:39.594161+00:00"
+    },
+    {
+      "id": "4791083ee886dab16f",
+      "source": "autonomous_crossover",
+      "asset": "ETHUSD",
+      "parent_ids": [
+        "b311e984e978290b8e",
+        "025318756e1eb551d1"
+      ],
+      "hypothesis": "Le croisement et les confirmations peuvent filtrer des signaux; effet à mesurer.",
+      "rejection_rule": "Rejeter l'amélioration si les nouvelles performances fictives après frais ne surpassent pas le témoin.",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 1.0,
+        "max_hold_days": 1,
+        "rationale": "Croisement expérimental de deux hypothèses antérieures avec deux confirmations distinctes; les profits restent inconnus.",
+        "confirmations": [
+          "active_volatility",
+          "rsi_strength"
+        ]
+      },
+      "selection_metrics": {
+        "score": -3.61864,
+        "avg_net_pct": 0.0,
+        "avg_double_cost_net_pct": 0.0,
+        "avg_excess_vs_hold_points": 9.52544,
+        "max_drawdown_pct": 0.0,
+        "closed_trades": 0,
+        "positive_folds": 0,
+        "beating_hold_folds": 2,
+        "fold_count": 4,
+        "selection_window": "four_preceding_60_day_folds_only"
+      },
+      "historical_challenge": {
+        "period": "reused_historical_challenge_not_pristine_oos",
+        "folds": [
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": -30.75058,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          },
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": 40.77346,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          }
+        ],
+        "net_average_pct": 0.0,
+        "both_positive_after_costs": false,
+        "positive_double_costs": false,
+        "beats_hold_both": false
+      },
+      "registered_on_closed_day": 1796774400,
+      "historical_candidate_only": true,
+      "eligible_for_live_trading": false,
+      "created_at": "2026-12-10T02:51:39.594161+00:00"
+    },
+    {
+      "id": "5242d99544c5b88bad",
+      "source": "autonomous_crossover",
+      "asset": "SOLUSD",
+      "parent_ids": [
+        "26c653a8086cf4b6ea",
+        "16d56661a03f908c95"
+      ],
+      "hypothesis": "Le croisement et les confirmations peuvent filtrer des signaux; effet à mesurer.",
+      "rejection_rule": "Rejeter l'amélioration si les nouvelles performances fictives après frais ne surpassent pas le témoin.",
+      "spec": {
+        "asset": "SOLUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 1.0,
+        "max_hold_days": 1,
+        "rationale": "Croisement expérimental de deux hypothèses antérieures avec deux confirmations distinctes; les profits restent inconnus.",
+        "confirmations": [
+          "ema_uptrend",
+          "rsi_strength"
+        ]
+      },
+      "selection_metrics": {
+        "score": -3.24584,
+        "avg_net_pct": 0.0,
+        "avg_double_cost_net_pct": 0.0,
+        "avg_excess_vs_hold_points": 11.01663,
+        "max_drawdown_pct": 0.0,
+        "closed_trades": 0,
+        "positive_folds": 0,
+        "beating_hold_folds": 2,
+        "fold_count": 4,
+        "selection_window": "four_preceding_60_day_folds_only"
+      },
+      "historical_challenge": {
+        "period": "reused_historical_challenge_not_pristine_oos",
+        "folds": [
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": -41.75022,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          },
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": 44.33322,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          }
+        ],
+        "net_average_pct": 0.0,
+        "both_positive_after_costs": false,
+        "positive_double_costs": false,
+        "beats_hold_both": false
+      },
+      "registered_on_closed_day": 1796774400,
+      "historical_candidate_only": true,
+      "eligible_for_live_trading": false,
+      "created_at": "2026-12-10T02:51:39.594161+00:00"
+    },
+    {
+      "id": "59a84dfc9ccd385d01",
+      "source": "autonomous_crossover",
+      "asset": "SOLUSD",
+      "parent_ids": [
+        "16d56661a03f908c95",
+        "26c653a8086cf4b6ea"
+      ],
+      "hypothesis": "Le croisement et les confirmations peuvent filtrer des signaux; effet à mesurer.",
+      "rejection_rule": "Rejeter l'amélioration si les nouvelles performances fictives après frais ne surpassent pas le témoin.",
+      "spec": {
+        "asset": "SOLUSD",
+        "logic": "mean_reversion",
+        "lookback_days": 40,
+        "threshold_pct": 2.0,
+        "max_hold_days": 3,
+        "rationale": "Croisement expérimental de deux hypothèses antérieures avec deux confirmations distinctes; les profits restent inconnus.",
+        "confirmations": [
+          "active_volatility",
+          "rsi_strength"
+        ]
+      },
+      "selection_metrics": {
+        "score": -3.24584,
+        "avg_net_pct": 0.0,
+        "avg_double_cost_net_pct": 0.0,
+        "avg_excess_vs_hold_points": 11.01663,
+        "max_drawdown_pct": 0.0,
+        "closed_trades": 0,
+        "positive_folds": 0,
+        "beating_hold_folds": 2,
+        "fold_count": 4,
+        "selection_window": "four_preceding_60_day_folds_only"
+      },
+      "historical_challenge": {
+        "period": "reused_historical_challenge_not_pristine_oos",
+        "folds": [
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": -41.75022,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          },
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": 44.33322,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          }
+        ],
+        "net_average_pct": 0.0,
+        "both_positive_after_costs": false,
+        "positive_double_costs": false,
+        "beats_hold_both": false
+      },
+      "registered_on_closed_day": 1796774400,
+      "historical_candidate_only": true,
+      "eligible_for_live_trading": false,
+      "created_at": "2026-12-10T02:51:39.594161+00:00"
     }
   ],
   "selected_by_asset": {
     "BTCUSD": [
-      "19be65b78931d33b32",
-      "1ac01a3b7194417f10"
+      "2045dcc5fd955b934d",
+      "21089d113596972255"
     ],
     "ETHUSD": [
-      "2896a2f3a90d41a2ab",
-      "3c4daeb96196d3a1d4"
+      "34992b7e52e42ff759",
+      "4791083ee886dab16f"
     ],
     "SOLUSD": [
-      "1b844c1407f68b80fa",
-      "466b33afdbd2477fb3"
+      "5242d99544c5b88bad",
+      "59a84dfc9ccd385d01"
     ]
   },
   "attempted_ids": [
@@ -2279,12 +2651,18 @@
     "2896a2f3a90d41a2ab",
     "3c4daeb96196d3a1d4",
     "1b844c1407f68b80fa",
-    "466b33afdbd2477fb3"
+    "466b33afdbd2477fb3",
+    "2045dcc5fd955b934d",
+    "21089d113596972255",
+    "34992b7e52e42ff759",
+    "4791083ee886dab16f",
+    "5242d99544c5b88bad",
+    "59a84dfc9ccd385d01"
   ],
   "last_search_closed_day": {
-    "BTCUSD": 1796169600,
-    "ETHUSD": 1796169600,
-    "SOLUSD": 1796169600
+    "BTCUSD": 1796774400,
+    "ETHUSD": 1796774400,
+    "SOLUSD": 1796774400
   },
   "real_orders": false,
   "robot_changes": false

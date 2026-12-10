@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-10T00:01:51.514102+00:00",
+  "updated_at": "2026-12-10T02:51:34.948233+00:00",
   "candidates": [
     {
       "id": "2f2b7e8c605e3a5d03",
@@ -433,17 +433,71 @@
       "eligible_for_robot_promotion": false,
       "prospective_data_required": true,
       "created_at": "2026-11-19T00:27:16.289763+00:00"
+    },
+    {
+      "id": "7954d56f3430bb9d19",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "volatility_gate",
+        "lookback_days": 40,
+        "threshold_pct": 0.5,
+        "max_hold_days": 1,
+        "rationale": "Recherche déterministe hors argent réel : tester une logique de marché figée après sélection chronologique et comparer les résultats au témoin."
+      },
+      "selection_metrics": {
+        "score": -5.37412,
+        "avg_net_pct": -0.31871,
+        "avg_double_cost_net_pct": -0.75908,
+        "avg_excess_vs_hold_points": 9.20673,
+        "max_drawdown_pct": 1.27484,
+        "closed_trades": 1,
+        "positive_folds": 0,
+        "beating_hold_folds": 2,
+        "fold_count": 4,
+        "selection_window": "four_preceding_60_day_folds_only"
+      },
+      "historical_challenge": {
+        "period": "reused_historical_challenge_not_pristine_oos",
+        "folds": [
+          {
+            "net_pct": -7.47003,
+            "double_cost_net_pct": -13.89918,
+            "excess_vs_hold_points": -38.22061,
+            "drawdown_pct": 7.48645,
+            "closed_trades": 4
+          },
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": 40.77346,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          }
+        ],
+        "net_average_pct": -3.73502,
+        "both_positive_after_costs": false,
+        "positive_double_costs": false,
+        "beats_hold_both": false
+      },
+      "grid_evaluated": 189,
+      "frozen_at_closed_day": 1796774400,
+      "source": "autonomous_grid_search",
+      "historical_candidate_only": true,
+      "eligible_for_live_trading": false,
+      "eligible_for_robot_promotion": false,
+      "prospective_data_required": true,
+      "created_at": "2026-12-10T02:51:34.948233+00:00"
     }
   ],
   "latest_by_asset": {
-    "BTCUSD": "9287e992c63bb7b0f4",
-    "ETHUSD": "b311e984e978290b8e",
+    "BTCUSD": "2f2b7e8c605e3a5d03",
+    "ETHUSD": "7954d56f3430bb9d19",
     "SOLUSD": "26c653a8086cf4b6ea"
   },
   "last_search_closed_day": {
-    "BTCUSD": 1796169600,
-    "SOLUSD": 1796169600,
-    "ETHUSD": 1796169600
+    "BTCUSD": 1796774400,
+    "SOLUSD": 1796774400,
+    "ETHUSD": 1796774400
   },
   "real_orders": false,
   "robot_changes": false

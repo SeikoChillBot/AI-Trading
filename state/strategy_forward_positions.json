@@ -1,291 +1,7 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-10T00:01:55.508756+00:00",
+  "updated_at": "2026-12-10T02:51:43.257013+00:00",
   "tracks": {
-    "12c1c9c99f9f162130": {
-      "id": "12c1c9c99f9f162130",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "ETHUSD",
-        "logic": "rsi_reversal",
-        "lookback_days": 40,
-        "threshold_pct": 0.5,
-        "max_hold_days": 3,
-        "rationale": "Chercher un rebond de survente sur ETHUSD combiné à une volatilité active, en évitant les sur-optimisations sur les mêmes fenêtres historiques.",
-        "confirmations": [
-          "active_volatility",
-          "rsi_oversold"
-        ]
-      },
-      "started_at": "2026-12-02T05:21:35.266788+00:00",
-      "last_t": 1796688000,
-      "observed_days": 7,
-      "closed_trades": 1,
-      "orders": 3,
-      "holding_days": 3,
-      "cash_usd": 0.0,
-      "units": 0.012464966899,
-      "hold_units": 0.0119288692264012,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 16.57265,
-      "status": "observing_paper_only",
-      "value_usd": 17.641379,
-      "net_pct": -11.79311,
-      "hold_net_pct": -15.58674,
-      "excess_vs_hold_points": 3.79363
-    },
-    "a38410b37f30168a44": {
-      "id": "a38410b37f30168a44",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "ETHUSD",
-        "logic": "rsi_reversal",
-        "lookback_days": 10,
-        "threshold_pct": 0.5,
-        "max_hold_days": 1,
-        "rationale": "Exploiter des rebonds de court terme lorsque le RSI indique des conditions de survente dans un marché instable.",
-        "confirmations": [
-          "positive_momentum",
-          "rsi_oversold"
-        ]
-      },
-      "started_at": "2026-11-26T12:42:07.333552+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
-      "closed_trades": 2,
-      "orders": 4,
-      "holding_days": 0,
-      "cash_usd": 19.13699199,
-      "units": 0.0,
-      "hold_units": 0.011725915931667202,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 4.31504,
-      "status": "observing_paper_only",
-      "value_usd": 19.136992,
-      "net_pct": -4.31504,
-      "hold_net_pct": -17.02291,
-      "excess_vs_hold_points": 12.70787
-    },
-    "c9bcad859899af6676": {
-      "id": "c9bcad859899af6676",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "BTCUSD",
-        "logic": "volatility_gate",
-        "lookback_days": 20,
-        "threshold_pct": 1.0,
-        "max_hold_days": 3,
-        "rationale": "Filtrer les entrées sur BTCUSD lors des périodes de volatilité contenue avec un RSI survendu pour tenter de réduire la fréquence des faux signaux constatée dans les configurations de momentum pur.",
-        "confirmations": [
-          "quiet_volatility",
-          "rsi_oversold"
-        ]
-      },
-      "started_at": "2026-11-26T09:52:06.193121+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
-      "closed_trades": 0,
-      "orders": 0,
-      "holding_days": 0,
-      "cash_usd": 20.0,
-      "units": 0.0,
-      "hold_units": 0.00032834297217509696,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 0.0,
-      "status": "observing_paper_only",
-      "value_usd": 20.0,
-      "net_pct": 0.0,
-      "hold_net_pct": -23.07017,
-      "excess_vs_hold_points": 23.07017
-    },
-    "86d2388e166219836a": {
-      "id": "86d2388e166219836a",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "ETHUSD",
-        "logic": "mean_reversion",
-        "lookback_days": 10,
-        "threshold_pct": 2.0,
-        "max_hold_days": 1,
-        "rationale": "Tester une logique de retour à la moyenne sur ETHUSD avec une fenêtre courte sous volatilité active, visant à capturer de potentiels rebonds techniques de court terme tout en limitant l'exposition maximale.",
-        "confirmations": [
-          "active_volatility"
-        ]
-      },
-      "started_at": "2026-11-26T07:01:47.583954+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
-      "closed_trades": 4,
-      "orders": 8,
-      "holding_days": 0,
-      "cash_usd": 17.44499719,
-      "units": 0.0,
-      "hold_units": 0.011725915931667202,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 12.77501,
-      "status": "observing_paper_only",
-      "value_usd": 17.444997,
-      "net_pct": -12.77501,
-      "hold_net_pct": -17.02291,
-      "excess_vs_hold_points": 4.2479
-    },
-    "c0036e2bbacbcd6657": {
-      "id": "c0036e2bbacbcd6657",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "BTCUSD",
-        "logic": "rsi_reversal",
-        "lookback_days": 20,
-        "threshold_pct": 1.0,
-        "max_hold_days": 3,
-        "rationale": "Recherche d'un point d'entrée en survente avec une volatilité modérée pour limiter les faux signaux en période de tendance baissière prolongée.",
-        "confirmations": [
-          "quiet_volatility",
-          "rsi_oversold"
-        ]
-      },
-      "started_at": "2026-11-26T04:11:18.317292+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
-      "closed_trades": 2,
-      "orders": 4,
-      "holding_days": 0,
-      "cash_usd": 18.61461518,
-      "units": 0.0,
-      "hold_units": 0.00032834297217509696,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 6.92708,
-      "status": "observing_paper_only",
-      "value_usd": 18.614615,
-      "net_pct": -6.92692,
-      "hold_net_pct": -23.07017,
-      "excess_vs_hold_points": 16.14325
-    },
-    "16d56661a03f908c95": {
-      "id": "16d56661a03f908c95",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "SOLUSD",
-        "logic": "mean_reversion",
-        "lookback_days": 10,
-        "threshold_pct": 2.0,
-        "max_hold_days": 1,
-        "rationale": "Exploiter les rebonds de courte durée sur Solana lorsque la volatilité active signale un mouvement potentiellement exagéré.",
-        "confirmations": [
-          "active_volatility"
-        ]
-      },
-      "started_at": "2026-11-26T03:21:44.990495+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
-      "closed_trades": 2,
-      "orders": 4,
-      "holding_days": 0,
-      "cash_usd": 18.3061121,
-      "units": 0.0,
-      "hold_units": 0.2815968965769223,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 8.48493,
-      "status": "observing_paper_only",
-      "value_usd": 18.306112,
-      "net_pct": -8.46944,
-      "hold_net_pct": -16.72774,
-      "excess_vs_hold_points": 8.2583
-    },
-    "f03ad649c318345107": {
-      "id": "f03ad649c318345107",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "BTCUSD",
-        "logic": "ema_trend",
-        "lookback_days": 20,
-        "threshold_pct": 1.0,
-        "max_hold_days": 3,
-        "rationale": "Filtrer les faux signaux de tendance par une condition de volatilité calme et une moyenne mobile exponentielle pour limiter les transactions excessives en régime baissier.",
-        "confirmations": [
-          "ema_uptrend",
-          "quiet_volatility"
-        ]
-      },
-      "started_at": "2026-11-26T00:32:05.734027+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
-      "closed_trades": 0,
-      "orders": 0,
-      "holding_days": 0,
-      "cash_usd": 20.0,
-      "units": 0.0,
-      "hold_units": 0.00032834297217509696,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 0.0,
-      "status": "observing_paper_only",
-      "value_usd": 20.0,
-      "net_pct": 0.0,
-      "hold_net_pct": -23.07017,
-      "excess_vs_hold_points": 23.07017
-    },
-    "84e319f4054351a41c": {
-      "id": "84e319f4054351a41c",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "SOLUSD",
-        "logic": "breakout",
-        "lookback_days": 40,
-        "threshold_pct": 2.0,
-        "max_hold_days": 3,
-        "rationale": "Chercher des cassures de résistance sur Solana avec une confirmation de force relative du RSI pour évaluer si la sélectivité accrue réduit le taux d'échec historique.",
-        "confirmations": [
-          "rsi_strength"
-        ]
-      },
-      "started_at": "2026-11-26T00:32:05.734027+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
-      "closed_trades": 0,
-      "orders": 0,
-      "holding_days": 0,
-      "cash_usd": 20.0,
-      "units": 0.0,
-      "hold_units": 0.2815968965769223,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 0.0,
-      "status": "observing_paper_only",
-      "value_usd": 20.0,
-      "net_pct": 0.0,
-      "hold_net_pct": -16.72774,
-      "excess_vs_hold_points": 16.72774
-    },
-    "2d8cff696c50b6ec6e": {
-      "id": "2d8cff696c50b6ec6e",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "ETHUSD",
-        "logic": "rsi_reversal",
-        "lookback_days": 10,
-        "threshold_pct": 0.5,
-        "max_hold_days": 1,
-        "rationale": "Exploiter les rebonds de courte durée sur ETH en condition de forte volatilité et de survente mesurée, avec une sortie rapide pour réduire l'exposition aux frais et au slippage.",
-        "confirmations": [
-          "active_volatility"
-        ]
-      },
-      "started_at": "2026-11-26T00:32:05.734027+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
-      "closed_trades": 4,
-      "orders": 8,
-      "holding_days": 0,
-      "cash_usd": 17.44499719,
-      "units": 0.0,
-      "hold_units": 0.011725915931667202,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 12.77501,
-      "status": "observing_paper_only",
-      "value_usd": 17.444997,
-      "net_pct": -12.77501,
-      "hold_net_pct": -17.02291,
-      "excess_vs_hold_points": 4.2479
-    },
     "cb949299bb64871260": {
       "id": "cb949299bb64871260",
       "source": "gemini_structured_hypothesis",
@@ -301,21 +17,21 @@
         ]
       },
       "started_at": "2026-11-26T00:32:05.734027+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
+      "last_t": 1796774400,
+      "observed_days": 14,
       "closed_trades": 2,
       "orders": 5,
-      "holding_days": 2,
+      "holding_days": 3,
       "cash_usd": 0.0,
       "units": 0.012693519982,
       "hold_units": 0.011725915931667202,
       "peak_usd": 20.0,
       "max_drawdown_pct": 10.17578,
       "status": "observing_paper_only",
-      "value_usd": 17.964845,
-      "net_pct": -10.17578,
-      "hold_net_pct": -17.02291,
-      "excess_vs_hold_points": 6.84714
+      "value_usd": 18.995088,
+      "net_pct": -5.02456,
+      "hold_net_pct": -12.26437,
+      "excess_vs_hold_points": 7.23981
     },
     "efca36b846f200e419": {
       "id": "efca36b846f200e419",
@@ -332,21 +48,21 @@
         ]
       },
       "started_at": "2026-11-26T00:32:05.734027+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
+      "last_t": 1796774400,
+      "observed_days": 14,
       "closed_trades": 2,
       "orders": 5,
-      "holding_days": 2,
+      "holding_days": 3,
       "cash_usd": 0.0,
       "units": 0.012693519982,
       "hold_units": 0.011725915931667202,
       "peak_usd": 20.0,
       "max_drawdown_pct": 10.17578,
       "status": "observing_paper_only",
-      "value_usd": 17.964845,
-      "net_pct": -10.17578,
-      "hold_net_pct": -17.02291,
-      "excess_vs_hold_points": 6.84714
+      "value_usd": 18.995088,
+      "net_pct": -5.02456,
+      "hold_net_pct": -12.26437,
+      "excess_vs_hold_points": 7.23981
     },
     "0b6754e82d8d2cde90": {
       "id": "0b6754e82d8d2cde90",
@@ -363,8 +79,8 @@
         ]
       },
       "started_at": "2026-11-26T00:32:05.734027+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
+      "last_t": 1796774400,
+      "observed_days": 14,
       "closed_trades": 2,
       "orders": 4,
       "holding_days": 0,
@@ -376,8 +92,8 @@
       "status": "observing_paper_only",
       "value_usd": 18.614615,
       "net_pct": -6.92692,
-      "hold_net_pct": -23.07017,
-      "excess_vs_hold_points": 16.14325
+      "hold_net_pct": -17.95344,
+      "excess_vs_hold_points": 11.02652
     },
     "c6ada7ed37e0226daa": {
       "id": "c6ada7ed37e0226daa",
@@ -394,8 +110,8 @@
         ]
       },
       "started_at": "2026-11-26T00:32:05.734027+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
+      "last_t": 1796774400,
+      "observed_days": 14,
       "closed_trades": 0,
       "orders": 0,
       "holding_days": 0,
@@ -407,8 +123,8 @@
       "status": "observing_paper_only",
       "value_usd": 20.0,
       "net_pct": 0.0,
-      "hold_net_pct": -17.02291,
-      "excess_vs_hold_points": 17.02291
+      "hold_net_pct": -12.26437,
+      "excess_vs_hold_points": 12.26437
     },
     "15c645dbbf18a7653a": {
       "id": "15c645dbbf18a7653a",
@@ -426,8 +142,8 @@
         ]
       },
       "started_at": "2026-11-26T00:32:05.734027+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
+      "last_t": 1796774400,
+      "observed_days": 14,
       "closed_trades": 0,
       "orders": 0,
       "holding_days": 0,
@@ -439,8 +155,8 @@
       "status": "observing_paper_only",
       "value_usd": 20.0,
       "net_pct": 0.0,
-      "hold_net_pct": -23.07017,
-      "excess_vs_hold_points": 23.07017
+      "hold_net_pct": -17.95344,
+      "excess_vs_hold_points": 17.95344
     },
     "025318756e1eb551d1": {
       "id": "025318756e1eb551d1",
@@ -457,8 +173,8 @@
         ]
       },
       "started_at": "2026-11-26T00:32:05.734027+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
+      "last_t": 1796774400,
+      "observed_days": 14,
       "closed_trades": 1,
       "orders": 2,
       "holding_days": 0,
@@ -470,8 +186,8 @@
       "status": "observing_paper_only",
       "value_usd": 19.798632,
       "net_pct": -1.00684,
-      "hold_net_pct": -17.02291,
-      "excess_vs_hold_points": 16.01608
+      "hold_net_pct": -12.26437,
+      "excess_vs_hold_points": 11.25753
     },
     "c3d372db8943b566f7": {
       "id": "c3d372db8943b566f7",
@@ -488,21 +204,21 @@
         ]
       },
       "started_at": "2026-11-25T19:46:49.767635+00:00",
-      "last_t": 1796688000,
-      "observed_days": 14,
+      "last_t": 1796774400,
+      "observed_days": 15,
       "closed_trades": 7,
-      "orders": 14,
-      "holding_days": 0,
-      "cash_usd": 16.2891782,
-      "units": 0.0,
+      "orders": 15,
+      "holding_days": 1,
+      "cash_usd": 0.0,
+      "units": 0.011302232775,
       "hold_units": 0.011814679265218396,
       "peak_usd": 20.0,
       "max_drawdown_pct": 18.55411,
       "status": "observing_paper_only",
-      "value_usd": 16.289178,
-      "net_pct": -18.55411,
-      "hold_net_pct": -16.39479,
-      "excess_vs_hold_points": -2.15932
+      "value_usd": 16.91311,
+      "net_pct": -15.43445,
+      "hold_net_pct": -11.60022,
+      "excess_vs_hold_points": -3.83423
     },
     "9177a497fd9d1264e4": {
       "id": "9177a497fd9d1264e4",
@@ -519,21 +235,21 @@
         ]
       },
       "started_at": "2026-11-26T07:01:47.583954+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
+      "last_t": 1796774400,
+      "observed_days": 14,
       "closed_trades": 3,
       "orders": 7,
-      "holding_days": 1,
+      "holding_days": 2,
       "cash_usd": 0.0,
       "units": 0.011195570794,
       "hold_units": 0.011725915931667202,
       "peak_usd": 20.0,
       "max_drawdown_pct": 24.39718,
       "status": "observing_paper_only",
-      "value_usd": 15.844832,
-      "net_pct": -20.77584,
-      "hold_net_pct": -17.02291,
-      "excess_vs_hold_points": -3.75293
+      "value_usd": 16.753497,
+      "net_pct": -16.23252,
+      "hold_net_pct": -12.26437,
+      "excess_vs_hold_points": -3.96815
     },
     "36ad577697e1957d16": {
       "id": "36ad577697e1957d16",
@@ -550,21 +266,21 @@
         ]
       },
       "started_at": "2026-11-26T12:42:07.333552+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
+      "last_t": 1796774400,
+      "observed_days": 14,
       "closed_trades": 3,
       "orders": 7,
-      "holding_days": 1,
+      "holding_days": 2,
       "cash_usd": 0.0,
       "units": 0.011195570794,
       "hold_units": 0.011725915931667202,
       "peak_usd": 20.0,
       "max_drawdown_pct": 24.39718,
       "status": "observing_paper_only",
-      "value_usd": 15.844832,
-      "net_pct": -20.77584,
-      "hold_net_pct": -17.02291,
-      "excess_vs_hold_points": -3.75293
+      "value_usd": 16.753497,
+      "net_pct": -16.23252,
+      "hold_net_pct": -12.26437,
+      "excess_vs_hold_points": -3.96815
     },
     "600dbf985c90dedf49": {
       "id": "600dbf985c90dedf49",
@@ -581,21 +297,21 @@
         ]
       },
       "started_at": "2026-11-26T19:34:00.662836+00:00",
-      "last_t": 1796688000,
-      "observed_days": 13,
+      "last_t": 1796774400,
+      "observed_days": 14,
       "closed_trades": 6,
-      "orders": 12,
-      "holding_days": 0,
-      "cash_usd": 16.5718074,
-      "units": 0.0,
+      "orders": 13,
+      "holding_days": 1,
+      "cash_usd": 0.0,
+      "units": 0.011498334811,
       "hold_units": 0.011725915931667202,
       "peak_usd": 20.0,
       "max_drawdown_pct": 17.14096,
       "status": "observing_paper_only",
-      "value_usd": 16.571807,
-      "net_pct": -17.14096,
-      "hold_net_pct": -17.02291,
-      "excess_vs_hold_points": -0.11805
+      "value_usd": 17.206565,
+      "net_pct": -13.96717,
+      "hold_net_pct": -12.26437,
+      "excess_vs_hold_points": -1.70281
     },
     "c97262c9fe9a97c7ec": {
       "id": "c97262c9fe9a97c7ec",
@@ -612,8 +328,8 @@
         ]
       },
       "started_at": "2026-11-27T01:55:08.145968+00:00",
-      "last_t": 1796688000,
-      "observed_days": 12,
+      "last_t": 1796774400,
+      "observed_days": 13,
       "closed_trades": 0,
       "orders": 0,
       "holding_days": 0,
@@ -625,8 +341,8 @@
       "status": "observing_paper_only",
       "value_usd": 20.0,
       "net_pct": 0.0,
-      "hold_net_pct": -23.23472,
-      "excess_vs_hold_points": 23.23472
+      "hold_net_pct": -18.12894,
+      "excess_vs_hold_points": 18.12894
     },
     "baff541f2f05f70208": {
       "id": "baff541f2f05f70208",
@@ -643,21 +359,21 @@
         ]
       },
       "started_at": "2026-11-27T07:35:12.532794+00:00",
-      "last_t": 1796688000,
-      "observed_days": 12,
+      "last_t": 1796774400,
+      "observed_days": 13,
       "closed_trades": 3,
-      "orders": 6,
-      "holding_days": 0,
-      "cash_usd": 18.36978707,
-      "units": 0.0,
+      "orders": 7,
+      "holding_days": 1,
+      "cash_usd": 0.0,
+      "units": 0.012745861512,
       "hold_units": 0.01174488383464256,
       "peak_usd": 20.0,
       "max_drawdown_pct": 15.41162,
       "status": "observing_paper_only",
-      "value_usd": 18.369787,
-      "net_pct": -8.15106,
-      "hold_net_pct": -16.88869,
-      "excess_vs_hold_points": 8.73763
+      "value_usd": 19.073414,
+      "net_pct": -4.63293,
+      "hold_net_pct": -12.12245,
+      "excess_vs_hold_points": 7.48951
     },
     "706819724610e5f68d": {
       "id": "706819724610e5f68d",
@@ -671,21 +387,21 @@
         "rationale": "Explorer une approche de retournement RSI à court terme sur BTCUSD sans confirmation superflue pour évaluer la réactivité face aux mouvements journaliers de vente."
       },
       "started_at": "2026-11-27T07:35:12.532794+00:00",
-      "last_t": 1796688000,
-      "observed_days": 12,
+      "last_t": 1796774400,
+      "observed_days": 13,
       "closed_trades": 5,
-      "orders": 10,
-      "holding_days": 0,
-      "cash_usd": 15.85549994,
-      "units": 0.0,
+      "orders": 11,
+      "holding_days": 1,
+      "cash_usd": 0.0,
+      "units": 0.000332264975,
       "hold_units": 0.00032764067489916284,
       "peak_usd": 20.0,
       "max_drawdown_pct": 21.00981,
       "status": "observing_paper_only",
-      "value_usd": 15.8555,
-      "net_pct": -20.7225,
-      "hold_net_pct": -23.23472,
-      "excess_vs_hold_points": 2.51222
+      "value_usd": 16.605318,
+      "net_pct": -16.97341,
+      "hold_net_pct": -18.12894,
+      "excess_vs_hold_points": 1.15552
     },
     "390113302cee905a25": {
       "id": "390113302cee905a25",
@@ -703,8 +419,8 @@
         ]
       },
       "started_at": "2026-11-28T01:18:53.361409+00:00",
-      "last_t": 1796688000,
-      "observed_days": 11,
+      "last_t": 1796774400,
+      "observed_days": 12,
       "closed_trades": 0,
       "orders": 0,
       "holding_days": 0,
@@ -716,8 +432,8 @@
       "status": "observing_paper_only",
       "value_usd": 20.0,
       "net_pct": 0.0,
-      "hold_net_pct": -22.42146,
-      "excess_vs_hold_points": 22.42146
+      "hold_net_pct": -17.26159,
+      "excess_vs_hold_points": 17.26159
     },
     "a02b916ab00a94ea53": {
       "id": "a02b916ab00a94ea53",
@@ -735,8 +451,8 @@
         ]
       },
       "started_at": "2026-11-28T01:18:53.361409+00:00",
-      "last_t": 1796688000,
-      "observed_days": 11,
+      "last_t": 1796774400,
+      "observed_days": 12,
       "closed_trades": 0,
       "orders": 0,
       "holding_days": 0,
@@ -748,8 +464,8 @@
       "status": "observing_paper_only",
       "value_usd": 20.0,
       "net_pct": 0.0,
-      "hold_net_pct": -15.54913,
-      "excess_vs_hold_points": 15.54913
+      "hold_net_pct": -10.70606,
+      "excess_vs_hold_points": 10.70606
     },
     "b6a2ba1654a75bee91": {
       "id": "b6a2ba1654a75bee91",
@@ -766,8 +482,8 @@
         ]
       },
       "started_at": "2026-11-28T08:29:02.858643+00:00",
-      "last_t": 1796688000,
-      "observed_days": 11,
+      "last_t": 1796774400,
+      "observed_days": 12,
       "closed_trades": 0,
       "orders": 0,
       "holding_days": 0,
@@ -779,8 +495,8 @@
       "status": "observing_paper_only",
       "value_usd": 20.0,
       "net_pct": 0.0,
-      "hold_net_pct": -15.54913,
-      "excess_vs_hold_points": 15.54913
+      "hold_net_pct": -10.70606,
+      "excess_vs_hold_points": 10.70606
     },
     "b5783915ffbdfa4918": {
       "id": "b5783915ffbdfa4918",
@@ -798,8 +514,8 @@
         ]
       },
       "started_at": "2026-11-29T00:32:35.521495+00:00",
-      "last_t": 1796688000,
-      "observed_days": 10,
+      "last_t": 1796774400,
+      "observed_days": 11,
       "closed_trades": 1,
       "orders": 2,
       "holding_days": 0,
@@ -811,8 +527,8 @@
       "status": "observing_paper_only",
       "value_usd": 17.438286,
       "net_pct": -12.80857,
-      "hold_net_pct": -14.78725,
-      "excess_vs_hold_points": 1.97868
+      "hold_net_pct": -9.9005,
+      "excess_vs_hold_points": -2.90807
     },
     "2a5f82983d6475af35": {
       "id": "2a5f82983d6475af35",
@@ -829,8 +545,8 @@
         ]
       },
       "started_at": "2026-11-29T19:05:18.308087+00:00",
-      "last_t": 1796688000,
-      "observed_days": 10,
+      "last_t": 1796774400,
+      "observed_days": 11,
       "closed_trades": 1,
       "orders": 2,
       "holding_days": 0,
@@ -842,8 +558,8 @@
       "status": "observing_paper_only",
       "value_usd": 17.438286,
       "net_pct": -12.80857,
-      "hold_net_pct": -14.78725,
-      "excess_vs_hold_points": 1.97868
+      "hold_net_pct": -9.9005,
+      "excess_vs_hold_points": -2.90807
     },
     "6fa692fb932e400902": {
       "id": "6fa692fb932e400902",
@@ -860,8 +576,8 @@
         ]
       },
       "started_at": "2026-11-30T14:42:36.777378+00:00",
-      "last_t": 1796688000,
-      "observed_days": 9,
+      "last_t": 1796774400,
+      "observed_days": 10,
       "closed_trades": 0,
       "orders": 0,
       "holding_days": 0,
@@ -873,8 +589,8 @@
       "status": "observing_paper_only",
       "value_usd": 20.0,
       "net_pct": 0.0,
-      "hold_net_pct": -15.22399,
-      "excess_vs_hold_points": 15.22399
+      "hold_net_pct": -10.36228,
+      "excess_vs_hold_points": 10.36228
     },
     "0fdf072ab45e1fe9a3": {
       "id": "0fdf072ab45e1fe9a3",
@@ -892,8 +608,8 @@
         ]
       },
       "started_at": "2026-11-30T18:22:33.230719+00:00",
-      "last_t": 1796688000,
-      "observed_days": 9,
+      "last_t": 1796774400,
+      "observed_days": 10,
       "closed_trades": 0,
       "orders": 0,
       "holding_days": 0,
@@ -905,8 +621,8 @@
       "status": "observing_paper_only",
       "value_usd": 20.0,
       "net_pct": 0.0,
-      "hold_net_pct": -15.22399,
-      "excess_vs_hold_points": 15.22399
+      "hold_net_pct": -10.36228,
+      "excess_vs_hold_points": 10.36228
     },
     "e44a181cca09927d8a": {
       "id": "e44a181cca09927d8a",
@@ -923,21 +639,21 @@
         ]
       },
       "started_at": "2026-12-02T02:31:42.772102+00:00",
-      "last_t": 1796688000,
-      "observed_days": 7,
+      "last_t": 1796774400,
+      "observed_days": 8,
       "closed_trades": 2,
-      "orders": 4,
-      "holding_days": 0,
-      "cash_usd": 18.3061121,
-      "units": 0.0,
+      "orders": 5,
+      "holding_days": 1,
+      "cash_usd": 0.0,
+      "units": 0.304001787199,
       "hold_units": 0.2737412726149642,
       "peak_usd": 20.0,
       "max_drawdown_pct": 8.48493,
       "status": "observing_paper_only",
-      "value_usd": 18.306112,
-      "net_pct": -8.46944,
-      "hold_net_pct": -19.05076,
-      "excess_vs_hold_points": 10.58132
+      "value_usd": 18.780908,
+      "net_pct": -6.09546,
+      "hold_net_pct": -15.44277,
+      "excess_vs_hold_points": 9.34731
     },
     "0ca5b6bf8e7772cfaa": {
       "id": "0ca5b6bf8e7772cfaa",
@@ -954,8 +670,8 @@
         ]
       },
       "started_at": "2026-12-03T01:37:10.065901+00:00",
-      "last_t": 1796688000,
-      "observed_days": 6,
+      "last_t": 1796774400,
+      "observed_days": 7,
       "closed_trades": 0,
       "orders": 0,
       "holding_days": 0,
@@ -967,8 +683,8 @@
       "status": "observing_paper_only",
       "value_usd": 20.0,
       "net_pct": 0.0,
-      "hold_net_pct": -14.75152,
-      "excess_vs_hold_points": 14.75152
+      "hold_net_pct": -9.86271,
+      "excess_vs_hold_points": 9.86271
     },
     "ee0a54777b421d20b0": {
       "id": "ee0a54777b421d20b0",
@@ -985,21 +701,21 @@
         ]
       },
       "started_at": "2026-12-03T01:37:10.065901+00:00",
-      "last_t": 1796688000,
-      "observed_days": 6,
+      "last_t": 1796774400,
+      "observed_days": 7,
       "closed_trades": 2,
-      "orders": 4,
-      "holding_days": 0,
-      "cash_usd": 18.3061121,
-      "units": 0.0,
+      "orders": 5,
+      "holding_days": 1,
+      "cash_usd": 0.0,
+      "units": 0.304001787199,
       "hold_units": 0.2812373091664239,
       "peak_usd": 20.0,
       "max_drawdown_pct": 8.48493,
       "status": "observing_paper_only",
-      "value_usd": 18.306112,
-      "net_pct": -8.46944,
-      "hold_net_pct": -16.83408,
-      "excess_vs_hold_points": 8.36464
+      "value_usd": 18.780908,
+      "net_pct": -6.09546,
+      "hold_net_pct": -13.12729,
+      "excess_vs_hold_points": 7.03183
     },
     "9c482d1bc72280735e": {
       "id": "9c482d1bc72280735e",
@@ -1017,21 +733,21 @@
         ]
       },
       "started_at": "2026-12-03T07:12:47.791040+00:00",
-      "last_t": 1796688000,
-      "observed_days": 6,
+      "last_t": 1796774400,
+      "observed_days": 7,
       "closed_trades": 2,
-      "orders": 4,
-      "holding_days": 0,
-      "cash_usd": 18.27714322,
-      "units": 0.0,
+      "orders": 5,
+      "holding_days": 1,
+      "cash_usd": 0.0,
+      "units": 0.012681580654,
       "hold_units": 0.012046898600344942,
       "peak_usd": 20.0,
       "max_drawdown_pct": 8.61428,
       "status": "observing_paper_only",
-      "value_usd": 18.277143,
-      "net_pct": -8.61428,
-      "hold_net_pct": -14.75152,
-      "excess_vs_hold_points": 6.13723
+      "value_usd": 18.977221,
+      "net_pct": -5.11389,
+      "hold_net_pct": -9.86271,
+      "excess_vs_hold_points": 4.74882
     },
     "471075410323282bfc": {
       "id": "471075410323282bfc",
@@ -1049,8 +765,8 @@
         ]
       },
       "started_at": "2026-12-05T19:26:43.948478+00:00",
-      "last_t": 1796688000,
-      "observed_days": 4,
+      "last_t": 1796774400,
+      "observed_days": 5,
       "closed_trades": 0,
       "orders": 0,
       "holding_days": 0,
@@ -1062,8 +778,8 @@
       "status": "observing_paper_only",
       "value_usd": 20.0,
       "net_pct": 0.0,
-      "hold_net_pct": -0.71611,
-      "excess_vs_hold_points": 0.71611
+      "hold_net_pct": 4.97759,
+      "excess_vs_hold_points": -4.97759
     },
     "f69e4c764448028be0": {
       "id": "f69e4c764448028be0",
@@ -1080,21 +796,21 @@
         ]
       },
       "started_at": "2026-12-06T13:37:01.225782+00:00",
-      "last_t": 1796688000,
-      "observed_days": 3,
-      "closed_trades": 1,
-      "orders": 3,
-      "holding_days": 1,
-      "cash_usd": 0.0,
-      "units": 0.014545763116,
+      "last_t": 1796774400,
+      "observed_days": 4,
+      "closed_trades": 2,
+      "orders": 4,
+      "holding_days": 0,
+      "cash_usd": 20.58988523,
+      "units": 0.0,
       "hold_units": 0.014927144228851453,
       "peak_usd": 21.16405886,
       "max_drawdown_pct": 2.72999,
       "status": "observing_paper_only",
-      "value_usd": 20.586282,
-      "net_pct": 2.93141,
-      "hold_net_pct": 5.63021,
-      "excess_vs_hold_points": -2.6988
+      "value_usd": 20.589885,
+      "net_pct": 2.94943,
+      "hold_net_pct": 11.68786,
+      "excess_vs_hold_points": -8.73843
     },
     "f2cb6c653558baa4d9": {
       "id": "f2cb6c653558baa4d9",
@@ -1111,21 +827,269 @@
         ]
       },
       "started_at": "2026-12-06T19:12:48.469143+00:00",
-      "last_t": 1796688000,
-      "observed_days": 3,
-      "closed_trades": 1,
-      "orders": 3,
-      "holding_days": 1,
-      "cash_usd": 0.0,
-      "units": 0.014545763116,
+      "last_t": 1796774400,
+      "observed_days": 4,
+      "closed_trades": 2,
+      "orders": 4,
+      "holding_days": 0,
+      "cash_usd": 20.58988523,
+      "units": 0.0,
       "hold_units": 0.014927144228851453,
       "peak_usd": 21.16405886,
       "max_drawdown_pct": 2.72999,
       "status": "observing_paper_only",
-      "value_usd": 20.586282,
-      "net_pct": 2.93141,
-      "hold_net_pct": 5.63021,
-      "excess_vs_hold_points": -2.6988
+      "value_usd": 20.589885,
+      "net_pct": 2.94943,
+      "hold_net_pct": 11.68786,
+      "excess_vs_hold_points": -8.73843
+    },
+    "e014ee1f6b663e4161": {
+      "id": "e014ee1f6b663e4161",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "mean_reversion",
+        "lookback_days": 10,
+        "threshold_pct": 1.0,
+        "max_hold_days": 1,
+        "rationale": "Tester un rebond de survente à court terme sur Ethereum lorsque le RSI indique un excès baissier, avec une détention maximale d'un jour pour minimiser le risque de tendance prolongée.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
+    },
+    "9b20a38f9e997ac025": {
+      "id": "9b20a38f9e997ac025",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "mean_reversion",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Rechercher des rebonds techniques de court terme suite à des mouvements de vente excessifs validés par le RSI.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
+    },
+    "97a03622060f20d676": {
+      "id": "97a03622060f20d676",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 0.5,
+        "max_hold_days": 1,
+        "rationale": "Tester un retour à la moyenne ultra-court sur ETHUSD déclenché uniquement en situation de survente RSI et de volatilité calme, afin d'observer la résilience aux frais de transaction par rapport aux échecs historiques observés.",
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
+    },
+    "fa36d761c32159b312": {
+      "id": "fa36d761c32159b312",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "BTCUSD",
+        "logic": "ema_trend",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Exploiter une confirmation de tendance haussière par EMA combinée à une volatilité active pour filtrer les faux signaux de breakout sur BTCUSD, tout en maintenant un horizon de détention court pour limiter l'exposition au drawdown.",
+        "confirmations": [
+          "active_volatility",
+          "ema_uptrend"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
+    },
+    "804c7f82bd34981386": {
+      "id": "804c7f82bd34981386",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "SOLUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 2.0,
+        "max_hold_days": 1,
+        "rationale": "Capturer des rebonds de survente à court terme sur SOLUSD tout en limitant l'exposition temporelle.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
+    },
+    "d1f4e013c015f3241b": {
+      "id": "d1f4e013c015f3241b",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 1.0,
+        "max_hold_days": 1,
+        "rationale": "Rechercher des rebonds de court terme dans des contextes de survente modérée avec un filtre de volatilité calme.",
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
+    },
+    "3b16048734ea34d93e": {
+      "id": "3b16048734ea34d93e",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "BTCUSD",
+        "logic": "trend_following",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Tester une logique de suivi de tendance avec confirmation par moyenne mobile exponentielle en période de volatilité active, afin d'observer la résistance aux coûts de transaction.",
+        "confirmations": [
+          "active_volatility",
+          "ema_uptrend"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
+    },
+    "84bf60fe7613ca8118": {
+      "id": "84bf60fe7613ca8118",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Recherche d'un rebond technique sur ETHUSD suite à une survente en période de volatilité modérée, mesurée sur des cours clôturés.",
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
+    },
+    "e479ae72b99b4fe77f": {
+      "id": "e479ae72b99b4fe77f",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Tester un retour à la moyenne combiné à un filtre de volatilité calme pour éviter les faux signaux dans les phases de forte baisse observées actuellement.",
+        "confirmations": [
+          "quiet_volatility"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
     }
   },
   "archived": [
@@ -1533,6 +1497,87 @@
       "net_pct": -16.49463,
       "status": "archived_capacity_rotation",
       "archived_at": "2026-12-06T19:12:48.469143+00:00"
+    },
+    {
+      "id": "12c1c9c99f9f162130",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 7,
+      "net_pct": -11.79311,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "a38410b37f30168a44",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": -4.31504,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "c9bcad859899af6676",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "86d2388e166219836a",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": -12.77501,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "c0036e2bbacbcd6657",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": -6.92692,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "16d56661a03f908c95",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": -8.46944,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "f03ad649c318345107",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "84e319f4054351a41c",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "2d8cff696c50b6ec6e",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": -12.77501,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
     }
   ],
   "real_orders": false

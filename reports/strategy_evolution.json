@@ -1,20 +1,24 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T00:01:51.563793+00:00",
+  "generated_at": "2026-12-10T02:51:39.058607+00:00",
   "source": "bounded_evolution",
   "real_orders": false,
   "robot_changes": false,
-  "total_mutations": 18,
-  "new_candidate_ids": [],
+  "total_mutations": 21,
+  "new_candidate_ids": [
+    "4877c4b8a6ac49415d",
+    "24edc3c54e283f50be",
+    "5fd1ce2ee2d965a096"
+  ],
   "selected_by_asset": {
-    "BTCUSD": "06c7731e7925bcb8e0",
-    "ETHUSD": "0b2d83c77c53711937",
-    "SOLUSD": "3aff75344981cd247e"
+    "BTCUSD": "4877c4b8a6ac49415d",
+    "ETHUSD": "24edc3c54e283f50be",
+    "SOLUSD": "5fd1ce2ee2d965a096"
   },
   "composed_by_asset": {
-    "BTCUSD": "06c7731e7925bcb8e0",
-    "ETHUSD": "0b2d83c77c53711937",
-    "SOLUSD": "3aff75344981cd247e"
+    "BTCUSD": "4877c4b8a6ac49415d",
+    "ETHUSD": "24edc3c54e283f50be",
+    "SOLUSD": "5fd1ce2ee2d965a096"
   },
   "candidates": [
     {
@@ -1150,9 +1154,256 @@
       "historical_candidate_only": true,
       "created_at": "2026-12-03T01:37:03.467637+00:00",
       "frozen_at_closed_day": 1796169600
+    },
+    {
+      "id": "4877c4b8a6ac49415d",
+      "asset": "BTCUSD",
+      "source": "bounded_evolution",
+      "parent_id": "06c7731e7925bcb8e0",
+      "changed_dimension": "logic",
+      "generation": 7,
+      "spec": {
+        "asset": "BTCUSD",
+        "logic": "ema_trend",
+        "lookback_days": 20,
+        "threshold_pct": 2.0,
+        "max_hold_days": 1,
+        "rationale": "Mutation contrôlée de logic pour confronter une hypothèse historique au résultat de sa variante.",
+        "confirmations": [
+          "active_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "selection_metrics": {
+        "score": -3.88953,
+        "avg_net_pct": 0.0,
+        "avg_double_cost_net_pct": 0.0,
+        "avg_excess_vs_hold_points": 8.44187,
+        "max_drawdown_pct": 0.0,
+        "closed_trades": 0,
+        "positive_folds": 0,
+        "beating_hold_folds": 3,
+        "fold_count": 4,
+        "selection_window": "four_preceding_60_day_folds_only"
+      },
+      "historical_challenge": {
+        "period": "reused_historical_challenge_not_pristine_oos",
+        "folds": [
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": -28.15891,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          },
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": 40.26204,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          }
+        ],
+        "net_average_pct": 0.0,
+        "both_positive_after_costs": false,
+        "positive_double_costs": false,
+        "beats_hold_both": false
+      },
+      "parent_failure_reasons": [
+        "development_net_negative",
+        "double_cost_sensitivity",
+        "historical_challenge_negative",
+        "historical_hold_not_beat_both"
+      ],
+      "eligible_for_live_trading": false,
+      "historical_candidate_only": true,
+      "created_at": "2026-12-10T02:51:39.058607+00:00",
+      "frozen_at_closed_day": 1796774400
+    },
+    {
+      "id": "24edc3c54e283f50be",
+      "asset": "ETHUSD",
+      "source": "bounded_evolution",
+      "parent_id": "0b2d83c77c53711937",
+      "changed_dimension": "logic",
+      "generation": 7,
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "volatility_gate",
+        "lookback_days": 40,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Mutation contrôlée de logic pour confronter une hypothèse historique au résultat de sa variante.",
+        "confirmations": [
+          "active_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "selection_metrics": {
+        "score": -3.61864,
+        "avg_net_pct": 0.0,
+        "avg_double_cost_net_pct": 0.0,
+        "avg_excess_vs_hold_points": 9.52544,
+        "max_drawdown_pct": 0.0,
+        "closed_trades": 0,
+        "positive_folds": 0,
+        "beating_hold_folds": 2,
+        "fold_count": 4,
+        "selection_window": "four_preceding_60_day_folds_only"
+      },
+      "historical_challenge": {
+        "period": "reused_historical_challenge_not_pristine_oos",
+        "folds": [
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": -30.75058,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          },
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": 40.77346,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          }
+        ],
+        "net_average_pct": 0.0,
+        "both_positive_after_costs": false,
+        "positive_double_costs": false,
+        "beats_hold_both": false
+      },
+      "parent_failure_reasons": [
+        "development_net_negative",
+        "double_cost_sensitivity",
+        "historical_challenge_negative",
+        "historical_hold_not_beat_both"
+      ],
+      "eligible_for_live_trading": false,
+      "historical_candidate_only": true,
+      "created_at": "2026-12-10T02:51:39.058607+00:00",
+      "frozen_at_closed_day": 1796774400
+    },
+    {
+      "id": "5fd1ce2ee2d965a096",
+      "asset": "SOLUSD",
+      "source": "bounded_evolution",
+      "parent_id": "26c653a8086cf4b6ea",
+      "changed_dimension": "confirmations",
+      "generation": 7,
+      "spec": {
+        "asset": "SOLUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 40,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Composition vérifiable avec un indicateur additionnel à l'entrée pour réduire les faux signaux sans présumer du résultat.",
+        "confirmations": [
+          "ema_uptrend"
+        ]
+      },
+      "selection_metrics": {
+        "score": -3.24584,
+        "avg_net_pct": 0.0,
+        "avg_double_cost_net_pct": 0.0,
+        "avg_excess_vs_hold_points": 11.01663,
+        "max_drawdown_pct": 0.0,
+        "closed_trades": 0,
+        "positive_folds": 0,
+        "beating_hold_folds": 2,
+        "fold_count": 4,
+        "selection_window": "four_preceding_60_day_folds_only"
+      },
+      "historical_challenge": {
+        "period": "reused_historical_challenge_not_pristine_oos",
+        "folds": [
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": -41.75022,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          },
+          {
+            "net_pct": 0.0,
+            "double_cost_net_pct": 0.0,
+            "excess_vs_hold_points": 44.33322,
+            "drawdown_pct": 0.0,
+            "closed_trades": 0
+          }
+        ],
+        "net_average_pct": 0.0,
+        "both_positive_after_costs": false,
+        "positive_double_costs": false,
+        "beats_hold_both": false
+      },
+      "parent_failure_reasons": [
+        "historical_challenge_negative",
+        "historical_hold_not_beat_both"
+      ],
+      "eligible_for_live_trading": false,
+      "historical_candidate_only": true,
+      "created_at": "2026-12-10T02:51:39.058607+00:00",
+      "frozen_at_closed_day": 1796774400
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "asset": "BTCUSD",
+      "id": "4877c4b8a6ac49415d",
+      "parent": "06c7731e7925bcb8e0",
+      "status": "mutation_created",
+      "tested_variants": 12,
+      "category": "selected",
+      "dimension": "logic"
+    },
+    {
+      "asset": "BTCUSD",
+      "id": "4877c4b8a6ac49415d",
+      "parent": "06c7731e7925bcb8e0",
+      "status": "mutation_created",
+      "tested_variants": 12,
+      "category": "composed",
+      "dimension": "logic"
+    },
+    {
+      "asset": "ETHUSD",
+      "id": "24edc3c54e283f50be",
+      "parent": "0b2d83c77c53711937",
+      "status": "mutation_created",
+      "tested_variants": 12,
+      "category": "selected",
+      "dimension": "logic"
+    },
+    {
+      "asset": "ETHUSD",
+      "id": "24edc3c54e283f50be",
+      "parent": "0b2d83c77c53711937",
+      "status": "mutation_created",
+      "tested_variants": 12,
+      "category": "composed",
+      "dimension": "logic"
+    },
+    {
+      "asset": "SOLUSD",
+      "id": "5fd1ce2ee2d965a096",
+      "parent": "26c653a8086cf4b6ea",
+      "status": "mutation_created",
+      "tested_variants": 17,
+      "category": "selected",
+      "dimension": "confirmations"
+    },
+    {
+      "asset": "SOLUSD",
+      "id": "5fd1ce2ee2d965a096",
+      "parent": "26c653a8086cf4b6ea",
+      "status": "mutation_created",
+      "tested_variants": 17,
+      "category": "composed",
+      "dimension": "confirmations"
+    }
+  ],
   "issues": {},
   "lesson": "A mutation addresses observed historical weaknesses, not proof that the weakness is cured.",
   "no_automatic_live_promotion": true
