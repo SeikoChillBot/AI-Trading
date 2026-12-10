@@ -1,38 +1,7 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-10T05:41:34.478817+00:00",
+  "updated_at": "2026-12-10T08:32:03.382876+00:00",
   "tracks": {
-    "cb949299bb64871260": {
-      "id": "cb949299bb64871260",
-      "source": "gemini_structured_hypothesis",
-      "spec": {
-        "asset": "ETHUSD",
-        "logic": "rsi_reversal",
-        "lookback_days": 40,
-        "threshold_pct": 1.0,
-        "max_hold_days": 3,
-        "rationale": "Rechercher des points de retournement potentiels sur des fenêtres plus larges avec confirmation de momentum positif, en mesurant la robustesse face au drawdown historique.",
-        "confirmations": [
-          "positive_momentum"
-        ]
-      },
-      "started_at": "2026-11-26T00:32:05.734027+00:00",
-      "last_t": 1796774400,
-      "observed_days": 14,
-      "closed_trades": 2,
-      "orders": 5,
-      "holding_days": 3,
-      "cash_usd": 0.0,
-      "units": 0.012693519982,
-      "hold_units": 0.011725915931667202,
-      "peak_usd": 20.0,
-      "max_drawdown_pct": 10.17578,
-      "status": "observing_paper_only",
-      "value_usd": 18.995088,
-      "net_pct": -5.02456,
-      "hold_net_pct": -12.26437,
-      "excess_vs_hold_points": 7.23981
-    },
     "efca36b846f200e419": {
       "id": "efca36b846f200e419",
       "source": "gemini_structured_hypothesis",
@@ -1090,6 +1059,33 @@
       "peak_usd": 20.0,
       "max_drawdown_pct": 0.0,
       "status": "awaiting_new_daily_candle"
+    },
+    "c492166cea0b74455f": {
+      "id": "c492166cea0b74455f",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "volatility_gate",
+        "lookback_days": 40,
+        "threshold_pct": 2.0,
+        "max_hold_days": 7,
+        "rationale": "S'appuie sur une barrière de volatilité active sur l'horizon de 40 jours pour filtrer les faux signaux de breakout en période de stress de marché.",
+        "confirmations": [
+          "active_volatility"
+        ]
+      },
+      "started_at": "2026-12-10T08:32:03.382876+00:00",
+      "last_t": 1796774400,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
     }
   },
   "archived": [
@@ -1578,6 +1574,15 @@
       "net_pct": -12.77501,
       "status": "archived_capacity_rotation",
       "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "cb949299bb64871260",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796774400,
+      "observed_days": 14,
+      "net_pct": -5.02456,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T08:32:03.382876+00:00"
     }
   ],
   "real_orders": false

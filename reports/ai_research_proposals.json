@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T05:41:33.720685+00:00",
+  "generated_at": "2026-12-10T08:31:50.722063+00:00",
   "research_date_utc": "2026-12-10",
-  "review_slot": "2026-12-10T00:00Z",
-  "model_last_called_at": "2026-12-10T00:01:51.784294+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-10T06:00Z",
+  "model_last_called_at": "2026-12-10T08:31:50.722063+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-10T00:01:51.784294+00:00",
+  "last_attempt_at": "2026-12-10T08:31:50.722063+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse quantitative des robots et des historiques du laboratoire Seiko montre des performances globales négatives sur les actifs crypto (BTCUSD, ETHUSD, SOLUSD), marquées par des pertes nettes et des drawdowns élevés sur les périodes de test hors échantillon (OOS). La volatilité annualisée à 30 jours reste forte (entre 75 % et 88 %), tandis que l'indice de peur et de cupidité est bas (5), dans un contexte macroéconomique marqué par une hausse des taux directeurs de la Réserve fédérale. Les stratégies basées sur le momentum, les rebonds RSI ou les croisements de moyennes mobiles subissent des pertes après frais, et la comparaison avec les portefeuilles témoins (Hold) ne valide pas de supériorité systématique. Aucune promesse de rendement n'est formulée et l'ensemble des données historiques ne constitue pas une garantie de performance future.",
+  "summary": "Analyse critique des données quantitatives Seiko (labo crypto/multi) au 10 décembre 2026. Le régime dominant sur les actifs crypto (BTCUSD, ETHUSD, SOLUSD) reste orienté à la baisse sur 30 jours (changements de -32.98%, -29.19% et -28.02%) malgré un sursaut journalier sur 24h (+6.65%, +5.73%, +4.45%), dans un climat de volatilité annualisée élevée (>78%) et d'indice de peur et de cupidité à 5 (extrême peur). Les robots de test (momentum, reversion, breakout, RSI, scalping) affichent des pertes nettes et des drawdowns profonds (souvent supérieurs à 80%), confirmant qu'aucune stratégie historique simple n'est robuste après frais et stress des coûts. Les robots hold témoins accusent également des reculs importants (-38% à -41%). Les historiques de relecture montrent que la quasi-totalité des idées testées échouent sur les critères de trades insuffisants, de rendement net positif ou de résistance aux frais doublés. Aucune promesse de rendement ni garantie future ne peut être établie.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -107,24 +107,24 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "volatility_gate",
+      "logic": "mean_reversion",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Évaluer si un filtre de volatilité calme réduit l'exposition aux fortes baisses constatées sur BTCUSD sans multiplier les transactions.",
+      "rationale": "Conçu pour exploiter les rebonds de survente à court terme lorsque la volatilité se calme, tout en limitant la période de détention à 3 jours pour réduire le risque directionnel.",
       "confirmations": [
         "quiet_volatility"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "trend_following",
+      "logic": "volatility_gate",
       "lookback_days": 40,
       "threshold_pct": 2.0,
       "max_hold_days": 7,
-      "rationale": "Tester une logique de suivi de tendance de moyen terme avec confirmation par moyenne mobile exponentielle sur ETHUSD pour limiter le faux signal.",
+      "rationale": "S'appuie sur une barrière de volatilité active sur l'horizon de 40 jours pour filtrer les faux signaux de breakout en période de stress de marché.",
       "confirmations": [
-        "ema_uptrend"
+        "active_volatility"
       ]
     }
   ],
