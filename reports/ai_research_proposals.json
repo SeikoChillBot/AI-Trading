@@ -1,33 +1,33 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T21:11:49.378140+00:00",
-  "research_date_utc": "2026-12-09",
-  "review_slot": "2026-12-09T18:00Z",
-  "model_last_called_at": "2026-12-09T18:49:59.872670+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-10T00:01:51.784294+00:00",
+  "research_date_utc": "2026-12-10",
+  "review_slot": "2026-12-10T00:00Z",
+  "model_last_called_at": "2026-12-10T00:01:51.784294+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-09T18:49:59.872670+00:00",
+  "last_attempt_at": "2026-12-10T00:01:51.784294+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques et multi-actifs du laboratoire Seiko au 9 décembre 2026 révèle un régime de marché globalement baissier (downtrend) avec une volatilité annualisée élevée (75% à 88%) et un sentiment de marché très bas (Fear & Greed index à 5). Les robots actifs affichent des pertes nettes substantielles et des drawdowns prononcés sur les données historiques et en forward paper (par exemple, BTCUSD forward net -31.98% sur 439 observations). Les tests historiques des challengers montrent des échecs récurrents face aux critères de rentabilité nette, de robustesse face aux coûts doublés, et de surperformance systématique du Hold. Aucune stratégie ne prouve une supériorité prospective robuste, et les recherches itératives sur les mêmes holdouts confirment un risque de surajustement (overfitting). Les transferts de stablecoins observés ne prouvent aucune intention d'achat ou de vente de la part des baleines.",
+  "summary": "L'analyse quantitative des robots et des historiques du laboratoire Seiko montre des performances globales négatives sur les actifs crypto (BTCUSD, ETHUSD, SOLUSD), marquées par des pertes nettes et des drawdowns élevés sur les périodes de test hors échantillon (OOS). La volatilité annualisée à 30 jours reste forte (entre 75 % et 88 %), tandis que l'indice de peur et de cupidité est bas (5), dans un contexte macroéconomique marqué par une hausse des taux directeurs de la Réserve fédérale. Les stratégies basées sur le momentum, les rebonds RSI ou les croisements de moyennes mobiles subissent des pertes après frais, et la comparaison avec les portefeuilles témoins (Hold) ne valide pas de supériorité systématique. Aucune promesse de rendement n'est formulée et l'ensemble des données historiques ne constitue pas une garantie de performance future.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
     "assets": [
       {
         "asset": "BTCUSD",
-        "folds": 8,
+        "folds": 7,
         "positive_oos_folds": 2,
-        "beats_hold_folds": 4,
-        "positive_double_cost_folds": 2,
-        "closed_trades": 10,
-        "avg_net_return_pct": -2.8086,
-        "avg_excess_vs_hold_points": 7.2276,
-        "avg_net_return_double_cost_pct": -5.2855,
+        "beats_hold_folds": 3,
+        "positive_double_cost_folds": 1,
+        "closed_trades": 9,
+        "avg_net_return_pct": -2.7007,
+        "avg_excess_vs_hold_points": 2.2758,
+        "avg_net_return_double_cost_pct": -5.3169,
         "worst_drawdown_pct": 19.5062,
         "latest_research_parameters": {
           "window": 40,
@@ -46,14 +46,14 @@
       },
       {
         "asset": "ETHUSD",
-        "folds": 8,
+        "folds": 7,
         "positive_oos_folds": 3,
-        "beats_hold_folds": 4,
+        "beats_hold_folds": 3,
         "positive_double_cost_folds": 3,
         "closed_trades": 7,
-        "avg_net_return_pct": -0.7204,
-        "avg_excess_vs_hold_points": 10.6271,
-        "avg_net_return_double_cost_pct": -2.6534,
+        "avg_net_return_pct": -0.7586,
+        "avg_excess_vs_hold_points": 5.4393,
+        "avg_net_return_double_cost_pct": -2.9895,
         "worst_drawdown_pct": 26.9191,
         "latest_research_parameters": {
           "window": 40,
@@ -72,14 +72,14 @@
       },
       {
         "asset": "SOLUSD",
-        "folds": 8,
+        "folds": 7,
         "positive_oos_folds": 1,
-        "beats_hold_folds": 4,
+        "beats_hold_folds": 3,
         "positive_double_cost_folds": 1,
-        "closed_trades": 15,
-        "avg_net_return_pct": -5.7463,
-        "avg_excess_vs_hold_points": 4.5111,
-        "avg_net_return_double_cost_pct": -8.7785,
+        "closed_trades": 16,
+        "avg_net_return_pct": -6.8881,
+        "avg_excess_vs_hold_points": -1.6864,
+        "avg_net_return_double_cost_pct": -10.3421,
         "worst_drawdown_pct": 35.0085,
         "latest_research_parameters": {
           "window": 10,
@@ -107,25 +107,24 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "trend_following",
+      "logic": "volatility_gate",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Exploiter un filtre de tendance sur moyenne mobile exponentielle couplé à une volatilité active pour identifier des mouvements directionnels sur le Bitcoin tout en limitant l'exposition en période de forte baisse.",
+      "rationale": "Évaluer si un filtre de volatilité calme réduit l'exposition aux fortes baisses constatées sur BTCUSD sans multiplier les transactions.",
       "confirmations": [
-        "active_volatility",
-        "ema_uptrend"
+        "quiet_volatility"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "mean_reversion",
-      "lookback_days": 10,
-      "threshold_pct": 1.0,
-      "max_hold_days": 1,
-      "rationale": "Tester un rebond de survente à court terme sur Ethereum lorsque le RSI indique un excès baissier, avec une détention maximale d'un jour pour minimiser le risque de tendance prolongée.",
+      "logic": "trend_following",
+      "lookback_days": 40,
+      "threshold_pct": 2.0,
+      "max_hold_days": 7,
+      "rationale": "Tester une logique de suivi de tendance de moyen terme avec confirmation par moyenne mobile exponentielle sur ETHUSD pour limiter le faux signal.",
       "confirmations": [
-        "rsi_oversold"
+        "ema_uptrend"
       ]
     }
   ],
