@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T11:33:59.103751+00:00",
+  "generated_at": "2026-12-11T14:23:51.312750+00:00",
   "research_date_utc": "2026-12-11",
-  "review_slot": "2026-12-11T06:00Z",
-  "model_last_called_at": "2026-12-11T08:46:27.688740+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-11T12:00Z",
+  "model_last_called_at": "2026-12-11T14:23:51.312750+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-11T08:46:27.688740+00:00",
+  "last_attempt_at": "2026-12-11T14:23:51.312750+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques et multi-actifs du laboratoire Seiko montre des performances globales négatives sur les périodes historiques et les observations de paper trading prospectif, les rendements nets après frais restant défavorables face aux témoins Hold. Les actifs cryptographiques (BTCUSD, ETHUSD, SOLUSD) affichent des régimes de forte volatilité et des tendances baissières prononcées (changements à 30 jours négatifs avoisinant -30% à -36%, volatilité annualisée supérieure à 79%). Les stratégies testées (momentum, réversion, breakout, rsi) subissent des drawdowns sévères et échouent aux critères de validation historique, notamment en raison de la sensibilité aux coûts de transaction et d'un nombre insuffisant de roundtrips rentables. Les robots Hold demeurent des témoins immuables non rentables sur cette période baissière, mais affichent des pertes moindres que la plupart des stratégies actives essayant de capturer des mouvements erratiques. Aucune rentabilité future ",
+  "summary": "Analyse quantitative du laboratoire Seiko au 11 décembre 2026. Les robots cryptographiques testés affichent des rendements nets historiques négatifs marqués (ex. BTC Momentum à -86,25 % et des drawdowns dépassant 80 %), subissant les régimes baissiers et les coûts de transaction cumulés. Les historiques sur les fenêtres OOS et en forward paper confirment la difficulté à battre la détention simple (Hold), malgré des excédents isolés de points sur SOLUSD en OOS. Les configurations multi-actifs affichent des performances plus stables mais restent globalement sous pression. Aucune stratégie n'est prouvée robuste de manière prospective, et les recherches répétées sur les mêmes holdouts augmentent les risques de surapprentissage.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,7 +111,7 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées lorsque la volatilité dépasse les seuils critiques observés récemment, en se limitant à des phases de calme relatif pour limiter l'exposition au drawdown.",
+      "rationale": "Filtrer les périodes de volatilité excessive sur BTCUSD pour limiter l'exposition lors des phases de forte baisse et tester la robustesse d'une règle d'abstention.",
       "confirmations": [
         "quiet_volatility"
       ]
@@ -122,7 +122,7 @@
       "lookback_days": 10,
       "threshold_pct": 1.0,
       "max_hold_days": 1,
-      "rationale": "Tenter une réversion de courte durée sur des conditions de survente prononcée en période de repli, avec une détention maximale d'un jour.",
+      "rationale": "Identifier des rebonds potentiels de court terme sur ETHUSD lorsque le RSI indique des conditions de survente dans un régime de marché baissier.",
       "confirmations": [
         "rsi_oversold"
       ]
