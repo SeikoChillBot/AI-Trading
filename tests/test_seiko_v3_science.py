@@ -1,0 +1,153 @@
+from datetime import datetime, timedelta, timezone
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from seiko_v3.science import feedback_context, research_cycle
+
+
+NOW = datetime(2026, 12, 11, 20, tzinfo=timezone.utc)
+DESIGN = {"asset": "BTCUSD", "logic": "volatility_gate", "lookback_days": 20,
+          "threshold_pct": 1, "max_hold_days": 3,
+          "rationale": "Vérifier la résistance aux frais selon la volatilité.",
+          "confirmations": ["quiet_volatility"]}
+
+
+def reports(*designs, cache=False, age=timedelta(hours=1), tasks=()):
+    call = (NOW - age).isoformat()
+    publication = NOW.isoformat() if cache else call
+    common = {"provider": "gemini", "state": "model_reflection_completed",
+              "used_cache": cache, "real_orders_enabled": False,
+              "generated_at": publication, "model_last_called_at": call}
+    return ({**common, "source": "gemini_generate_content", "live_strategy_changes_enabled": False,
+             "strategy_designs": list(designs), "research_tasks": list(tasks)},
+            {**common, "automatic_promotion_enabled": False})
+
+
+def sample_robot():
+    return {
+        "id": "test-robot", "spec": {"family": "trend", "assets": ["BTC"]},
+        "latest": {"results": {
+            "strategy": {"net_pct": 2, "days": 120, "closed_trades": 12,
+                         "drawdown_pct": 4.1, "fees_paid_usd": 3.2},
+            "stress": {"net_pct": -1},
+            "excess_vs_hold_pct_points": 1, "excess_vs_cash_pct_points": 2,
+        }},
+    }
+
+
+class ScienceTests(unittest.TestCase):
+    def test_exact_grid_and_gemini_provenance(self):
+        proposal, status = reports(DESIGN, cache=True)
+        study = research_cycle(proposal, status, now=NOW)
+        idea, = study["hypotheses"]
+        self.assertEqual(study["state"], "gemini_hypotheses_available")
+        self.assertEqual(idea["source"], "gemini_structured")
+        self.assertEqual(idea["spec"]["family"], "volatility_gate")
+        self.assertEqual(idea["spec"]["confirmations"], ["quiet_volatility"])
+        self.assertEqual(idea["spec"]["threshold"], .01)
+        self.assertTrue(idea["provenance"]["used_cache"])
+        self.assertTrue(idea["test"]["do_not_promote"])
+        self.assertEqual(idea["test"]["controls"], ["hold", "cash"])
+        self.assertEqual(idea["test"]["cost_multiplier_stress"], 2)
+
+    def test_structured_task_retains_but_cannot_replace_rules(self):
+        task = {"asset": "BTCUSD", "goal": "cost_resilience",
+                "hypothesis": "Réduire les coûts observés dans les fenêtres appariées.",
+                "rejection_rule": "Rejeter après comparaison simple et au double-coût.",
+                "strategy": DESIGN}
+        proposal, status = reports(DESIGN, tasks=[task])
+        study = research_cycle(proposal, status, now=NOW)
+        idea, = study["hypotheses"]
+        self.assertEqual(idea["provenance"]["kind"], "research_task")
+        self.assertEqual(idea["goal"], "cost_resilience")
+        self.assertEqual(study["rejections"][0]["reason"], "already_seen")
+        self.assertIn("model_rejection_rule", idea)
+        self.assertTrue(idea["test"]["do_not_promote"])
+
+    def test_missing_stale_future_or_mismatched_response_falls_back(self):
+        pairs = [({}, {}), reports(DESIGN, cache=True, age=timedelta(hours=13)),
+                 reports(DESIGN, age=timedelta(minutes=-1))]
+        proposal, status = reports(DESIGN)
+        pairs.append((proposal, {**status, "used_cache": True}))
+        for proposal, status in pairs:
+            with self.subTest(proposal=proposal.get("generated_at")):
+                study = research_cycle(proposal, status, now=NOW)
+                self.assertEqual(study["provider"], "local")
+                self.assertEqual(study["state"], "local_fallback")
+                self.assertTrue(all(x["source"] == "local_fallback"
+                                    for x in study["hypotheses"]))
+
+    def test_invalid_fields_and_conflicting_conditions_are_rejected(self):
+        bad = [{**DESIGN, "code": "arbitrary bytes"},
+               {**DESIGN, "threshold_pct": True},
+               {**DESIGN, "threshold_pct": float("nan")},
+               {**DESIGN, "confirmations": ["quiet_volatility", "active_volatility"]},
+               {**DESIGN, "confirmations": [{}]},
+               {**DESIGN, "logic": ["volatility_gate"]}]
+        for design in bad:
+            proposal, status = reports(design)
+            study = research_cycle(proposal, status, now=NOW)
+            self.assertTrue(study["rejections"])
+            self.assertTrue(all(x["source"] == "local_fallback"
+                                for x in study["hypotheses"]))
+
+    def test_deduplication_across_cycles(self):
+        proposal, status = reports(DESIGN)
+        first = research_cycle(proposal, status, now=NOW)
+        second = research_cycle(proposal, status, now=NOW, previous_ids=[first["hypotheses"][0]["id"]])
+        self.assertEqual(second["rejections"][0]["reason"], "already_seen")
+        self.assertTrue(all(x["source"] == "local_fallback" for x in second["hypotheses"]))
+
+    def test_fee_diagnostic_and_deterministic_low_turnover_fallback(self):
+        first = research_cycle({}, {}, [sample_robot()], now=NOW)
+        second = research_cycle({}, {}, [sample_robot()], now=NOW)
+        self.assertEqual(first, second)
+        finding, = first["findings"]
+        self.assertIn("fee_sensitive", finding["tags"])
+        self.assertNotIn("insufficient_sample", finding["tags"])
+        self.assertFalse(finding["causal_claim"])
+        self.assertEqual(first["hypotheses"][0]["spec"]["rebalance_days"], 6)
+        self.assertEqual(first["hypotheses"][0]["parent_ids"], ["test-robot"])
+
+    def test_feedback_only_exports_enum_and_numeric_observations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "status.json"
+            self.assertEqual(feedback_context(path), {})
+            report = {"paper_only": True, "real_orders": False, "robots": [sample_robot()]}
+            path.write_text(json.dumps(report), encoding="utf-8")
+            self.assertEqual(feedback_context(path)["diagnostic_counts"]["fee_sensitive"], 1)
+            science = research_cycle({}, {}, [sample_robot()], now=NOW)
+            science["findings"][0]["diagnostics"] = ["private-data-never-send"]
+            science["findings"][0]["family"] = "private-data-never-send"
+            science["findings"][0]["net_pct"] = "private-data-never-send"
+            path.write_text(json.dumps({**report, "science": science}), encoding="utf-8")
+            self.assertNotIn("private-data-never-send", json.dumps(feedback_context(path)))
+            path.write_text(json.dumps({**report, "real_orders": True}), encoding="utf-8")
+            self.assertEqual(feedback_context(path), {})
+
+    def test_feedback_included_in_existing_gemini_request_only(self):
+        from research import ai_reflection
+        reply = {"summary": "Analyse structurée, sans affirmation de gain.",
+                 "experiments": [], "bot_adjustments": [], "scenario_proposals": [],
+                 "desk_notes": [], "strategy_designs": [], "research_tasks": []}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "status.json"
+            path.write_text(json.dumps({"paper_only": True, "real_orders": False,
+                                        "robots": [sample_robot()]}), encoding="utf-8")
+            with patch.object(ai_reflection, "V3_REPORT", path), patch.object(
+                    ai_reflection, "_gemini_post_with_503_backoff") as post:
+                post.return_value.json.return_value = {"candidates": [
+                    {"finishReason": "STOP", "content": {"parts": [{"text": json.dumps(reply)}]}}]}
+                ai_reflection.run_gemini("test-only-not-a-real-key", {}, {"assets": [{"asset": "BTCUSD"}]})
+                post.assert_called_once()
+                payload = post.call_args.kwargs["json"]
+                prompt = payload["contents"][0]["parts"][0]["text"]
+                self.assertIn("seiko_v3_scientific_evidence", prompt)
+                self.assertNotIn("test-only-not-a-real-key", prompt)
+
+
+if __name__ == "__main__":
+    unittest.main()

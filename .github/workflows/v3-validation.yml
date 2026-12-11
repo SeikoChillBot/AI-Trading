@@ -1,0 +1,28 @@
+name: Seiko Lab V3 — isolated validation
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seiko-v3-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Unit and regression suite (offline)
+        run: |
+          python -m unittest discover -s tests -v
+          python -m unittest project_alpha.test_alpha -v
+          python -m compileall -q seiko_v3
+          node --check docs/v3/lab.js
+      - name: Integration using immutable checked-in OHLC
+        run: python -m unittest discover -s tests -p 'test_seiko_v3_publish.py' -v
