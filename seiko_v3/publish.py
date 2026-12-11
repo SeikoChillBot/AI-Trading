@@ -154,6 +154,10 @@ def build(root, *, bars=None, now=None):
     save_state(path,state)
     write(root / PUBLIC / 'status.json',report)
     write(root / PUBLIC / 'archive.json',archive)
+    from seiko_v3.dashboard_data import historical_replays, legacy_snapshot
+    write(root / PUBLIC / 'replay.json', historical_replays(bars, state['robots']))
+    if not (root / PUBLIC / 'legacy-summary.json').exists():
+        write(root / PUBLIC / 'legacy-summary.json', legacy_snapshot(root, archive))
     return root / PUBLIC / 'status.json'
 
 

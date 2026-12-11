@@ -13,7 +13,7 @@ class PublishTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.root=Path(self.tmp.name)
-        for path in ('project_alpha/data/bars.json','docs/alpha/status.json','reports/scientific_memory.json','state/strategy_knowledge_base.json','reports/strategy_forward.json','reports/ai_research_status.json','reports/ai_research_proposals.json'):
+        for path in ('project_alpha/data/bars.json','docs/alpha/status.json','reports/scientific_memory.json','state/strategy_knowledge_base.json','reports/strategy_forward.json','reports/ai_research_status.json','reports/ai_research_proposals.json','reports/realistic_metrics.json','reports/multi_asset_micro_metrics.json'):
             target=self.root/path
             target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(ROOT/path,target)
@@ -40,9 +40,20 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(len(report['robots']),10)
         self.assertEqual(report['counts']['paper_validated'],0)
         self.assertTrue(all(not r['history'] for r in report['robots']))
+        replay=json.loads((self.root/'docs/v3/replay.json').read_text())
+        self.assertEqual(len(replay['replays']),10)
+        for robot in report['robots']:
+            h=robot['historical']['holdout']; row=replay['replays'][robot['id']]
+            self.assertEqual(row['scope'],'historical_holdout_not_proof')
+            self.assertEqual(row['end'],h['strategy']['end'])
+            self.assertAlmostEqual(row['points'][-1]['net_pct'],h['strategy']['net_pct'],places=5)
+        legacy=json.loads((self.root/'docs/v3/legacy-summary.json').read_text())
+        self.assertEqual(sum(len(g['strategies']) for g in legacy['groups']),36)
+        snapshot=(self.root/'docs/v3/legacy-summary.json').read_bytes()
         state=self.root/publish.STORE/'roster.json'; saved=state.read_bytes()
         publish.build(self.root,bars=data,now=self.now)
         self.assertEqual(state.read_bytes(),saved)
+        self.assertEqual((self.root/'docs/v3/legacy-summary.json').read_bytes(),snapshot)
         old=(self.root/'docs/index.html').read_bytes()
         publish.install_entry(self.root);publish.install_entry(self.root)
         self.assertEqual((self.root/'docs/legacy.html').read_bytes(),old)
