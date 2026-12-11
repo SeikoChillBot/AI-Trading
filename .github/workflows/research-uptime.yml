@@ -7,6 +7,7 @@ on:
   workflow_run:
     workflows: ['Paper trading']
     types: [completed]
+    branches: [main]
   # Keep a standalone recovery route if external paper dispatches stop.
   schedule:
     - cron: '43 * * * *'
@@ -25,8 +26,9 @@ concurrency:
 
 jobs:
   research-uptime:
-    # A failed paper job should not automatically fan out into new research.
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    # V3 intentionally skips the archived Paper engine; keep ChillBot's heartbeat.
+    # Failed legacy runs still must not fan out. The existing guard handles stale runs only.
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || (github.event.workflow_run.conclusion == 'skipped' && vars.SEIKO_LEGACY_RESUME != '1') }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
