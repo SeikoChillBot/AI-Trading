@@ -22,7 +22,7 @@ const statuses = {
   prospective_paper:"Simulation prospective", historical_holdout_not_proof:"Hors échantillon historique, non probant",
   cash_research:"En liquidités, recherche en cours",
   expansion: "Expansion", improvement: "Amélioration", combination: "Combinaison", exploration: "Exploration",
-  bullish: "Haussier", bearish: "Baissier", neutral: "Neutre", sideways: "Latéral",
+  bullish: "Haussier", bearish: "Baissier", neutral: "Neutre", sideways: "Latéral", high_volatility:"Volatilité élevée", range:"Latéral", collected:"Collectée", improve:"Amélioration", combine:"Combinaison", explore:"Exploration", historical_gate_failed:"Filtre historique non franchi", launched:"Candidat initialisé",
   risk_on: "Prise de risque", risk_off: "Risque réduit", choppy: "Instable"
 };
 const status = s => typeof s==="string"&&Object.hasOwn(statuses,s) ? statuses[s] : initial(s);
@@ -163,11 +163,12 @@ function countCards(robots, generations) {
     const d=el("div",null,"card");d.append(el("small",label),el("strong",value),el("small",note));return d;
   }));
 }
-function plot(robot) {
-  const points=list(robot.history).filter(x=>typeof x.as_of==="string"&&Number.isFinite(Date.parse(x.as_of))&&[x.net_pct,x.hold_pct,x.cash_pct,x.stress_pct].some(finite));
+function plot(robot, historical=false, replays={}) {
+  const scope=historical?record(replays[robot.id]):{};
+  const points=list(historical?scope.points:robot.history).filter(x=>typeof x.as_of==="string"&&Number.isFinite(Date.parse(x.as_of))&&[x.net_pct,x.hold_pct,x.cash_pct,x.stress_pct].some(finite));
   const svgNs="http://www.w3.org/2000/svg";
   const values=points.flatMap(x=>[x.net_pct,x.hold_pct,x.cash_pct,x.stress_pct]).filter(finite);
-  if (!values.length) {replace("chart",empty("Aucune bougie prospective publiée pour ce robot."));return;}
+  if (!values.length) {replace("chart",empty(historical?"Aucun graphique historique identifié pour ce robot.":"Le robot commence en liquidités. Aucune bougie prospective publiée pour ce robot ; les mesures apparaîtront après sa première journée complète."));return;}
   const low=Math.min(0,...values),high=Math.max(0,...values),pad=Math.max((high-low)*.115,.2);
   const w=730,h=220,L=65,R=710,T=15,B=181;
   const ypos=v=>B-(v-low+pad)/(high-low+2*pad)*(B-T);
@@ -175,7 +176,7 @@ function plot(robot) {
   const xpos=i=>firstMs===lastMs?(L+R)/2:L+(Date.parse(points[i].as_of)-firstMs)/(lastMs-firstMs)*(R-L);
   const svg = document.createElementNS(svgNs,"svg");
   svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.classList.add("chart-canvas");svg.setAttribute("role","img");
-  svg.setAttribute("aria-label","Rendement net prospectif en pourcentage, comparé à Hold, Cash et aux frais doublés");
+  svg.setAttribute("aria-label",(historical?"Rendement simulé historique":"Rendement net prospectif")+" en pourcentage, comparé à Hold, Cash et aux frais doublés");
   const draw=(name,attrs,value)=>{
     const n=document.createElementNS(svgNs,name);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));
     if(value!==undefined)n.textContent=value;svg.append(n);return n;
@@ -202,16 +203,18 @@ function plot(robot) {
   for(const [x,p,anchor] of points.length===1?[[(L+R)/2,points[0],"middle"]]:[[L,points[0],"start"],[R,points.at(-1),"end"]]){
     draw("text",{x,y:209,"text-anchor":anchor,class:"chart-label"},p.as_of.slice(0,10));
   }
-  const caption=el("p",`${points.length} publication${points.length>1?"s":""} · rendement cumulé depuis le premier jour du robot.`,"chart-caption");
+  const caption=el("p",historical?`${points.length} bougies · du ${scope.start} au ${scope.end} · backtest historique, aucune preuve prospective.`:`${points.length} publication${points.length>1?"s":""} · rendement cumulé depuis le premier jour du robot.`,"chart-caption");
   replace("chart",svg,legend,caption);
 }
-function chart(robots){
-  const options=$("chart-options"),select=$("chart-robot");
+function chart(robots,replays){
+  const options=$("chart-options"),select=$("chart-robot"),mode=$("chart-mode");
   if(!robots.length){replace("chart",empty("Aucun robot V3 disponible."));return;}
-  const available=robots.filter(r=>list(r.history).some(x=>finite(x.net_pct)));
-  const items=available.length?available:robots;
-  items.forEach((r,i)=>{const opt=el("option",robotName(r));opt.value=i;select.append(opt);});
-  options.hidden=false;select.onchange=()=>plot(items[Number(select.value)]);plot(items[0]);
+  const items=robots;
+  items.forEach((r,i)=>{const opt=el("option",robotName(r)+" · "+String(r.id).slice(-5));opt.value=i;select.append(opt);});
+  mode.value=robots.some(r=>list(r.history).some(x=>finite(x.net_pct)))?"prospective":"historical";
+  options.hidden=false;
+  const draw=()=>{const historical=mode.value==="historical";$("chart-scope").textContent=historical?"Backtest historique · hors échantillon":"Simulation prospective · après lancement";plot(items[Number(select.value)],historical,replays);};
+  select.onchange=draw;mode.onchange=draw;draw();
 }
 function generationsView(generations,robots) {
   replace("generations",stack([...generations].reverse().map(g=>detail("Génération " + (g.id ?? "—"),[
@@ -304,13 +307,13 @@ function operationsView(data){
     time(d.as_of??d.at),status(d.type??d.action),d.robot_id??"—",typeof d.reason==="string"?initial(d.reason):"—"
   ]),"Aucune décision enregistrée."),...(decisions.length>100?[el("p","Les 100 décisions les plus récentes sont affichées. Le rapport contient le journal complet.","subnote")]:[]));
 }
-function render(data) {
+function render(data, replay={}, legacy={}) {
   if(data.schema!==1 || data.paper_only!==true || data.real_orders!==false ||
       !Array.isArray(data.robots) || !Array.isArray(data.generations) || !Array.isArray(data.decisions)){
     throw new Error("Le rapport ne respecte pas le format V3 de simulation.");
   }
   $("updated").textContent=time(data.generated_at??data.as_of);
-  countCards(data.robots,data.generations);chart(data.robots);ranking(data.robots);generationsView(data.generations,data.robots);
+  countCards(data.robots,data.generations);chart(data.robots,record(replay.replays));ranking(data.robots);generationsView(data.generations,data.robots);presentation(data,legacy);
   researchView(record(data.science??data.research),data.robots);operationsView(data);
   const manifest=record(data.archive_manifest??data.archives), commit=typeof manifest.source_commit==="string"&&/^[a-f0-9]{7,40}$/.test(manifest.source_commit)?manifest.source_commit:null;
   const archiveSources=list(manifest.sources);
@@ -341,8 +344,41 @@ function render(data) {
   try {
     const response=await fetch("./status.json",{cache:"no-cache"});
     if(!response.ok)throw new Error("Dernier rapport V3 indisponible (HTTP "+response.status+").");
-    render(await response.json());
+    const data=await response.json();
+    const optional=async path=>{try{const r=await fetch(path,{cache:"no-cache"});if(!r.ok)return {};const x=await r.json();return x.paper_only===true&&x.real_orders===false?x:{};}catch{return {};}};
+    const [replay,legacy]=await Promise.all([optional("./replay.json"),optional("./legacy-summary.json")]);
+    render(data,replay,legacy);
   } catch(error) {
     $("notice").textContent=error instanceof SyntaxError?"Le dernier rapport V3 est illisible.":error.message || "Le dernier rapport V3 n’a pas pu être lu.";
   }
 })();
+
+function money(n){return finite(n)?fr.format(n)+" $ fictifs":"—";}
+function metricsCard(label,value,note,cls=""){
+  const x=el("div",null,"metric-tile");x.append(el("small",label),el("strong",value,cls),el("span",note,"subnote"));return x;
+}
+function historicalRow(r){
+  const h=record(r.historical?.holdout),m=record(h.strategy),label=el("strong",robotName(r));label.append(el("small",String(r.id).slice(-8)));
+  return [label,dotPct(m.net_pct),dotPct(h.hold?.net_pct),dotPct(h.cash?.net_pct),dotPct(h.stress?.net_pct),pct(m.max_drawdown_pct),money(m.fees_paid),integer(m.closed_trades),el("span",r.historical?.passed===true?"Historique franchi":"Non franchi",r.historical?.passed===true?"tag":"historical-fail")];
+}
+function presentation(data,legacy){
+  const robots=data.robots, active=robots.filter(r=>r.status!=="archived"), unobserved=active.filter(r=>!finite(readings(r).net)).length, hpass=active.filter(r=>r.historical?.passed===true).length;
+  const latestLaunch=active.map(r=>r.launched_after).filter(Boolean).sort().at(-1);
+  const phase=el("div",null,"phase-main");
+  phase.append(el("span",unobserved===active.length?"GÉNÉRATION EN AMORÇAGE":"SUIVI PROSPECTIF EN COURS","phase-label"),el("h2",`${active.length} robots · ${money(data.paper_start_usd_per_robot)} par robot`),el("p",unobserved===active.length?`Les capitaux initiaux sont indépendants. ${unobserved} robots attendent leur première bougie admissible après le ${latestLaunch??"gel"}. Les résultats ci-dessous sont des backtests historiques, pas des gains futurs.`:`${unobserved} robots attendent encore leurs premières mesures. Les résultats historiques et prospectifs restent séparés.`));
+  const tags=el("div",null,"phase-tags");tags.append(el("span",`${hpass}/${active.length} filtres historiques franchis`,hpass?"tag":"historical-fail"),el("span",`${robots.filter(r=>r.status==="paper_validated").length} validés prospectivement`,"tag"));phase.append(tags);replace("phase",phase);
+  const sorted=[...active].sort((a,b)=>(b.historical?.holdout?.strategy?.net_pct??-Infinity)-(a.historical?.holdout?.strategy?.net_pct??-Infinity));
+  replace("historical-ranking",table(["Candidat","Net","Hold","Cash","Frais ×2","Repli max.","Frais","Clôtures","Filtre"],sorted.map(historicalRow),"Aucun backtest historique publié."),el("p","Résultats des périodes hors échantillon gelées lors du lancement. Aucun de ces tests ne démontre à lui seul une rentabilité future.","subnote"));
+  const bars=el("div",null,"comparison-bars");const max=Math.max(1,...sorted.flatMap(r=>[Math.abs(r.historical?.holdout?.strategy?.net_pct??0),Math.abs(r.historical?.holdout?.hold?.net_pct??0)]));
+  for(const r of sorted){const h=r.historical?.holdout; if(!finite(h?.strategy?.net_pct))continue;const row=el("div",null,"compare-row");const title=el("div",null,"compare-label");title.append(el("strong",robotName(r)),el("small",String(r.id).slice(-6)));const tracks=el("div",null,"compare-tracks");for(const [kind,v] of [["Robot",h.strategy.net_pct],["Hold",h.hold.net_pct]]){const line=el("div",null,"compare-line");const track=el("div",null,"compare-track");const fill=el("i",null,kind==="Hold"?"hold-fill":v<0?"loss-fill":"gain-fill");fill.style.width=`${Math.max(.5,Math.abs(v)/max*100)}%`;track.append(fill);line.append(el("span",kind),track,dotPct(v));tracks.append(line);}row.append(title,tracks);bars.append(row);}
+  replace("candidate-overview",el("p","Backtests hors échantillon · barres de magnitude absolue (le signe figure à droite). Cash = 0 %.","subnote"),bars.childElementCount?bars:empty("Aucun historique disponible."));
+  const knowledge=record(data.knowledge);const kc=el("div",null,"metric-grid");kc.append(metricsCard("Hypothèses historiques",integer(knowledge.hypotheses_read),"Sources consolidées"),metricsCard("Essais recensés",integer(knowledge.historical_trials_recorded),"Historique de recherche"),metricsCard("Pistes prospectives antérieures",integer(knowledge.historical_forward_tracked),"Archives de recherche"));
+  const failures={positive_with_double_costs:"Frais doublés",positive_average_net:"Rendement net positif",enough_closed_trades:"Transactions suffisantes",beats_hold_in_most_folds:"Battre Hold",drawdown_under_20_pct:"Repli sous 20 %"};const tests=Object.entries(record(knowledge.failure_patterns)).filter(([,n])=>finite(n));
+  replace("knowledge-summary",kc,table(["Critère historique non franchi","Occurrences"],tests.map(([k,n])=>[failures[k]??initial(k),integer(n)]),"Aucun résumé publié."),el("p","Une même hypothèse peut échouer à plusieurs critères. Il s’agit d’observations, pas de causes établies.","subnote"));
+  const groups=list(legacy.groups);
+  if(!groups.length){replace("legacy-overview",empty("Bilan archivé indisponible : consulte le tableau historique."));replace("legacy-robots",empty("Données individuelles archivées indisponibles."));return;}
+  const tiles=el("div",null,"metric-grid legacy-grid");for(const g of groups){tiles.append(metricsCard(g.name,money(g.capital),`${pct(g.net_pct)} · départ ${money(g.start)} · ${list(g.strategies).length} robots`,g.net_pct<0?"negative":"positive"));}const retained=groups.reduce((n,g)=>n+list(g.strategies).length,0);tiles.append(metricsCard("Robots conservés",integer(retained),"Résultats figés à la migration"));
+  replace("legacy-overview",tiles,el("p","Ces montants concernent les anciens portefeuilles. Ils ne s’additionnent pas avec les simulations V3.","subnote"));
+  const archiveRows=[];for(const g of groups){archiveRows.push(el("h3",g.name),el("p",`Dernière mesure archivée : ${time(g.date)}`,"subnote"),table(["Stratégie","Actif","Capital","Net","Repli","Frais","Clôtures"],[...list(g.strategies)].sort((a,b)=>b.net_pct-a.net_pct).map(r=>[r.name,r.asset,money(r.capital),dotPct(r.net_pct),pct(r.drawdown_pct),money(r.fees),integer(r.trades)]),"Aucun robot historique publié."));}
+  replace("legacy-robots",...archiveRows);
+}

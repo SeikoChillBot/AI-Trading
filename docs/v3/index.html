@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Seiko Lab V3 : laboratoire indépendant de stratégies fictives et d'expérimentation prospective.">
   <title>Seiko Lab V3 · Laboratoire de recherche</title>
-  <link rel="stylesheet" href="lab.css">
-  <script defer src="lab.js"></script>
+  <link rel="stylesheet" href="lab.css?v=3.1">
+  <script defer src="lab.js?v=3.1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -32,14 +32,18 @@
     <noscript><p class="notice">JavaScript est nécessaire pour afficher le rapport. <a href="status.json">Ouvrir les données V3</a>.</p></noscript>
     <section class="view" id="vue" aria-labelledby="vue-title">
       <div class="hero">
-        <div><p class="eyebrow">Laboratoire financier expérimental</p><h1 id="vue-title">Observer avant de conclure.</h1><p class="intro">Le suivi des nouvelles stratégies, de leur première hypothèse à leur validation sur des données jamais vues.</p></div>
+        <div><p class="eyebrow">Laboratoire financier expérimental</p><h1 id="vue-title">Seiko Lab <span class="mint">V3</span></h1><p class="intro">Moteur de recherche et de simulations fictives. Suivi des générations, des expériences et de la performance mesurée.</p></div>
         <div class="stamp"><span>DERNIÈRE PUBLICATION</span><strong id="updated">Non chargée</strong><span>Capital et ordres entièrement fictifs</span></div>
       </div>
       <div class="cards" id="summary"></div>
+      <div class="phase" id="phase" aria-live="polite"></div>
+
       <article class="panel">
-        <div class="panel-head"><div><p class="eyebrow">Analyse prospective</p><h2>Évolution et témoins</h2></div><label id="chart-options" hidden>Robot <select id="chart-robot"></select></label></div>
+        <div class="panel-head"><div><p class="eyebrow" id="chart-scope">Simulation prospective</p><h2>Évolution et témoins</h2></div><div class="chart-controls"><label id="chart-options" hidden>Robot <select id="chart-robot"></select></label><label>Lecture <select id="chart-mode"><option value="historical">Historique · hors échantillon</option><option value="prospective">Prospectif · après lancement</option></select></label></div></div>
         <div id="chart"><p class="empty">Courbes en attente du rapport.</p></div>
       </article>
+      <article class="panel legacy-overview"><div class="panel-head"><div><p class="eyebrow">Bilan de départ · générations archivées</p><h2>Ce que le laboratoire a appris avant V3</h2></div><a class="action-link" href="#archives">Voir les anciens robots →</a></div><div id="legacy-overview"><p class="empty">Chargement du bilan archivé…</p></div></article>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">Sélection scientifique</p><h2>Comparatif des candidats</h2></div><a class="action-link" href="#robots">Détails →</a></div><div id="candidate-overview"></div></article>
       <div class="columns">
         <article class="panel"><div class="panel-head"><div><p class="eyebrow">Données de marché</p><h2>Régimes observés</h2></div></div><div id="regimes"><p class="empty">Aucune donnée chargée.</p></div></article>
         <article class="panel"><div class="panel-head"><div><p class="eyebrow">Protocole</p><h2>Trois niveaux de preuve</h2></div></div>
@@ -53,6 +57,7 @@
         <div class="panel-head"><div><p class="eyebrow">Suivi individuel</p><h2>Classement des stratégies</h2></div><label>État <select id="robot-filter"><option value="">Tous</option></select></label></div>
         <div id="ranking"><p class="empty">Aucune donnée chargée.</p></div>
       </article>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">Évaluation historique, non prospective</p><h2>Backtests détaillés · hors échantillon</h2></div></div><div id="historical-ranking"></div></article>
       <div class="columns">
         <article class="panel"><div class="panel-head"><div><p class="eyebrow">Sélection et renouvellement</p><h2>Historique des générations</h2></div></div><div id="generations"><p class="empty">Aucune donnée chargée.</p></div></article>
         <article class="panel"><div class="panel-head"><div><p class="eyebrow">Origine des idées</p><h2>Généalogie des robots</h2></div></div><div id="lineage"><p class="empty">Aucune donnée chargée.</p></div></article>
@@ -60,11 +65,13 @@
     </section>
     <section class="view" id="recherche" aria-labelledby="research-title" hidden>
       <div class="hero"><div><p class="eyebrow">Recherche encadrée</p><h1 id="research-title">Hypothèses et résultats</h1><p class="intro">Les propositions de Gemini restent des hypothèses. Le moteur teste des règles bornées et n’exécute aucun code généré.</p></div></div>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">Mémoire scientifique historique</p><h2>Résultats et causes d’échec</h2></div></div><div id="knowledge-summary"></div></article>
       <article class="panel"><div class="panel-head"><div><p class="eyebrow">Attribution et provenance</p><h2>Centre de recherche Gemini</h2></div></div><div id="research"><p class="empty">Aucune donnée chargée.</p></div></article>
       <article class="panel"><div class="panel-head"><div><p class="eyebrow">Attribution descriptive, pas causalité prouvée</p><h2>Pertes et réussites</h2></div></div><div id="diagnostics"><p class="empty">Aucune donnée chargée.</p></div></article>
     </section>
     <section class="view" id="archives" aria-labelledby="archive-title" hidden>
       <div class="hero"><div><p class="eyebrow">Conservation et traçabilité</p><h1 id="archive-title">Archives du laboratoire</h1><p class="intro">Les séries historiques et Project Alpha restent séparés de la V3.</p></div></div>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">36 robots figés · aucune remise à zéro</p><h2>Performances individuelles historiques</h2></div></div><div id="legacy-robots"></div></article>
       <div class="columns">
         <article class="panel"><div class="panel-head"><div><p class="eyebrow">Non comparables aux nouvelles séries</p><h2>Expériences antérieures</h2></div></div>
           <div class="resources">
