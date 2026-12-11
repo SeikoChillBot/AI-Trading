@@ -23,6 +23,10 @@ on:
       - 'research/manual_live_review.py'
       - 'research/ai_reflection.py'
       - 'research/ai_decision_support.py'
+      - 'seiko_v3/**'
+      - 'docs/v3/*.js'
+      - 'docs/v3/*.css'
+      - 'docs/v3/index.html'
   schedule:
     - cron: '17 */2 * * *'
 
@@ -36,6 +40,7 @@ concurrency:
 
 jobs:
   review:
+    if: vars.SEIKO_LEGACY_RESUME == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 7
     steps:
@@ -205,3 +210,59 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m research.publication_recovery
+
+  v3:
+    if: github.ref == 'refs/heads/main' && vars.SEIKO_LEGACY_RESUME != '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Synchronize main after serialized queue
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Verify V3 gates
+        run: |
+          python -m unittest discover -s tests -p 'test_seiko_v3*.py' -v
+          node --check docs/v3/lab.js
+      - name: Freeze legacy, collect complete market data and prepare research evidence
+        id: prepare
+        continue-on-error: true
+        run: python -m seiko_v3.publish --prepare
+      - name: Existing capped Gemini analysis — deterministic fallback if unavailable
+        if: steps.prepare.outcome == 'success'
+        continue-on-error: true
+        env:
+          SEIKO_AI_ENABLED: ${{ vars.SEIKO_AI_ENABLED || '1' }}
+          SEIKO_AI_PROVIDER: gemini
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m research.ai_reflection
+      - name: Advance immutable V3 roster on new closed observations only
+        if: steps.prepare.outcome == 'success'
+        id: paper
+        continue-on-error: true
+        run: python -m seiko_v3.publish --publish
+      - name: Switch dashboard only after successful V3 initialization
+        if: steps.paper.outcome == 'success'
+        run: python -m seiko_v3.publish --install-entry
+      - name: Publish new paper observations or explicit stale status (no force push)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/seiko_v3 docs/v3
+          git add reports/challenger_walkforward.json reports/challenger_candles.json reports/ai_research.md reports/ai_research_status.json reports/ai_research_proposals.json
+          if [ -f docs/legacy.html ]; then git add docs/legacy.html docs/index.html; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "V3: publish paper observations and scientific research"
+            git push origin HEAD:main
+          fi
+      - name: Surface collection or simulation failure after preserving status
+        if: steps.prepare.outcome != 'success' || steps.paper.outcome != 'success'
+        run: exit 1

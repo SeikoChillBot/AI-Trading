@@ -1,7 +1,5 @@
 name: Paper trading
 on:
-  schedule:
-    - cron: '3,8,13,18,23,28,33,38,43,48,53,58 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,6 +9,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   simulate:
+    # Historic engines are frozen unless an explicit repository rollback is enabled.
+    if: vars.SEIKO_LEGACY_RESUME == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

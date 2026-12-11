@@ -1,0 +1,348 @@
+"use strict";
+
+const $ = id => document.getElementById(id);
+const list = x => Array.isArray(x) ? x : [];
+const record = x => x && typeof x === "object" && !Array.isArray(x) ? x : {};
+const finite = x => typeof x === "number" && Number.isFinite(x);
+const fr = new Intl.NumberFormat("fr-FR", {maximumFractionDigits: 2});
+const pct = n => finite(n) ? fr.format(n) + " %" : "—";
+const integer = n => finite(n) ? fr.format(n) : "—";
+const initial = x => typeof x === "string" ? x.replaceAll("_", " ") : "—";
+const statuses = {
+  observing: "En observation", paper_observing: "En observation", assessing: "En observation",
+  pending: "En attente", awaiting: "En attente", awaiting_first_bar: "En attente",
+  awaiting_data: "En attente", awaiting_forward: "En attente", awaiting_observations: "En attente",
+  paper_validated: "Validé en simulation", provisional:"Validation provisoire",
+  rejected: "Non retenu", archived: "Archivé", failed: "Échec", success: "Réussi",
+  active: "Actif", running: "En cours", unavailable: "Indisponible",
+  backup: "Repli local", cached: "Réponse en cache", fresh: "Réponse récente",
+  recent: "Réponse récente", stale: "Données périmées", data_unavailable:"Collecte indisponible",
+  gemini_hypotheses_available:"Hypothèses Gemini disponibles", no_new_compatible_hypotheses:"Aucune nouvelle hypothèse compatible",
+  local_fallback:"Repli déterministe local", gemini_structured:"Hypothèse structurée Gemini", proposed_not_tested:"Proposée, non testée",
+  prospective_paper:"Simulation prospective", historical_holdout_not_proof:"Hors échantillon historique, non probant",
+  cash_research:"En liquidités, recherche en cours",
+  expansion: "Expansion", improvement: "Amélioration", combination: "Combinaison", exploration: "Exploration",
+  bullish: "Haussier", bearish: "Baissier", neutral: "Neutre", sideways: "Latéral",
+  risk_on: "Prise de risque", risk_off: "Risque réduit", choppy: "Instable"
+};
+const status = s => typeof s==="string"&&Object.hasOwn(statuses,s) ? statuses[s] : initial(s);
+const time = s => {
+  if (typeof s !== "string") return "Non renseigné";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  const d = new Date(s);
+  return Number.isNaN(d.getTime()) ? "Non renseigné" :
+    new Intl.DateTimeFormat("fr-FR", {dateStyle:"medium",timeStyle:"short",timeZone:"UTC"}).format(d) + " UTC";
+};
+function el(tag, value = null, cls = "") {
+  const x = document.createElement(tag);
+  if (value !== null) x.textContent = String(value);
+  if (cls) x.className = cls;
+  return x;
+}
+function empty(message) { return el("p", message, "empty"); }
+function replace(id, ...nodes) { $(id).replaceChildren(...nodes); }
+function fields(entries) {
+  const d = el("dl", null, "detail-list");
+  for (const [k,v] of entries.filter(([,v]) => v !== null && v !== undefined)) {
+    d.append(el("dt",k),el("dd",v));
+  }
+  return d.childElementCount ? d : empty("Aucun détail publié.");
+}
+function detail(title, pairs) {
+  const node = el("details");
+  node.append(el("summary",title), fields(pairs));
+  return node;
+}
+function stack(items, blank) {
+  if (!items.length) return empty(blank);
+  const x = el("div",null,"stack"); x.append(...items); return x;
+}
+function table(headers, rows, blank) {
+  if (!rows.length) return empty(blank);
+  const wrapper = el("div",null,"scroll-table");
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute("role","region");
+  wrapper.setAttribute("aria-label","Tableau défilant");
+  const t = el("table"), h = el("thead"), hr = el("tr"), b = el("tbody");
+  for (const k of headers) {const c=el("th",k);c.scope="col";hr.append(c);}
+  h.append(hr);
+  for (const row of rows) {
+    const tr=el("tr");
+    for (const entry of row) {
+      const td=el("td");
+      if (entry instanceof Node) td.append(entry);
+      else td.textContent=entry ?? "—";
+      tr.append(td);
+    }
+    b.append(tr);
+  }
+  t.append(h,b);wrapper.append(t);return wrapper;
+}
+function link(uri) {
+  if (typeof uri !== "string") return null;
+  try {
+    const u = new URL(uri, location.href);
+    const sameProject = u.origin === location.origin && !u.pathname.includes("\\");
+    const trustedRepo = u.origin === "https://github.com" && /^\/SeikoChillBot\/AI-Trading(?:\/|$)/.test(u.pathname);
+    if ((sameProject || trustedRepo) && /^https?:$/.test(u.protocol)) return u.href;
+  } catch { /* malformed URL */ }
+  return null;
+}
+function resource(item) {
+  const href = link(item.href || item.url);
+  const x = el(href ? "a" : "div",null,"stack-item");
+  if (href) x.href = href;
+  x.append(el("strong", item.label || item.name || initial(item.kind)),el("small",item.description || initial(item.kind)));
+  return x;
+}
+function navigate() {
+  const raw = location.hash.slice(1);
+  if (raw === "main") return;
+  const id = ["vue","robots","recherche","archives","operations"].includes(raw) ? raw : "vue";
+  document.querySelectorAll(".view").forEach(s=>{s.hidden=s.id!==id;});
+  document.querySelectorAll(".tabs a").forEach(a=>{
+    if(a.hash==="#" + id) a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("hashchange",navigate);
+navigate();
+
+function readings(robot) {
+  const latest = record(robot.latest), results = record(latest.results);
+  const last = record(list(robot.history).at(-1));
+  const ret = m => finite(m?.net_pct) ? m.net_pct : finite(m?.net) ? m.net*100 : null;
+  return {
+    net:last.net_pct ?? ret(results.strategy), hold:last.hold_pct ?? ret(results.hold),
+    cash:last.cash_pct ?? ret(results.cash), stress:last.stress_pct ?? ret(results.stress),
+    drawdown:last.drawdown_pct ?? results.strategy?.drawdown_pct ??
+      (finite(results.strategy?.drawdown) ? results.strategy.drawdown*100 : null),
+    days:last.observations ?? latest.observations,
+    trades:last.closed_trades ?? results.strategy?.closed_trades ?? results.strategy?.closed,
+    stage:robot.status ?? last.status ?? latest.status,
+    eligible:robot.status === "paper_validated"
+  };
+}
+function dotPct(n) { return el("span",pct(n),finite(n)&&n>0?"positive":finite(n)&&n<0?"negative":""); }
+function origin(value) {
+  if (typeof value === "string") return status(value);
+  const v=record(value); return status(v.type || v.kind || v.source);
+}
+function specName(robot) { return record(robot.spec).family || robot.id || "Robot"; }
+function robotName(robot) { return initial(specName(robot)) + " · " + (list(robot.spec?.assets).join(" / ") || robot.id || "—"); }
+function parents(robot) {
+  return list(robot.parents).map(p=>typeof p === "string" ? p : String(p.id || p.robot_id || p.ref || "—")).join(", ");
+}
+function ranking(robots) {
+  const filter = $("robot-filter");
+  const states = [...new Set(robots.map(r=>readings(r).stage).filter(s=>typeof s==="string"))];
+  for (const s of states) { const opt=el("option",status(s)); opt.value=s;filter.append(opt); }
+  const sorted = [...robots].sort((a,b)=>{
+    const x=readings(a), y=readings(b);
+    const xv=finite(x.net)?x.net:-Infinity, yv=finite(y.net)?y.net:-Infinity;
+    return Number(y.eligible)-Number(x.eligible) || (xv===yv ? 0 : yv-xv) || String(a.id).localeCompare(String(b.id));
+  });
+  const render = () => {
+    const active=sorted.filter(r=>!filter.value||readings(r).stage===filter.value);
+    replace("ranking",table(["Stratégie","État","Net","Hold","Cash","Frais ×2","Repli max.","Jours","Clôtures"],active.map(r=>{
+      const v=readings(r), label=el("strong",robotName(r));
+      label.append(el("small",r.id || "—"));
+      return [label,el("span",status(v.stage),"tag"),dotPct(v.net),dotPct(v.hold),dotPct(v.cash),dotPct(v.stress),pct(v.drawdown),integer(v.days),integer(v.trades)];
+    }),"Aucune mesure prospective pour ce filtre."),el("p","Classé par validation en simulation puis par rendement net observé. Un résultat préliminaire n’est pas une preuve.","subnote"));
+  };
+  filter.onchange=render;render();
+}
+function countCards(robots, generations) {
+  const cards=[
+    ["Robots V3",robots.filter(r=>readings(r).stage!=="archived").length,"Candidats et robots suivis"],
+    ["Validés en simulation",robots.filter(r=>readings(r).eligible&&readings(r).stage!=="archived").length,"Sur données prospectives"],
+    ["Observations disponibles",robots.filter(r=>finite(readings(r).net)).length,"Robots avec mesures publiées"],
+    ["Générations",generations.length,"Groupes enregistrés depuis la V3"]
+  ];
+  replace("summary",...cards.map(([label,value,note])=>{
+    const d=el("div",null,"card");d.append(el("small",label),el("strong",value),el("small",note));return d;
+  }));
+}
+function plot(robot) {
+  const points=list(robot.history).filter(x=>typeof x.as_of==="string"&&Number.isFinite(Date.parse(x.as_of))&&[x.net_pct,x.hold_pct,x.cash_pct,x.stress_pct].some(finite));
+  const svgNs="http://www.w3.org/2000/svg";
+  const values=points.flatMap(x=>[x.net_pct,x.hold_pct,x.cash_pct,x.stress_pct]).filter(finite);
+  if (!values.length) {replace("chart",empty("Aucune bougie prospective publiée pour ce robot."));return;}
+  const low=Math.min(0,...values),high=Math.max(0,...values),pad=Math.max((high-low)*.115,.2);
+  const w=730,h=220,L=65,R=710,T=15,B=181;
+  const ypos=v=>B-(v-low+pad)/(high-low+2*pad)*(B-T);
+  const firstMs=Date.parse(points[0].as_of),lastMs=Date.parse(points.at(-1).as_of);
+  const xpos=i=>firstMs===lastMs?(L+R)/2:L+(Date.parse(points[i].as_of)-firstMs)/(lastMs-firstMs)*(R-L);
+  const svg = document.createElementNS(svgNs,"svg");
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.classList.add("chart-canvas");svg.setAttribute("role","img");
+  svg.setAttribute("aria-label","Rendement net prospectif en pourcentage, comparé à Hold, Cash et aux frais doublés");
+  const draw=(name,attrs,value)=>{
+    const n=document.createElementNS(svgNs,name);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));
+    if(value!==undefined)n.textContent=value;svg.append(n);return n;
+  };
+  for(let i=0;i<5;i++){
+    const amount=(low-pad)+(high-low+2*pad)*i/4,y=ypos(amount);
+    draw("line",{x1:L,x2:R,y1:y,y2:y,class:"chart-grid"});
+    draw("text",{x:L-6,y:y+5,"text-anchor":"end",class:"chart-label"},fr.format(amount));
+  }
+  const legend=el("div",null,"chart-legend");
+  const series=[["net_pct","Robot","#9bf2c9"],["hold_pct","Hold","#92baff"],["cash_pct","Cash","#b0bdb7"],["stress_pct","Frais ×2","#f6cb84"]];
+  for(const [key,name,color] of series) {
+    let path="",wasDrawn=false;
+    points.forEach((v,i)=>{
+      if(!finite(v[key])){wasDrawn=false;return;}
+      path+=(wasDrawn?"L":"M")+xpos(i)+" "+ypos(v[key]);wasDrawn=true;
+    });
+    if(!path)continue;
+    draw("path",{d:path,fill:"none",stroke:color,"stroke-width":2.5,"stroke-linecap":"round","stroke-linejoin":"round"});
+    if(points.length<=12)points.forEach((v,i)=>{if(finite(v[key]))draw("circle",{cx:xpos(i),cy:ypos(v[key]),r:3,fill:color});});
+    const label=el("span");const swatch=el("i",null,"legend-swatch");swatch.style.backgroundColor=color;
+    label.append(swatch,document.createTextNode(name));legend.append(label);
+  }
+  for(const [x,p,anchor] of points.length===1?[[(L+R)/2,points[0],"middle"]]:[[L,points[0],"start"],[R,points.at(-1),"end"]]){
+    draw("text",{x,y:209,"text-anchor":anchor,class:"chart-label"},p.as_of.slice(0,10));
+  }
+  const caption=el("p",`${points.length} publication${points.length>1?"s":""} · rendement cumulé depuis le premier jour du robot.`,"chart-caption");
+  replace("chart",svg,legend,caption);
+}
+function chart(robots){
+  const options=$("chart-options"),select=$("chart-robot");
+  if(!robots.length){replace("chart",empty("Aucun robot V3 disponible."));return;}
+  const available=robots.filter(r=>list(r.history).some(x=>finite(x.net_pct)));
+  const items=available.length?available:robots;
+  items.forEach((r,i)=>{const opt=el("option",robotName(r));opt.value=i;select.append(opt);});
+  options.hidden=false;select.onchange=()=>plot(items[Number(select.value)]);plot(items[0]);
+}
+function generationsView(generations,robots) {
+  replace("generations",stack([...generations].reverse().map(g=>detail("Génération " + (g.id ?? "—"),[
+    ["Départ après",time(g.launched_after ?? g.as_of)],["Robots",list(g.robot_ids).length],
+    ...Object.entries(record(g.allocation)).map(([k,v])=>[status(k),typeof v==="number"?integer(v):null])
+  ])),"Aucune génération enregistrée."));
+  replace("lineage",stack(robots.map(r=>detail(robotName(r),[
+    ["Identifiant",r.id],["Génération",r.generation],["Origine",origin(r.origin)],
+    ["Parents",parents(r)||"Aucun parent V3 enregistré"],["Gel",time(r.launched_after)],
+    ["Références",list(r.evidence_refs).map(ref=>typeof ref==="string"?ref:ref?.id||ref?.source).filter(Boolean).join(", ")||null],
+    ["Fenêtre",record(r.spec).lookback],["Historique",r.historical?.passed===true?"Filtre franchi":r.historical?.passed===false?"Filtre non franchi":null],
+    ["Jours manquants",list(r.missed_observations).length],
+    ...Object.entries(record(r.latest?.checks)).filter(([,v])=>typeof v==="boolean").map(([k,v])=>[initial(k),v?"Oui":"Non"])
+  ])),"Aucun lien de généalogie publié."));
+}
+function researchView(research,robots) {
+  const src=research.source??research.provider??research.provenance?.source;
+  const hypotheses=list(research.proposals ?? research.hypotheses ?? research.accepted);
+  const head=fields([
+    ["Source",typeof src==="string"?initial(src):null],
+    ["État",research.status||research.state?status(research.status??research.state):null],
+    ["Dernier appel du modèle",research.model_last_called_at||research.model_called_at?time(research.model_last_called_at??research.model_called_at):null],
+    ["Rapport produit",research.generated_at?time(research.generated_at):null],
+    ["Disponibilité",research.availability_reason?initial(research.availability_reason):null],
+    ["Cache",typeof research.used_cache==="boolean"?research.used_cache?"Oui":"Non":null],
+    ["Rejetées",research.rejections?list(research.rejections).length:finite(research.rejected_count)?research.rejected_count:null]
+  ]);
+  const proposals=stack(hypotheses.map(p=>detail(initial(p.spec?.family??p.family??p.logic??p.id),[
+    ["Actifs",list(p.spec?.assets??p.assets).join(" / ")||p.asset||null],["Provenance",origin(p.origin??p.source)],
+    ["Hypothèse",p.rationale??p.hypothesis],["Objectif",p.goal],["Parents",list(p.parent_ids).join(", ")||null],
+    ["Témoins",list(p.test?.controls).join(" / ")||null],["Résultat",p.result??(p.status?status(p.status):null)]
+  ])),"Aucune hypothèse compatible publiée pour ce cycle.");
+  const rejections=list(research.rejections);
+  replace("research",head,el("p","Hypothèses structurées","subnote"),proposals,
+    ...(rejections.length?[el("p","Propositions écartées","subnote"),stack(rejections.map(r=>detail(initial(r.kind),[["Motif",initial(r.reason)]])),"")]:[]));
+  const findings=list(research.findings);
+  if(findings.length){
+    replace("diagnostics",stack(findings.map(f=>detail(initial(f.family)+" · "+(list(f.assets).join(" / ")||f.robot_id||"—"),[
+      ["Périmètre",status(f.scope)],["Robot",f.robot_id],["Net",pct(f.net_pct)],["Frais ×2",pct(f.double_fee_net_pct)],
+      ["Écart avec Hold",pct(f.excess_vs_hold_points)],["Écart avec Cash",pct(f.excess_vs_cash_points)],
+      ["Repli max.",pct(f.drawdown_pct)],["Observations",integer(f.observations)],["Clôtures",integer(f.closed_trades)],
+      ["Frais fictifs",finite(f.fees)?integer(f.fees):null],["Rotation",finite(f.turnover_pct)?pct(f.turnover_pct):null],
+      ["Régime défavorable",f.worst_regime?status(f.worst_regime):null],
+      ["Régime favorable",f.best_regime?status(f.best_regime):null],
+      ...list(f.diagnostics).filter(d=>typeof d==="string").map((d,i)=>["Observation "+(i+1),d])
+    ])),""));
+    return;
+  }
+  let observations=[];
+  for(const r of robots){
+    const m=record(r.latest?.results?.strategy), d=record(m.diagnostics ?? m.causes ?? m.attribution);
+    const rows=[...Object.entries(d).filter(([,v])=>finite(v)||typeof v==="string").map(([k,v])=>[initial(k),finite(v)?integer(v):v])];
+    const v=readings(r);
+    if(finite(v.net))rows.unshift(["Net",pct(v.net)],["Frais doublés",pct(v.stress)]);
+    if(finite(m.fees_paid??m.fees))rows.push(["Frais fictifs",integer(m.fees_paid??m.fees)]);
+    if(finite(m.turnover))rows.push(["Rotation",integer(m.turnover)]);
+    const descriptive=list(m.causes ?? m.diagnostics ?? m.notes);
+    descriptive.forEach((x,i)=>{if(typeof x==="string")rows.push(["Observation "+(i+1),initial(x)]);});
+    if(rows.length)observations.push(detail(robotName(r),rows));
+  }
+  replace("diagnostics",stack(observations,"Pas encore d’observations prospectives permettant de décrire les pertes ou réussites."));
+}
+function operationsView(data){
+  const market=record(data.market??data.data), health=record(data.health);
+  const workflows=data.workflows??data.workflow??(health.workflow?[{...health.workflow,name:"Publication V3"}]:null);
+  const rawRegimes=market.regimes??data.regimes;
+  const regimes=Array.isArray(rawRegimes)?rawRegimes.map(x=>[x.asset || "Marché",status(x.regime ?? x.status)]):
+    Object.entries(record(rawRegimes)).map(([k,v])=>[k,status(typeof v==="string"?v:v?.regime??v?.label)]);
+  replace("regimes",regimes.length?fields(regimes):empty("Aucun régime publié dans ce rapport."));
+  replace("health",fields([
+    ["Dernière publication",time(data.generated_at??data.as_of)],["Dernière bougie clôturée",time(health.last_bar??market.last_bar??market.as_of??data.as_of)],
+    ["Source",health.source??market.source??data.data_source],["État de la collecte",health.state||market.status?status(health.state??market.status):null],
+    ["Collecté à",health.collected_at?time(health.collected_at):null],["Bougies",market.bars_count??market.observations],
+    ["État d’Alpha",health.alpha?.status?status(health.alpha.status):null],["Dernière bougie Alpha",health.alpha?.last_bar?time(health.alpha.last_bar):null],
+    ["Erreur de collecte",typeof health.error==="string"?health.error:null],
+    ["Ordres réels",data.real_orders===false?"Désactivés":null]
+  ]));
+  const entries=Array.isArray(workflows)?workflows:Object.entries(record(workflows)).map(([name,y])=>typeof y==="string"?{name,status:y}:{...record(y),name});
+  if(entries.length)replace("workflows",stack(entries.map(w=>{
+    const d=detail(String(w.name??w.workflow??"Workflow"),[
+      ["État déclaré",status(w.status??w.conclusion??w.state)],["Mis à jour",time(w.updated_at??w.at)],
+      ["Exécution",w.publication??w.run_id],["Déclencheur",w.event]
+    ]);
+    const href=link(w.url);
+    if(href){const a=el("a","Ouvrir cette exécution","subnote");a.href=href;d.append(a);}
+    return d;
+  }),"Aucun état de workflow publié."));
+  const decisions=list(data.decisions);
+  replace("decisions",table(["Date","Décision","Robot","Motif"],[...decisions].reverse().slice(0,100).map(d=>[
+    time(d.as_of??d.at),status(d.type??d.action),d.robot_id??"—",typeof d.reason==="string"?initial(d.reason):"—"
+  ]),"Aucune décision enregistrée."),...(decisions.length>100?[el("p","Les 100 décisions les plus récentes sont affichées. Le rapport contient le journal complet.","subnote")]:[]));
+}
+function render(data) {
+  if(data.schema!==1 || data.paper_only!==true || data.real_orders!==false ||
+      !Array.isArray(data.robots) || !Array.isArray(data.generations) || !Array.isArray(data.decisions)){
+    throw new Error("Le rapport ne respecte pas le format V3 de simulation.");
+  }
+  $("updated").textContent=time(data.generated_at??data.as_of);
+  countCards(data.robots,data.generations);chart(data.robots);ranking(data.robots);generationsView(data.generations,data.robots);
+  researchView(record(data.science??data.research),data.robots);operationsView(data);
+  const manifest=record(data.archive_manifest??data.archives), commit=typeof manifest.source_commit==="string"&&/^[a-f0-9]{7,40}$/.test(manifest.source_commit)?manifest.source_commit:null;
+  const archiveSources=list(manifest.sources);
+  const files=(Array.isArray(manifest.files)?manifest.files:Object.entries(record(manifest.files)).map(([path,value])=>({...record(value),path})))
+    .map(f=>{
+      const path=typeof f==="string"?f:f?.path;
+      const safe=typeof path==="string"&&/^[A-Za-z0-9_.\/-]+$/.test(path)&&!path.split("/").includes("..");
+      const href=typeof f==="object"&&f?f.href??f.url:null;
+      return {label:path??f?.label??"Archive",description:typeof f==="object"&&f?f.description??"Source historique":"Source historique",
+        href:href??(safe&&commit?`https://github.com/SeikoChillBot/AI-Trading/blob/${commit}/${path}`:null)};
+    });
+  const archives=Array.isArray(data.archives)?[...data.archives,...archiveSources,...files]:[...archiveSources,...files];
+  if(archives.length) {
+    const d=el("details",null,"stack-item");d.append(el("summary",`Inventaire et sources conservées (${archives.length})`),stack(archives.map(resource),""));
+    replace("archive-manifest",d);
+  } else replace("archive-manifest",empty("Les archives historiques restent accessibles par les liens ci-dessus."));
+  replace("archived",stack(data.robots.filter(r=>readings(r).stage==="archived" || r.archived_at)
+    .map(r=>detail(robotName(r),[["Identifiant",r.id],["Génération",r.generation],["Archivé",time(r.archived_at)],["Motif",r.archive_reason??r.reason]])),
+    "Aucun robot V3 archivé dans ce rapport."));
+  const health=data.health?.state??data.market?.status??data.data?.status;
+  if(["stale","unavailable","error","data_unavailable"].includes(health)){
+    $("notice").textContent="La collecte est signalée comme indisponible ou périmée. Le dernier rapport reste visible, mais n’est pas à jour.";
+  }else{
+    $("notice").hidden=true;
+  }
+}
+(async () => {
+  try {
+    const response=await fetch("./status.json",{cache:"no-cache"});
+    if(!response.ok)throw new Error("Dernier rapport V3 indisponible (HTTP "+response.status+").");
+    render(await response.json());
+  } catch(error) {
+    $("notice").textContent=error instanceof SyntaxError?"Le dernier rapport V3 est illisible.":error.message || "Le dernier rapport V3 n’a pas pu être lu.";
+  }
+})();

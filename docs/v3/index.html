@@ -1,8 +1,89 @@
 <!doctype html>
-<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seiko Lab V3 — Recherche</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0b1019;color:#e5edf7;font:16px system-ui}main{max-width:1100px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center}h1{letter-spacing:.08em}small,p{color:#9eafc5}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}article,section{background:#151e2c;border:1px solid #293548;border-radius:14px;padding:20px;margin-bottom:16px}strong{display:block;font-size:28px;color:#67e5af}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px;border-bottom:1px solid #293548}section{overflow:auto}a{color:#67e5af}button{background:#25354a;color:white;border:0;padding:12px;border-radius:8px} .neg{color:#ff9090}.pos{color:#67e5af}
-</style><main><header><h1>SEIKO LAB</h1><small>V3 / PAPER ONLY</small></header><p>Prototype de recherche indépendant. Aucun ordre réel.</p><div class="cards"><article>Candidats étudiés<strong id="count">—</strong></article><article>Robots validés<strong id="valid">—</strong></article><article>Source historique<strong id="source" style="font-size:16px">—</strong></article></div><section><h2>Classement des preuves</h2><p id="status" role="status">Chargement…</p><table><thead><tr><th>Actif</th><th>Logique</th><th>Net %</th><th>Hold %</th><th>Trades</th><th>Score</th></tr></thead><tbody id="rows"></tbody></table></section><a href="../">Retour au laboratoire historique</a></main>
-<script>
-(async()=>{try{const r=await fetch('evidence.json',{cache:'no-store'});if(!r.ok)throw Error('Rapport indisponible');const d=await r.json();if(d.schema!==1||d.paper_only!==true)throw Error('Rapport invalide');document.getElementById('count').textContent=d.candidates.length;document.getElementById('valid').textContent=d.validated_robots;document.getElementById('source').textContent=d.source_generated_at;for(const x of d.candidates){const tr=document.createElement('tr');for(const v of [x.asset,x.logic,x.net_pct.toFixed(2),x.hold_pct.toFixed(2),x.closed_trades,x.score.toFixed(2)]){const td=document.createElement('td');td.textContent=v;tr.append(td)}document.getElementById('rows').append(tr)}document.getElementById('status').textContent='Hypothèses historiques, non validées.'}catch(e){document.getElementById('status').textContent=e.message}})();
-</script></html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Seiko Lab V3 : laboratoire indépendant de stratégies fictives et d'expérimentation prospective.">
+  <title>Seiko Lab V3 · Laboratoire de recherche</title>
+  <link rel="stylesheet" href="lab.css">
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="masthead">
+    <div class="topbar wrap">
+      <a class="identity" href="#vue" aria-label="Seiko Lab, tableau de bord">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#9bf2c9"/><path d="M7 22h18M10 19l4-7 4 4 4-7" stroke="#09261d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="9" r="2" fill="#09261d"/></svg>
+        <span>Seiko Lab <b>V3</b></span>
+      </a>
+      <span class="mode"><i aria-hidden="true"></i> Simulation uniquement</span>
+    </div>
+    <nav class="tabs wrap" aria-label="Rubriques du laboratoire">
+      <a href="#vue" aria-current="page">Vue d’ensemble</a>
+      <a href="#robots">Robots</a>
+      <a href="#recherche">Recherche</a>
+      <a href="#archives">Archives</a>
+      <a href="#operations">Système</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <div id="notice" class="notice" role="status">Lecture du dernier rapport V3…</div>
+    <noscript><p class="notice">JavaScript est nécessaire pour afficher le rapport. <a href="status.json">Ouvrir les données V3</a>.</p></noscript>
+    <section class="view" id="vue" aria-labelledby="vue-title">
+      <div class="hero">
+        <div><p class="eyebrow">Laboratoire financier expérimental</p><h1 id="vue-title">Observer avant de conclure.</h1><p class="intro">Le suivi des nouvelles stratégies, de leur première hypothèse à leur validation sur des données jamais vues.</p></div>
+        <div class="stamp"><span>DERNIÈRE PUBLICATION</span><strong id="updated">Non chargée</strong><span>Capital et ordres entièrement fictifs</span></div>
+      </div>
+      <div class="cards" id="summary"></div>
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">Analyse prospective</p><h2>Évolution et témoins</h2></div><label id="chart-options" hidden>Robot <select id="chart-robot"></select></label></div>
+        <div id="chart"><p class="empty">Courbes en attente du rapport.</p></div>
+      </article>
+      <div class="columns">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">Données de marché</p><h2>Régimes observés</h2></div></div><div id="regimes"><p class="empty">Aucune donnée chargée.</p></div></article>
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">Protocole</p><h2>Trois niveaux de preuve</h2></div></div>
+          <ol class="steps"><li><strong>Historique</strong><span>Exploration et sélection, pas une preuve de performance future.</span></li><li><strong>Hors échantillon</strong><span>Évaluation chronologique sur un bloc laissé de côté.</span></li><li><strong>Prospectif</strong><span>Suivi après gel du robot, comparé à Hold, Cash et aux frais doublés.</span></li></ol>
+        </article>
+      </div>
+    </section>
+    <section class="view" id="robots" aria-labelledby="robots-title" hidden>
+      <div class="hero"><div><p class="eyebrow">Générations V3</p><h1 id="robots-title">Robots et performances</h1><p class="intro">Le classement porte sur la simulation prospective. Il ne valide aucun investissement.</p></div></div>
+      <article class="panel">
+        <div class="panel-head"><div><p class="eyebrow">Suivi individuel</p><h2>Classement des stratégies</h2></div><label>État <select id="robot-filter"><option value="">Tous</option></select></label></div>
+        <div id="ranking"><p class="empty">Aucune donnée chargée.</p></div>
+      </article>
+      <div class="columns">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">Sélection et renouvellement</p><h2>Historique des générations</h2></div></div><div id="generations"><p class="empty">Aucune donnée chargée.</p></div></article>
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">Origine des idées</p><h2>Généalogie des robots</h2></div></div><div id="lineage"><p class="empty">Aucune donnée chargée.</p></div></article>
+      </div>
+    </section>
+    <section class="view" id="recherche" aria-labelledby="research-title" hidden>
+      <div class="hero"><div><p class="eyebrow">Recherche encadrée</p><h1 id="research-title">Hypothèses et résultats</h1><p class="intro">Les propositions de Gemini restent des hypothèses. Le moteur teste des règles bornées et n’exécute aucun code généré.</p></div></div>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">Attribution et provenance</p><h2>Centre de recherche Gemini</h2></div></div><div id="research"><p class="empty">Aucune donnée chargée.</p></div></article>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">Attribution descriptive, pas causalité prouvée</p><h2>Pertes et réussites</h2></div></div><div id="diagnostics"><p class="empty">Aucune donnée chargée.</p></div></article>
+    </section>
+    <section class="view" id="archives" aria-labelledby="archive-title" hidden>
+      <div class="hero"><div><p class="eyebrow">Conservation et traçabilité</p><h1 id="archive-title">Archives du laboratoire</h1><p class="intro">Les séries historiques et Project Alpha restent séparés de la V3.</p></div></div>
+      <div class="columns">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">Non comparables aux nouvelles séries</p><h2>Expériences antérieures</h2></div></div>
+          <div class="resources">
+            <a href="../legacy.html"><strong>Laboratoire historique</strong><small>Anciennes générations et références Hold</small></a>
+            <a href="../alpha/"><strong>Project Alpha</strong><small>Campagne fictive indépendante</small></a>
+          </div><div id="archive-manifest"></div>
+        </article>
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">Générations V3 closes</p><h2>Robots archivés</h2></div></div><div id="archived"><p class="empty">Aucune donnée chargée.</p></div></article>
+      </div>
+    </section>
+    <section class="view" id="operations" aria-labelledby="ops-title" hidden>
+      <div class="hero"><div><p class="eyebrow">Observabilité</p><h1 id="ops-title">État du système</h1><p class="intro">Horodatages, provenance des données et décisions enregistrées par le moteur.</p></div></div>
+      <div class="columns">
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">Publication V3</p><h2>Collecte des données</h2></div></div><div id="health"><p class="empty">Aucune donnée chargée.</p></div></article>
+        <article class="panel"><div class="panel-head"><div><p class="eyebrow">GitHub Actions</p><h2>Exécutions des workflows</h2></div></div><div id="workflows"><p class="empty">Aucun état de workflow publié ici.</p></div><p><a href="https://github.com/SeikoChillBot/AI-Trading/actions">Voir les exécutions GitHub</a></p></article>
+      </div>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">Traçabilité V3</p><h2>Journal des décisions</h2></div></div><div id="decisions"><p class="empty">Aucune donnée chargée.</p></div></article>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Seiko Lab V3</span><span>Expérimentation uniquement. Aucun ordre réel ni rendement garanti.</span></footer>
+</body>
+</html>
