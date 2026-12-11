@@ -13,7 +13,7 @@ class PublishTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.root=Path(self.tmp.name)
-        for path in ('project_alpha/data/bars.json','docs/alpha/status.json','reports/scientific_memory.json','state/strategy_knowledge_base.json','reports/strategy_forward.json','reports/ai_research_status.json','reports/ai_research_proposals.json','reports/realistic_metrics.json','reports/multi_asset_micro_metrics.json'):
+        for path in ('project_alpha/data/bars.json','docs/alpha/status.json','reports/scientific_memory.json','state/strategy_knowledge_base.json','reports/strategy_forward.json','reports/ai_research_status.json','reports/ai_research_proposals.json','reports/realistic_metrics.json','reports/multi_asset_micro_metrics.json','state/strategy_forward_positions.json'):
             target=self.root/path
             target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(ROOT/path,target)
@@ -37,11 +37,12 @@ class PublishTests(unittest.TestCase):
         first=publish.build(self.root,bars=data,now=self.now)
         report=json.loads(first.read_text())
         self.assertEqual(report['mode'],'paper_only');self.assertFalse(report['real_orders'])
-        self.assertEqual(len(report['robots']),10)
+        self.assertEqual(len(report['robots']),30)
+        self.assertEqual(report['continuity']['count'],36)
         self.assertEqual(report['counts']['paper_validated'],0)
         self.assertTrue(all(not r['history'] for r in report['robots']))
         replay=json.loads((self.root/'docs/v3/replay.json').read_text())
-        self.assertEqual(len(replay['replays']),10)
+        self.assertEqual(len(replay['replays']),30)
         for robot in report['robots']:
             h=robot['historical']['holdout']; row=replay['replays'][robot['id']]
             self.assertEqual(row['scope'],'historical_holdout_not_proof')
@@ -51,8 +52,14 @@ class PublishTests(unittest.TestCase):
         self.assertEqual(sum(len(g['strategies']) for g in legacy['groups']),36)
         snapshot=(self.root/'docs/v3/legacy-summary.json').read_bytes()
         state=self.root/publish.STORE/'roster.json'; saved=state.read_bytes()
+        continuity_before=(self.root/publish.STORE/'continuity.json').read_bytes()
         publish.build(self.root,bars=data,now=self.now)
-        self.assertEqual(state.read_bytes(),saved)
+        old_state=json.loads(saved); new_state=json.loads(state.read_bytes())
+        self.assertEqual(new_state['robots'],old_state['robots'])
+        self.assertEqual(new_state['generations'],old_state['generations'])
+        self.assertEqual(new_state['research_queue'][:len(old_state['research_queue'])],old_state['research_queue'])
+        self.assertEqual((self.root/publish.STORE/'continuity.json').read_bytes(),continuity_before)
+        saved=state.read_bytes()
         self.assertEqual((self.root/'docs/v3/legacy-summary.json').read_bytes(),snapshot)
         old=(self.root/'docs/index.html').read_bytes()
         publish.install_entry(self.root);publish.install_entry(self.root)

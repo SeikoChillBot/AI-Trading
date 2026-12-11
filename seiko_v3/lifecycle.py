@@ -15,7 +15,7 @@ from seiko_v3.engine import (
     validate_history, validate_spec,
 )
 
-ROSTER_SIZE, MIN_DAYS, MIN_TRADES, VALIDATION_STREAK = 10, 120, 12, 14
+ROSTER_SIZE, MIN_DAYS, MIN_TRADES, VALIDATION_STREAK = 30, 120, 12, 14
 ASSETS = ("BTC", "ETH", "SOL")
 MAPPING = {"trend_following": "trend", "ema_trend": "trend", "momentum": "momentum",
            "mean_reversion": "mean_reversion", "breakout": "breakout",
@@ -168,12 +168,21 @@ def _proposals(state, evidence, origin):
             for rp, rr, b in unique[i + 1:]:
                 if a["assets"] != b["assets"] or a["family"] == b["family"]:
                     continue
-                spec = {"family": "ensemble", "assets": a["assets"],
+                # Preserve the source ideas, plus a bounded active alternative
+                # without stacking restrictive confirmations from both legs.
+                for relaxed in (False, True):
+                    left, right = a, b
+                    if relaxed:
+                        if not (a.get("confirmations") or b.get("confirmations")):
+                            continue
+                        left = {k: v for k, v in a.items() if k != "confirmations"}
+                        right = {k: v for k, v in b.items() if k != "confirmations"}
+                    spec = {"family": "ensemble", "assets": a["assets"],
                         "lookback": max(a["lookback"], b["lookback"]),
-                        "components": sorted((a, b), key=_digest), "rebalance_days": 7,
-                        "max_hold_days": 30, "max_allocation": .30}
-                yield spec, [p for p in (lp, rp) if p], [p for p in (lr, rr) if p], None, (
-                    "Tester l'accord de deux familles de signaux sur un marché commun.")
+                            "components": sorted((left, right), key=_digest), "rebalance_days": 7,
+                            "max_hold_days": 30, "max_allocation": .30}
+                    yield spec, [p for p in (lp, rp) if p], [p for p in (lr, rr) if p], None, (
+                        "Tester l'accord de deux familles de signaux sur un marché commun.")
     else:
         queued = sorted(state["research_queue"],
                         key=lambda h: h["source"] != "gemini_structured")
@@ -335,9 +344,8 @@ def _launch(state, md, root, wall):
                 "combine", "improve", "explore", "combine", "improve")
     beginning = len(state["robots"])
     excluded = {_digest(r["spec"]) for r in state["robots"]}
-    pools = {origin: iter(_proposals(state, evidence, origin))
-             for origin in ("improve", "combine", "explore")}
-    allocation = {origin: 0 for origin in pools}
+    origins = ("improve", "combine", "explore")
+    allocation = dict.fromkeys(origins, 0)
     redundant = 0
     # Redundancy must not use the held-out 90-day diagnostic window. It is
     # only a pre-freeze design screen; it contributes no validation evidence.
@@ -349,28 +357,55 @@ def _launch(state, md, root, wall):
             if robot["status"] != "archived":
                 train_curves[robot["id"]] = evaluate(
                     robot["spec"], md, start=md.dates[train_start], end=md.dates[cutoff])
-    for i in range(slots):
-        origin = sequence[(beginning + i) % len(sequence)]
-        for raw, parents, refs, hid, reason in pools[origin]:
+    # Freeze all picks before inspecting any holdout result. Score only
+    # established activity and diversify exposures, never rank by return here.
+    pools = {}
+    consumed = set(state["consumed_hypotheses"])
+    have_train = cutoff - train_start >= 30
+    for origin in origins:
+        pool = []
+        seen_specs = set()
+        for raw, parents, refs, hid, reason in _proposals(state, evidence, origin):
             try:
                 spec = validate_spec(raw)
             except (TypeError, ValueError):
                 continue
-            if spec["family"] in {"hold", "cash"}:
-                continue
             fp = _digest(spec)
-            if fp in excluded or hid and hid in state["consumed_hypotheses"]:
+            if (spec["family"] in {"hold", "cash"} or fp in excluded or fp in seen_specs
+                    or hid and hid in consumed):
                 continue
-            behavior = None
-            if cutoff - train_start >= 30:
-                behavior = evaluate(spec, md, start=md.dates[train_start], end=md.dates[cutoff])
-                # No-trade signals cannot by themselves establish behavioural
-                # equivalence; the frozen candidate will be marked inactive.
-                if behavior["filled_orders"] and any(
-                        curve["filled_orders"] and redundancy(behavior, curve)["redundant"]
-                        for curve in train_curves.values()):
-                    redundant += 1
-                    continue
+            seen_specs.add(fp)
+            behavior = (evaluate(spec, md, start=md.dates[train_start], end=md.dates[cutoff])
+                        if have_train else None)
+            pool.append((spec, behavior, parents, refs, hid, reason, fp))
+        pools[origin] = pool
+    asset_counts = dict.fromkeys(ASSETS, 0)
+    family_counts = {}
+    for robot in state["robots"]:
+        if robot["status"] != "archived":
+            for asset in robot["spec"]["assets"]:
+                asset_counts[asset] += 1
+            family = robot["spec"]["family"]
+            family_counts[family] = family_counts.get(family, 0) + 1
+    for i in range(slots):
+        origin = sequence[(beginning + i) % len(sequence)]
+        def priority(item):
+            spec, behavior, _, _, hid, _, _ = item
+            trades = behavior["closed_trades"] if behavior else 0
+            orders = behavior["filled_orders"] if behavior else 0
+            return (-min(trades, 2), -bool(orders), min(asset_counts[a] for a in spec["assets"]),
+                    family_counts.get(spec["family"], 0), -bool(hid))
+
+        for item in sorted(pools[origin], key=priority):
+            spec, behavior, parents, refs, hid, reason, fp = item
+            pools[origin].remove(item)
+            if fp in excluded or hid and hid in consumed:
+                continue
+            if behavior and behavior["filled_orders"] and any(
+                    curve["filled_orders"] and redundancy(behavior, curve)["redundant"]
+                    for curve in train_curves.values()):
+                redundant += 1
+                continue
             historical = _strip_curves(validate_history(spec, md, end=md.dates[-1]))
             if behavior is not None and spec["family"] == "ensemble":
                 components = [evaluate(part, md, start=md.dates[train_start], end=md.dates[cutoff])
@@ -387,6 +422,12 @@ def _launch(state, md, root, wall):
                     "ensemble_drawdown_pct": behavior["max_drawdown_pct"],
                     "component_drawdown_pct": [c["max_drawdown_pct"] for c in components],
                 }
+            if behavior is not None:
+                historical["selection_train"] = {
+                    "first_day": md.dates[train_start], "last_day": md.dates[cutoff],
+                    "filled_orders": behavior["filled_orders"], "closed_trades": behavior["closed_trades"],
+                    "evidence_kind": "activity_screen_only",
+                }
             r = {"generation": gen, "origin": origin, "spec": spec, "parents": parents,
                  "evidence_refs": refs, "hypothesis_id": hid, "launched_after": wall,
                  "engine_policy_version": ENGINE_POLICY_VERSION,
@@ -399,6 +440,10 @@ def _launch(state, md, root, wall):
                 train_curves[r["id"]] = behavior
             if hid:
                 state["consumed_hypotheses"].append(hid)
+                consumed.add(hid)
+            for asset in spec["assets"]:
+                asset_counts[asset] += 1
+            family_counts[spec["family"]] = family_counts.get(spec["family"], 0) + 1
             state["validation_attempts"] += 1
             _event(state, wall, "launched", r["id"], reason)
             allocation[origin] += 1
@@ -428,11 +473,10 @@ def cycle(root, bars, state=None, research=None, *, launched_on=None):
     if previous is not None:
         if day < previous or previous not in md.dates or _prefix(bars, previous) != next_["bars_prefix_sha256"]:
             raise ValueError("Previously observed bars changed or disappeared; preserve the last valid V3 state")
-        if day == previous:
-            return next_
-    next_["as_of"] = day
-    next_["bars_prefix_sha256"] = _prefix(bars, day)
-    _observe(next_, md, day, wall)
+    if day != previous:
+        next_["as_of"] = day
+        next_["bars_prefix_sha256"] = _prefix(bars, day)
+        _observe(next_, md, day, wall)
     _launch(next_, md, Path(root), wall)
     _validate_state(next_)
     _digest(next_)
