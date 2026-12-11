@@ -16988,9 +16988,9 @@
     }
   },
   "research_queue_counts": {
-    "recorded": 2,
+    "recorded": 5,
     "launched": 2,
-    "pending": 0
+    "pending": 3
   },
   "counts": {
     "observing": 10,
@@ -17011,32 +17011,29 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-11T22:03:22.048135+00:00",
+    "generated_at": "2026-12-11T22:26:04.545408+00:00",
     "provider": "gemini",
-    "state": "gemini_hypotheses_available",
+    "state": "local_fallback",
     "availability_reason": null,
     "model_called_at": "2026-12-11T19:56:29.688438+00:00",
     "used_cache": true,
     "hypotheses": [
       {
-        "id": "hyp-62e2d96ebf508b88078c",
-        "source": "gemini_structured",
+        "id": "hyp-35750ebe47aa75889ae4",
+        "source": "local_fallback",
         "spec": {
-          "family": "volatility_gate",
+          "family": "trend",
           "assets": [
             "BTC"
           ],
           "lookback": 20,
-          "threshold": 0.01,
-          "rebalance_days": 1,
+          "threshold": 0.005,
+          "rebalance_days": 3,
           "max_allocation": 0.5,
-          "max_hold_days": 3,
-          "confirmations": [
-            "quiet_volatility"
-          ]
+          "max_hold_days": 21
         },
-        "rationale": "Filtrer les entrées lorsque la volatilité annualisée dépasse des seuils critiques, afin de limiter la fréquence des transactions perdantes en régime de forte instabilité baissière.",
-        "goal": null,
+        "rationale": "Tester une règle locale figée face aux témoins Hold et Cash et aux frais doublés.",
+        "goal": "net_return",
         "parent_ids": [],
         "test": {
           "controls": [
@@ -17049,37 +17046,29 @@
           "do_not_promote": true
         },
         "provenance": {
-          "provider": "gemini",
-          "provider_source": "gemini_generate_content",
-          "model_called_at": "2026-12-11T19:56:29.688438+00:00",
-          "report_generated_at": "2026-12-11T22:03:21.935867+00:00",
-          "used_cache": true,
-          "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
-          "kind": "strategy_design"
+          "provider": null,
+          "used_cache": false
         },
         "status": "proposed_not_tested",
         "paper_only": true,
         "real_orders": false
       },
       {
-        "id": "hyp-a1af675d5ee2e3fd32bb",
-        "source": "gemini_structured",
+        "id": "hyp-f83b6f76df2dabc2040c",
+        "source": "local_fallback",
         "spec": {
-          "family": "rsi_reversal",
+          "family": "breakout",
           "assets": [
             "ETH"
           ],
-          "lookback": 10,
-          "threshold": 0.005,
-          "rebalance_days": 1,
+          "lookback": 40,
+          "threshold": 0.01,
+          "rebalance_days": 3,
           "max_allocation": 0.5,
-          "max_hold_days": 1,
-          "confirmations": [
-            "rsi_oversold"
-          ]
+          "max_hold_days": 21
         },
-        "rationale": "Tester un signal de retournement court sur RSI survendu pour tenter de capturer des rebonds techniques de brève durée sur ETHUSD.",
-        "goal": null,
+        "rationale": "Tester une règle locale figée face aux témoins Hold et Cash et aux frais doublés.",
+        "goal": "net_return",
         "parent_ids": [],
         "test": {
           "controls": [
@@ -17092,13 +17081,43 @@
           "do_not_promote": true
         },
         "provenance": {
-          "provider": "gemini",
-          "provider_source": "gemini_generate_content",
-          "model_called_at": "2026-12-11T19:56:29.688438+00:00",
-          "report_generated_at": "2026-12-11T22:03:21.935867+00:00",
-          "used_cache": true,
-          "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
-          "kind": "strategy_design"
+          "provider": null,
+          "used_cache": false
+        },
+        "status": "proposed_not_tested",
+        "paper_only": true,
+        "real_orders": false
+      },
+      {
+        "id": "hyp-c5a8287a294529a8b228",
+        "source": "local_fallback",
+        "spec": {
+          "family": "mean_reversion",
+          "assets": [
+            "SOL"
+          ],
+          "lookback": 30,
+          "threshold": 0.02,
+          "rebalance_days": 3,
+          "max_allocation": 0.5,
+          "max_hold_days": 21
+        },
+        "rationale": "Tester une règle locale figée face aux témoins Hold et Cash et aux frais doublés.",
+        "goal": "net_return",
+        "parent_ids": [],
+        "test": {
+          "controls": [
+            "hold",
+            "cash"
+          ],
+          "cost_multiplier_stress": 2,
+          "historical_window": "chronological_holdout_not_proof",
+          "forward_window": "freeze_before_new_closed_observations",
+          "do_not_promote": true
+        },
+        "provenance": {
+          "provider": null,
+          "used_cache": false
         },
         "status": "proposed_not_tested",
         "paper_only": true,
@@ -17407,16 +17426,27 @@
         "causal_claim": false
       }
     ],
-    "rejections": []
+    "rejections": [
+      {
+        "kind": "strategy_design",
+        "index": 0,
+        "reason": "already_seen"
+      },
+      {
+        "kind": "strategy_design",
+        "index": 1,
+        "reason": "already_seen"
+      }
+    ]
   },
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-11T22:03:22.782625+00:00",
+    "collected_at": "2026-12-11T22:26:04.688632+00:00",
     "last_bar": "2026-12-10",
     "workflow": {
-      "run_id": "48885208824",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/48885208824",
+      "run_id": "48888880812",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/48888880812",
       "event": "push",
       "state": "publication préparée"
     },
@@ -17426,7 +17456,7 @@
     },
     "error": null
   },
-  "generated_at": "2026-12-11T22:03:22.048135+00:00",
+  "generated_at": "2026-12-11T22:26:04.545408+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",

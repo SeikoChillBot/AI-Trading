@@ -16457,6 +16457,57 @@
       "source": "gemini_structured",
       "parent_ids": [],
       "recorded_at": "2026-12-11"
+    },
+    {
+      "id": "hyp-35750ebe47aa75889ae4",
+      "spec": {
+        "family": "trend",
+        "assets": [
+          "BTC"
+        ],
+        "lookback": 20,
+        "threshold": 0.005,
+        "rebalance_days": 3,
+        "max_allocation": 0.5,
+        "max_hold_days": 21
+      },
+      "source": "local_fallback",
+      "parent_ids": [],
+      "recorded_at": "2026-12-11"
+    },
+    {
+      "id": "hyp-f83b6f76df2dabc2040c",
+      "spec": {
+        "family": "breakout",
+        "assets": [
+          "ETH"
+        ],
+        "lookback": 40,
+        "threshold": 0.01,
+        "rebalance_days": 3,
+        "max_allocation": 0.5,
+        "max_hold_days": 21
+      },
+      "source": "local_fallback",
+      "parent_ids": [],
+      "recorded_at": "2026-12-11"
+    },
+    {
+      "id": "hyp-c5a8287a294529a8b228",
+      "spec": {
+        "family": "mean_reversion",
+        "assets": [
+          "SOL"
+        ],
+        "lookback": 30,
+        "threshold": 0.02,
+        "rebalance_days": 3,
+        "max_allocation": 0.5,
+        "max_hold_days": 21
+      },
+      "source": "local_fallback",
+      "parent_ids": [],
+      "recorded_at": "2026-12-11"
     }
   ],
   "consumed_hypotheses": [
