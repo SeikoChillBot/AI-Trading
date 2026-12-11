@@ -98,7 +98,7 @@ function resource(item) {
 function navigate() {
   const raw = location.hash.slice(1);
   if (raw === "main") return;
-  const id = ["vue","robots","recherche","archives","operations"].includes(raw) ? raw : "vue";
+  const id = ["vue","robots","pistes","recherche","archives","operations"].includes(raw) ? raw : "vue";
   document.querySelectorAll(".view").forEach(s=>{s.hidden=s.id!==id;});
   document.querySelectorAll(".tabs a").forEach(a=>{
     if(a.hash==="#" + id) a.setAttribute("aria-current","page");
@@ -113,6 +113,7 @@ function readings(robot) {
   const last = record(list(robot.history).at(-1));
   const ret = m => finite(m?.net_pct) ? m.net_pct : finite(m?.net) ? m.net*100 : null;
   return {
+    equity:last.equity ?? results.strategy?.end_equity,
     net:last.net_pct ?? ret(results.strategy), hold:last.hold_pct ?? ret(results.hold),
     cash:last.cash_pct ?? ret(results.cash), stress:last.stress_pct ?? ret(results.stress),
     drawdown:last.drawdown_pct ?? results.strategy?.drawdown_pct ??
@@ -133,7 +134,7 @@ function robotName(robot) { return initial(specName(robot)) + " · " + (list(rob
 function parents(robot) {
   return list(robot.parents).map(p=>typeof p === "string" ? p : String(p.id || p.robot_id || p.ref || "—")).join(", ");
 }
-function ranking(robots) {
+function ranking(robots, initialCapital) {
   const filter = $("robot-filter");
   const states = [...new Set(robots.map(r=>readings(r).stage).filter(s=>typeof s==="string"))];
   for (const s of states) { const opt=el("option",status(s)); opt.value=s;filter.append(opt); }
@@ -144,10 +145,10 @@ function ranking(robots) {
   });
   const render = () => {
     const active=sorted.filter(r=>!filter.value||readings(r).stage===filter.value);
-    replace("ranking",table(["Stratégie","État","Net","Hold","Cash","Frais ×2","Repli max.","Jours","Clôtures"],active.map(r=>{
+    replace("ranking",table(["Stratégie","État","Départ fictif","Valeur fictive","Net","Hold","Cash","Frais ×2","Repli max.","Jours","Clôtures"],active.map(r=>{
       const v=readings(r), label=el("strong",robotName(r));
       label.append(el("small",r.id || "—"));
-      return [label,el("span",status(v.stage),"tag"),dotPct(v.net),dotPct(v.hold),dotPct(v.cash),dotPct(v.stress),pct(v.drawdown),integer(v.days),integer(v.trades)];
+      return [label,el("span",status(v.stage),"tag"),money(initialCapital),capitalCell(v,initialCapital),dotPct(v.net),dotPct(v.hold),dotPct(v.cash),dotPct(v.stress),pct(v.drawdown),integer(v.days),integer(v.trades)];
     }),"Aucune mesure prospective pour ce filtre."),el("p","Classé par validation en simulation puis par rendement net observé. Un résultat préliminaire n’est pas une preuve.","subnote"));
   };
   filter.onchange=render;render();
@@ -313,7 +314,7 @@ function render(data, replay={}, legacy={}) {
     throw new Error("Le rapport ne respecte pas le format V3 de simulation.");
   }
   $("updated").textContent=time(data.generated_at??data.as_of);
-  countCards(data.robots,data.generations);chart(data.robots,record(replay.replays));ranking(data.robots);generationsView(data.generations,data.robots);presentation(data,legacy);
+  countCards(data.robots,data.generations);chart(data.robots,record(replay.replays));ranking(data.robots,data.paper_start_usd_per_robot);promising(data,legacy);generationsView(data.generations,data.robots);presentation(data,legacy);
   researchView(record(data.science??data.research),data.robots);operationsView(data);
   const manifest=record(data.archive_manifest??data.archives), commit=typeof manifest.source_commit==="string"&&/^[a-f0-9]{7,40}$/.test(manifest.source_commit)?manifest.source_commit:null;
   const archiveSources=list(manifest.sources);
@@ -381,4 +382,63 @@ function presentation(data,legacy){
   replace("legacy-overview",tiles,el("p","Ces montants concernent les anciens portefeuilles. Ils ne s’additionnent pas avec les simulations V3.","subnote"));
   const archiveRows=[];for(const g of groups){archiveRows.push(el("h3",g.name),el("p",`Dernière mesure archivée : ${time(g.date)}`,"subnote"),table(["Stratégie","Actif","Capital","Net","Repli","Frais","Clôtures"],[...list(g.strategies)].sort((a,b)=>b.net_pct-a.net_pct).map(r=>[r.name,r.asset,money(r.capital),dotPct(r.net_pct),pct(r.drawdown_pct),money(r.fees),integer(r.trades)]),"Aucun robot historique publié."));}
   replace("legacy-robots",...archiveRows);
+}
+
+function capitalCell(r,start){
+  const value=finite(r.equity)?r.equity:(!finite(r.net)?start:null);
+  const x=el("span",money(value));
+  if(!finite(r.net)&&finite(start))x.append(el("small","Initial · non mesuré"));
+  return x;
+}
+function promising(data,legacy){
+  const active=data.robots.filter(r=>r.status!=="archived");
+  const continuity=record(data.continuity), tracks=list(continuity.tracks);
+  const retained=list(legacy.groups).reduce((n,g)=>n+list(g.strategies).length,0);
+  const start=data.paper_start_usd_per_robot;
+  const byNet=(a,b)=>b.net-a.net || String(a.id).localeCompare(String(b.id));
+  const prospective=active.map(robot=>({robot,...readings(robot),id:robot.id})).filter(r=>finite(r.net)&&r.net>0&&r.days>0).sort(byNet);
+  const historical=active.map(robot=>({robot,id:robot.id,results:record(robot.historical?.holdout)}))
+    .filter(x=>finite(x.results.strategy?.net_pct)&&x.results.strategy.net_pct>0)
+    .sort((a,b)=>b.results.strategy.net_pct-a.results.strategy.net_pct||String(a.id).localeCompare(String(b.id)));
+  const positiveTracks=tracks.filter(x=>finite(x.net_pct)&&x.net_pct>0&&x.observed_days>0)
+    .map(x=>({...x,net:x.net_pct})).sort(byNet);
+  const counts=new Map();
+  const signature=x=>JSON.stringify([x.asset,typeof x.started_at==="string"?x.started_at.slice(0,10):null,x.observed_days,x.closed_trades,x.net_pct,x.hold_net_pct,x.orders??null]);
+  for(const x of positiveTracks){const sign=signature(x);counts.set(sign,(counts.get(sign)||0)+1);}
+  const trackName=x=>{
+    const d=el("strong",`${initial(x.logic)} · ${x.asset??"—"}`);
+    d.append(el("small",x.id??"—"));
+    return d;
+  };
+  const measure=(n,cap)=>finite(n)?money(n):cap;
+  const headers=["Stratégie","Net","Hold","Cash","Frais ×2","Jours","Clôtures","Valeur fictive","Lecture"];
+  replace("promising-v3",table(headers,prospective.map(v=>[
+    robotName(v.robot),dotPct(v.net),dotPct(v.hold),dotPct(v.cash),dotPct(v.stress),integer(v.days),integer(v.trades),capitalCell(v,start),
+    (()=>{const x=el("span",v.eligible?"Validé en simulation":"Non validé","tag");if(!v.eligible){if(v.days<120||v.trades<12)x.append(el("small","Échantillon insuffisant"));if(finite(v.hold)&&v.net<=v.hold)x.append(el("small","Sous Hold"));if(finite(v.stress)&&v.stress<=0)x.append(el("small","Résiste mal aux frais doublés"));}return x;})()
+  ]),"Aucun rendement net positif prospectif publié pour la V3."));
+  replace("promising-legacy",table(headers,positiveTracks.map(x=>{
+    const evaluation=el("span","Positif, non validé");
+    if(finite(x.excess_vs_hold_points)&&x.excess_vs_hold_points<0)evaluation.append(el("small","Sous Hold"));
+    if(x.observed_days<30||x.closed_trades<10)evaluation.append(el("small","Signal faible · peu de recul"));
+    if(counts.get(signature(x))>1)evaluation.append(el("small","Profil de résultats identique à une autre piste"));
+    return [trackName(x),dotPct(x.net_pct),dotPct(x.hold_net_pct),dotPct(x.cash_pct??x.cash_net_pct),dotPct(x.stress_pct??x.double_fee_net_pct),
+      integer(x.observed_days),integer(x.closed_trades),measure(x.value_usd,"—"),evaluation];
+  }),"Aucun rendement net positif prospectif antérieur publié."),
+    el("p","Les profils identiques peuvent correspondre aux mêmes signaux. Ne pas les compter comme des confirmations indépendantes. Les tirets indiquent une donnée non publiée.","subnote"));
+  replace("promising-historical",table(["Candidat","Net historique","Hold","Cash","Frais ×2","Clôtures","Filtre historique"],historical.map(({robot,results:h})=>[
+    robotName(robot),dotPct(h.strategy.net_pct),dotPct(h.hold?.net_pct),dotPct(h.cash?.net_pct),dotPct(h.stress?.net_pct),
+    integer(h.strategy.closed_trades),robot.historical.passed===true?"Franchi":"Non franchi"
+  ]),"Aucun backtest V3 hors échantillon positif publié."),el("p","Le filtre historique ne vaut pas validation prospective, même si le rendement historique est positif.","subnote"));
+  replace("protected-tracks",table(["Piste","Source","Depuis","Jours","Clôtures","Départ fictif","Valeur fictive","Net","Hold","Repli"],tracks.map(x=>[
+    trackName(x),status(x.source),time(x.started_at),integer(x.observed_days),integer(x.closed_trades),money(x.initial_usd),money(x.value_usd),dotPct(x.net_pct),dotPct(x.hold_net_pct),pct(x.max_drawdown_pct)
+  ]),"Aucun rapport de continuité publié."),el("p",continuity.updated_at?`Données de recherche au ${time(continuity.updated_at)}. Ces pistes ne sont pas les anciens portefeuilles archivés.`:"Les pistes de recherche et les portefeuilles archivés restent séparés.","subnote"));
+  const grid=el("div",null,"metric-grid");
+  const measured=active.filter(r=>finite(readings(r).net)).length;
+  grid.append(
+    metricsCard("Candidats V3",integer(active.length),`Nouveaux robots · départ de ${money(start)} par robot. ${measured} avec mesures prospectives.`),
+    metricsCard("Pistes antérieures protégées",tracks.length?integer(continuity.count??tracks.length):"—","Essais prospectifs conservés, indépendants du capital V3"),
+    metricsCard("Anciens portefeuilles archivés",retained?integer(retained):"—","Robots historiques et témoins, résultats figés")
+  );
+  const a=el("a","Voir les pistes prometteuses →","action-link");a.href="#pistes";
+  replace("cohorts",grid,el("p","Chaque robot a un capital simulé indépendant. Avant la première mesure, la valeur affichée est son capital de départ, pas un rendement observé.","subnote"),a);
 }

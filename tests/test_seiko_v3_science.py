@@ -128,6 +128,17 @@ class ScienceTests(unittest.TestCase):
             path.write_text(json.dumps({**report, "real_orders": True}), encoding="utf-8")
             self.assertEqual(feedback_context(path), {})
 
+    def test_legacy_continuity_feedback_is_bounded_and_not_qualification(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"status.json"
+            path.write_text(json.dumps({"paper_only":True,"real_orders":False,"robots":[sample_robot()],
+                "continuity":{"paper_only":True,"real_orders":False,"tracks":[{"asset":"ETHUSD","logic":"mean_reversion","net_pct":2.95,"hold_net_pct":7.09,"excess_vs_hold_points":-4.14,"observed_days":5,"closed_trades":2,"rationale":"do-not-forward-raw-text"}]}}))
+            l=feedback_context(path)["legacy_prospective_research"]
+            self.assertEqual(l["positive_active"],1)
+            self.assertEqual(l["positive_not_beating_hold"],1)
+            self.assertFalse(l["double_fee_evidence_available"])
+            self.assertNotIn("do-not-forward-raw-text",json.dumps(l))
+
     def test_feedback_included_in_existing_gemini_request_only(self):
         from research import ai_reflection
         reply = {"summary": "Analyse structurée, sans affirmation de gain.",

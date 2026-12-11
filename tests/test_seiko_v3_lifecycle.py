@@ -1,4 +1,6 @@
+from collections import Counter
 from copy import deepcopy
+import json
 from datetime import date, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,6 +12,10 @@ from seiko_v3.lifecycle import cycle, load_state, public_report, save_state
 
 class LifecycleTest(unittest.TestCase):
     def setUp(self):
+        # Keep small-cohort unit scenarios; production capacity has an
+        # integration regression below against the intact deployed state.
+        self.addCleanup(patch.stopall)
+        patch("seiko_v3.lifecycle.ROSTER_SIZE", 10).start()
         self.dir = TemporaryDirectory()
         self.addCleanup(self.dir.cleanup)
         self.root = Path(self.dir.name)
@@ -24,6 +30,43 @@ class LifecycleTest(unittest.TestCase):
     def tick(self, i, state=None, research=None, *, clock=None):
         rows = {a: series[:i + 1] for a, series in self.bars.items()}
         return cycle(self.root, rows, state, research, launched_on=self.day(i + 1 if clock is None else clock))
+
+    def test_expansion_on_same_cutoff_preserves_deployed_state_and_uses_train_only(self):
+        root = Path(__file__).resolve().parents[1]
+        source = root / "state" / "seiko_v3"
+        bars = json.loads((source / "bars.json").read_text())
+        previous = json.loads((source / "roster.json").read_text())
+        source_day = next(iter(bars.values()))[-1][0]
+        wall = (date.fromisoformat(source_day) + timedelta(days=1)).isoformat()
+        with patch("seiko_v3.lifecycle.ROSTER_SIZE", 30):
+            expanded = cycle(root, bars, previous, launched_on=wall)
+        n = len(previous["robots"])
+        self.assertEqual(expanded["robots"][:n], previous["robots"])
+        self.assertEqual(expanded["as_of"], previous["as_of"])
+        self.assertEqual(expanded["generations"][:len(previous["generations"])], previous["generations"])
+        active = [r for r in expanded["robots"] if r["status"] != "archived"]
+        self.assertEqual(len(active), 30)
+        self.assertGreaterEqual(len({a for r in active for a in r["spec"]["assets"]}), 3)
+        new = expanded["robots"][n:]
+        if new:
+            self.assertEqual(Counter(r["origin"] for r in active), {"improve": 15, "combine": 9, "explore": 6})
+        for robot in new:
+            self.assertEqual(robot["history"], [])
+            self.assertEqual(robot["launched_after"], wall)
+            training = robot["historical"]["selection_train"]
+            assert training["closed_trades"] > 0
+            self.assertLess(training["last_day"], robot["historical"]["holdout"]["strategy"]["start"])
+
+    def test_perturbing_holdout_changes_scores_not_selection(self):
+        original = self.tick(420)
+        for series in self.bars.values():
+            for i in range(331, 421):
+                series[i][1] *= 1 + .2 * (-1) ** i
+                series[i][2] *= 1 - .2 * (-1) ** i
+        altered = self.tick(420)
+        self.assertEqual([r["id"] for r in original["robots"]], [r["id"] for r in altered["robots"]])
+        self.assertNotEqual([r["historical"] for r in original["robots"]],
+                            [r["historical"] for r in altered["robots"]])
 
     def test_seed_is_deterministic_and_not_validated(self):
         state = self.tick(370)

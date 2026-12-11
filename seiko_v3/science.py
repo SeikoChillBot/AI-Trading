@@ -384,7 +384,18 @@ def feedback_context(path):
                 "net_pct", "double_fee_net_pct", "excess_vs_hold_points",
                 "excess_vs_cash_points", "drawdown_pct", "turnover_pct", "observations", "closed_trades")},
         })
-    if not observations:
+    legacy = _mapping(root.get("continuity"))
+    preserved = []
+    if legacy.get("paper_only") is True and legacy.get("real_orders") is False:
+        for item in _array(legacy.get("tracks"))[:36]:
+            row = _mapping(item)
+            asset = _token(row.get("asset"), ASSETS)
+            logic = _token(row.get("logic"), FAMILIES)
+            if asset is None or logic is None:
+                continue
+            preserved.append({"asset": ASSETS[asset], "family": FAMILIES[logic],
+                **{k:_metric(row,k) for k in ("net_pct","hold_net_pct","excess_vs_hold_points","observed_days","closed_trades","max_drawdown_pct")}})
+    if not observations and not preserved:
         return {}
     # Rank by sample size for concise context, not by profitability.
     observations.sort(key=lambda row: (
@@ -393,4 +404,11 @@ def feedback_context(path):
         "paper_only": True, "causal_claim": False, "cases": len(observations),
         "diagnostic_counts": dict(sorted(counts.items())),
         "observations": observations[:8],
+        "legacy_prospective_research": {
+            "scope": "original_paper_protocol_not_v3_validated", "count": len(preserved),
+            "positive_active": sum((x["net_pct"] or 0)>0 and (x["closed_trades"] or 0)>0 for x in preserved),
+            "positive_not_beating_hold": sum((x["net_pct"] or 0)>0 and (x["excess_vs_hold_points"] or 0)<0 for x in preserved),
+            "double_fee_evidence_available": False,
+            "observations": sorted(preserved,key=lambda x:(-(x["closed_trades"] or 0),-(x["observed_days"] or 0)))[:6],
+        },
     }

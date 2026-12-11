@@ -148,10 +148,15 @@ def build(root, *, bars=None, now=None):
     report.update(science=science, health=health(root,bars), generated_at=now.isoformat())
     report['legacy_groups'] = report.get('archives', [])
     report['archives'] = archive
+    from seiko_v3.continuity import cycle as continuity_cycle, public_report as continuity_report
+    continuity_path = root / STORE / 'continuity.json'
+    continuity = continuity_cycle(root, archive, bars, read(continuity_path), now=now)
+    report['continuity'] = continuity_report(continuity)
     # Pre-serialize before publishing. A crash before status publication is safely retryable; Git commits
     # the complete state and public output together, and no older state is reset.
     json.dumps(report, allow_nan=False); json.dumps(state, allow_nan=False)
     save_state(path,state)
+    write(continuity_path, continuity)
     write(root / PUBLIC / 'status.json',report)
     write(root / PUBLIC / 'archive.json',archive)
     from seiko_v3.dashboard_data import historical_replays, legacy_snapshot

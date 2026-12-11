@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Seiko Lab V3 : laboratoire indépendant de stratégies fictives et d'expérimentation prospective.">
   <title>Seiko Lab V3 · Laboratoire de recherche</title>
-  <link rel="stylesheet" href="lab.css?v=3.1">
-  <script defer src="lab.js?v=3.1"></script>
+  <link rel="stylesheet" href="lab.css?v=3.2">
+  <script defer src="lab.js?v=3.2"></script>
 </head>
 <body>
   <a class="skip" href="#main">Aller au contenu</a>
@@ -22,6 +22,7 @@
     <nav class="tabs wrap" aria-label="Rubriques du laboratoire">
       <a href="#vue" aria-current="page">Vue d’ensemble</a>
       <a href="#robots">Robots</a>
+      <a href="#pistes">Pistes prometteuses</a>
       <a href="#recherche">Recherche</a>
       <a href="#archives">Archives</a>
       <a href="#operations">Système</a>
@@ -37,6 +38,7 @@
       </div>
       <div class="cards" id="summary"></div>
       <div class="phase" id="phase" aria-live="polite"></div>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">Trois ensembles distincts</p><h2>Qui est suivi, et avec quel capital ?</h2></div></div><div id="cohorts"></div></article>
 
       <article class="panel">
         <div class="panel-head"><div><p class="eyebrow" id="chart-scope">Simulation prospective</p><h2>Évolution et témoins</h2></div><div class="chart-controls"><label id="chart-options" hidden>Robot <select id="chart-robot"></select></label><label>Lecture <select id="chart-mode"><option value="historical">Historique · hors échantillon</option><option value="prospective">Prospectif · après lancement</option></select></label></div></div>
@@ -62,6 +64,13 @@
         <article class="panel"><div class="panel-head"><div><p class="eyebrow">Sélection et renouvellement</p><h2>Historique des générations</h2></div></div><div id="generations"><p class="empty">Aucune donnée chargée.</p></div></article>
         <article class="panel"><div class="panel-head"><div><p class="eyebrow">Origine des idées</p><h2>Généalogie des robots</h2></div></div><div id="lineage"><p class="empty">Aucune donnée chargée.</p></div></article>
       </div>
+    </section>
+    <section class="view" id="pistes" aria-labelledby="pistes-title" hidden>
+      <div class="hero"><div><p class="eyebrow">Résultats fictifs · par type de preuve</p><h1 id="pistes-title">Pistes prometteuses</h1><p class="intro">Seuls les rendements nets positifs mesurés après lancement figurent dans les deux premiers tableaux. Un gain observé peut rester inférieur à Hold ou reposer sur trop peu de transactions.</p></div></div>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">Nouvelle cohorte · après lancement</p><h2>Résultats prospectifs V3 positifs</h2></div></div><div id="promising-v3"></div></article>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">Pistes de recherche antérieures · suivis protégés</p><h2>Résultats prospectifs antérieurs positifs</h2></div></div><div id="promising-legacy"></div></article>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">Historique uniquement · aucun gain prospectif</p><h2>Backtests V3 positifs à surveiller</h2></div></div><div id="promising-historical"></div></article>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">Continuité scientifique</p><h2>Toutes les pistes antérieures protégées</h2></div></div><div id="protected-tracks"></div></article>
     </section>
     <section class="view" id="recherche" aria-labelledby="research-title" hidden>
       <div class="hero"><div><p class="eyebrow">Recherche encadrée</p><h1 id="research-title">Hypothèses et résultats</h1><p class="intro">Les propositions de Gemini restent des hypothèses. Le moteur teste des règles bornées et n’exécute aucun code généré.</p></div></div>
