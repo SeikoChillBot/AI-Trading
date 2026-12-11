@@ -1,0 +1,2071 @@
+{
+  "schema": 1,
+  "paper_only": true,
+  "real_orders": false,
+  "source_commit": "f1bab9cec1236a7b236574293bd526b62b03b3ec",
+  "source_updated_at": "2026-12-11T19:56:35.064136+00:00",
+  "tracks": {
+    "0b6754e82d8d2cde90": {
+      "id": "0b6754e82d8d2cde90",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "BTCUSD",
+        "logic": "mean_reversion",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Tester un retour à la moyenne encadré par une volatilité calme pour observer la résistance aux drawdowns sur BTCUSD.",
+        "confirmations": [
+          "quiet_volatility"
+        ]
+      },
+      "started_at": "2026-11-26T00:32:05.734027+00:00",
+      "last_t": 1796860800,
+      "observed_days": 15,
+      "closed_trades": 2,
+      "orders": 4,
+      "holding_days": 0,
+      "cash_usd": 18.61461518,
+      "units": 0.0,
+      "hold_units": 0.00032834297217509696,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 6.92708,
+      "status": "observing_paper_only",
+      "value_usd": 18.614615,
+      "net_pct": -6.92692,
+      "hold_net_pct": -23.75088,
+      "excess_vs_hold_points": 16.82396
+    },
+    "c6ada7ed37e0226daa": {
+      "id": "c6ada7ed37e0226daa",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "breakout",
+        "lookback_days": 20,
+        "threshold_pct": 2.0,
+        "max_hold_days": 1,
+        "rationale": "Évaluer une règle de breakout court sur ETHUSD filtrée par la force du RSI afin de mesurer la fréquence des trades.",
+        "confirmations": [
+          "rsi_strength"
+        ]
+      },
+      "started_at": "2026-11-26T00:32:05.734027+00:00",
+      "last_t": 1796860800,
+      "observed_days": 15,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.011725915931667202,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -15.8754,
+      "excess_vs_hold_points": 15.8754
+    },
+    "15c645dbbf18a7653a": {
+      "id": "15c645dbbf18a7653a",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "BTCUSD",
+        "logic": "breakout",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Tester un breakout conditionné par une volatilité calme et un momentum positif pour éviter les faux signaux en régime de forte baisse.",
+        "confirmations": [
+          "positive_momentum",
+          "quiet_volatility"
+        ]
+      },
+      "started_at": "2026-11-26T00:32:05.734027+00:00",
+      "last_t": 1796860800,
+      "observed_days": 15,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.00032834297217509696,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -23.75088,
+      "excess_vs_hold_points": 23.75088
+    },
+    "025318756e1eb551d1": {
+      "id": "025318756e1eb551d1",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "mean_reversion",
+        "lookback_days": 10,
+        "threshold_pct": 2.0,
+        "max_hold_days": 1,
+        "rationale": "Tester un rebond court sur des seuils stricts avec confirmation de momentum positif.",
+        "confirmations": [
+          "positive_momentum"
+        ]
+      },
+      "started_at": "2026-11-26T00:32:05.734027+00:00",
+      "last_t": 1796860800,
+      "observed_days": 15,
+      "closed_trades": 1,
+      "orders": 2,
+      "holding_days": 0,
+      "cash_usd": 19.79863233,
+      "units": 0.0,
+      "hold_units": 0.011725915931667202,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 1.00684,
+      "status": "observing_paper_only",
+      "value_usd": 19.798632,
+      "net_pct": -1.00684,
+      "hold_net_pct": -15.8754,
+      "excess_vs_hold_points": 14.86856
+    },
+    "c3d372db8943b566f7": {
+      "id": "c3d372db8943b566f7",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 1,
+        "rationale": "Explorer un retournement RSI strict sur ETH avec un horizon de détention court pour limiter l'exposition au drawdown en tendance baissière.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-11-25T19:46:49.767635+00:00",
+      "last_t": 1796860800,
+      "observed_days": 16,
+      "closed_trades": 8,
+      "orders": 16,
+      "holding_days": 0,
+      "cash_usd": 16.9116541,
+      "units": 0.0,
+      "hold_units": 0.011814679265218396,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 18.55411,
+      "status": "observing_paper_only",
+      "value_usd": 16.911654,
+      "net_pct": -15.44173,
+      "hold_net_pct": -15.23859,
+      "excess_vs_hold_points": -0.20314
+    },
+    "9177a497fd9d1264e4": {
+      "id": "9177a497fd9d1264e4",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "mean_reversion",
+        "lookback_days": 40,
+        "threshold_pct": 2.0,
+        "max_hold_days": 3,
+        "rationale": "Examiner si une approche de retour à la moyenne combinée à un RSI survendu permet d'absorber les mouvements correctifs sur ETH.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-11-26T07:01:47.583954+00:00",
+      "last_t": 1796860800,
+      "observed_days": 15,
+      "closed_trades": 3,
+      "orders": 7,
+      "holding_days": 3,
+      "cash_usd": 0.0,
+      "units": 0.011195570794,
+      "hold_units": 0.011725915931667202,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 24.39718,
+      "status": "observing_paper_only",
+      "value_usd": 16.063954,
+      "net_pct": -19.68023,
+      "hold_net_pct": -15.8754,
+      "excess_vs_hold_points": -3.80483
+    },
+    "36ad577697e1957d16": {
+      "id": "36ad577697e1957d16",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 40,
+        "threshold_pct": 2.0,
+        "max_hold_days": 3,
+        "rationale": "Stratégie de retournement RSI sur ETHUSD avec une fenêtre longue (40 jours) filtrée par une volatilité active, testant la sélectivité des entrées en période de forte agitation de marché.",
+        "confirmations": [
+          "active_volatility"
+        ]
+      },
+      "started_at": "2026-11-26T12:42:07.333552+00:00",
+      "last_t": 1796860800,
+      "observed_days": 15,
+      "closed_trades": 3,
+      "orders": 7,
+      "holding_days": 3,
+      "cash_usd": 0.0,
+      "units": 0.011195570794,
+      "hold_units": 0.011725915931667202,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 24.39718,
+      "status": "observing_paper_only",
+      "value_usd": 16.063954,
+      "net_pct": -19.68023,
+      "hold_net_pct": -15.8754,
+      "excess_vs_hold_points": -3.80483
+    },
+    "600dbf985c90dedf49": {
+      "id": "600dbf985c90dedf49",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 2.0,
+        "max_hold_days": 1,
+        "rationale": "Identifier des rebonds potentiels de court terme sur ETHUSD après des corrections marquées, soumis à un contrôle strict des coûts de transaction.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-11-26T19:34:00.662836+00:00",
+      "last_t": 1796860800,
+      "observed_days": 15,
+      "closed_trades": 7,
+      "orders": 14,
+      "holding_days": 0,
+      "cash_usd": 17.20508371,
+      "units": 0.0,
+      "hold_units": 0.011725915931667202,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 17.14096,
+      "status": "observing_paper_only",
+      "value_usd": 17.205084,
+      "net_pct": -13.97458,
+      "hold_net_pct": -15.8754,
+      "excess_vs_hold_points": 1.90082
+    },
+    "c97262c9fe9a97c7ec": {
+      "id": "c97262c9fe9a97c7ec",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "BTCUSD",
+        "logic": "trend_following",
+        "lookback_days": 40,
+        "threshold_pct": 2.0,
+        "max_hold_days": 7,
+        "rationale": "Exploiter une logique de suivi de tendance sur une fenêtre plus longue pour limiter le bruit à court terme sur Bitcoin.",
+        "confirmations": [
+          "ema_uptrend"
+        ]
+      },
+      "started_at": "2026-11-27T01:55:08.145968+00:00",
+      "last_t": 1796860800,
+      "observed_days": 14,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.00032764067489916284,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -23.91397,
+      "excess_vs_hold_points": 23.91397
+    },
+    "baff541f2f05f70208": {
+      "id": "baff541f2f05f70208",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "mean_reversion",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Tester une règle de retour à la moyenne sur ETHUSD avec un lookback de 20 jours et un filtre de volatilité active, cherchant à limiter les faux départs en régime baissier tout en maîtrisant les frais.",
+        "confirmations": [
+          "active_volatility"
+        ]
+      },
+      "started_at": "2026-11-27T07:35:12.532794+00:00",
+      "last_t": 1796860800,
+      "observed_days": 14,
+      "closed_trades": 3,
+      "orders": 7,
+      "holding_days": 2,
+      "cash_usd": 0.0,
+      "units": 0.012745861512,
+      "hold_units": 0.01174488383464256,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 15.41162,
+      "status": "observing_paper_only",
+      "value_usd": 18.288388,
+      "net_pct": -8.55806,
+      "hold_net_pct": -15.73932,
+      "excess_vs_hold_points": 7.18126
+    },
+    "706819724610e5f68d": {
+      "id": "706819724610e5f68d",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "BTCUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 0.5,
+        "max_hold_days": 1,
+        "rationale": "Explorer une approche de retournement RSI à court terme sur BTCUSD sans confirmation superflue pour évaluer la réactivité face aux mouvements journaliers de vente."
+      },
+      "started_at": "2026-11-27T07:35:12.532794+00:00",
+      "last_t": 1796860800,
+      "observed_days": 14,
+      "closed_trades": 6,
+      "orders": 12,
+      "holding_days": 0,
+      "cash_usd": 16.60469196,
+      "units": 0.0,
+      "hold_units": 0.00032764067489916284,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 21.00981,
+      "status": "observing_paper_only",
+      "value_usd": 16.604692,
+      "net_pct": -16.97654,
+      "hold_net_pct": -23.91397,
+      "excess_vs_hold_points": 6.93743
+    },
+    "390113302cee905a25": {
+      "id": "390113302cee905a25",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "BTCUSD",
+        "logic": "ema_trend",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Tester une règle de suivi de tendance de moyenne mobile exponentielle filtrée par le momentum positif pour évaluer la résistance aux frais en régime de marché baissier.",
+        "confirmations": [
+          "ema_uptrend",
+          "positive_momentum"
+        ]
+      },
+      "started_at": "2026-11-28T01:18:53.361409+00:00",
+      "last_t": 1796860800,
+      "observed_days": 13,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.0003311117160963647,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -23.10791,
+      "excess_vs_hold_points": 23.10791
+    },
+    "a02b916ab00a94ea53": {
+      "id": "a02b916ab00a94ea53",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 40,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Examiner si un retournement RSI combiné à une volatilité calme améliore la sélectivité des points d'entrée sur Ethereum sans accroître le drawdown.",
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-11-28T01:18:53.361409+00:00",
+      "last_t": 1796860800,
+      "observed_days": 13,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.01193418400157116,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -14.38124,
+      "excess_vs_hold_points": 14.38124
+    },
+    "b6a2ba1654a75bee91": {
+      "id": "b6a2ba1654a75bee91",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 40,
+        "threshold_pct": 2.0,
+        "max_hold_days": 3,
+        "rationale": "Test d'une logique de retournement RSI conditionnée par une volatilité calme sur ETHUSD afin d'éviter les entrées prématurées pendant les phases de panique du marché.",
+        "confirmations": [
+          "quiet_volatility"
+        ]
+      },
+      "started_at": "2026-11-28T08:29:02.858643+00:00",
+      "last_t": 1796860800,
+      "observed_days": 13,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.01193418400157116,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -14.38124,
+      "excess_vs_hold_points": 14.38124
+    },
+    "b5783915ffbdfa4918": {
+      "id": "b5783915ffbdfa4918",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "mean_reversion",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Exploiter un filtre de volatilité calme combiné à un signal de survente RSI sur Ethereum pour tenter de capturer un rebond technique de court terme dans un marché baissier, tout en maîtrisant l'exposition par une détention courte.",
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-11-29T00:32:35.521495+00:00",
+      "last_t": 1796860800,
+      "observed_days": 12,
+      "closed_trades": 1,
+      "orders": 2,
+      "holding_days": 0,
+      "cash_usd": 17.43828625,
+      "units": 0.0,
+      "hold_units": 0.01204184874794938,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 19.06561,
+      "status": "observing_paper_only",
+      "value_usd": 17.438286,
+      "net_pct": -12.80857,
+      "hold_net_pct": -13.60882,
+      "excess_vs_hold_points": 0.80025
+    },
+    "2a5f82983d6475af35": {
+      "id": "2a5f82983d6475af35",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "mean_reversion",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Tester si un filtre de volatilité calme sur une stratégie de retour à la moyenne limite les faux signaux en période de baisse prolongée.",
+        "confirmations": [
+          "quiet_volatility"
+        ]
+      },
+      "started_at": "2026-11-29T19:05:18.308087+00:00",
+      "last_t": 1796860800,
+      "observed_days": 12,
+      "closed_trades": 1,
+      "orders": 2,
+      "holding_days": 0,
+      "cash_usd": 17.43828625,
+      "units": 0.0,
+      "hold_units": 0.01204184874794938,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 19.06561,
+      "status": "observing_paper_only",
+      "value_usd": 17.438286,
+      "net_pct": -12.80857,
+      "hold_net_pct": -13.60882,
+      "excess_vs_hold_points": 0.80025
+    },
+    "6fa692fb932e400902": {
+      "id": "6fa692fb932e400902",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "trend_following",
+        "lookback_days": 40,
+        "threshold_pct": 2.0,
+        "max_hold_days": 7,
+        "rationale": "Tester une logique de suivi de tendance avec une fenêtre plus longue pour limiter la sur-fréquentation des ordres constatée sur les robots de scalping ETHUSD.",
+        "confirmations": [
+          "ema_uptrend"
+        ]
+      },
+      "started_at": "2026-11-30T14:42:36.777378+00:00",
+      "last_t": 1796860800,
+      "observed_days": 11,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.011980130761450046,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -14.0516,
+      "excess_vs_hold_points": 14.0516
+    },
+    "0fdf072ab45e1fe9a3": {
+      "id": "0fdf072ab45e1fe9a3",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "trend_following",
+        "lookback_days": 40,
+        "threshold_pct": 2.0,
+        "max_hold_days": 7,
+        "rationale": "Rechercher une confirmation de tendance haussière par moyenne mobile exponentielle sur ETHUSD pour éviter les faux signaux de retour à la moyenne en régime de forte volatilité.",
+        "confirmations": [
+          "ema_uptrend",
+          "positive_momentum"
+        ]
+      },
+      "started_at": "2026-11-30T18:22:33.230719+00:00",
+      "last_t": 1796860800,
+      "observed_days": 11,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.011980130761450046,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -14.0516,
+      "excess_vs_hold_points": 14.0516
+    },
+    "e44a181cca09927d8a": {
+      "id": "e44a181cca09927d8a",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "SOLUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 0.5,
+        "max_hold_days": 1,
+        "rationale": "Explorer un retournement de RSI à court terme sur SOLUSD avec un seuil strict pour limiter la fréquence des transactions et mesurer la résilience après frais.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-02T02:31:42.772102+00:00",
+      "last_t": 1796860800,
+      "observed_days": 9,
+      "closed_trades": 3,
+      "orders": 6,
+      "holding_days": 0,
+      "cash_usd": 18.78693349,
+      "units": 0.0,
+      "hold_units": 0.2737412726149642,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 8.48493,
+      "status": "observing_paper_only",
+      "value_usd": 18.786933,
+      "net_pct": -6.06533,
+      "hold_net_pct": -21.41088,
+      "excess_vs_hold_points": 15.34555
+    },
+    "0ca5b6bf8e7772cfaa": {
+      "id": "0ca5b6bf8e7772cfaa",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "volatility_gate",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Filtrer les périodes de forte volatilité pour limiter l'exposition d'ETHUSD en régime baissier, en évaluant l'impact d'un seuil de volatilité calme sur le drawdown.",
+        "confirmations": [
+          "quiet_volatility"
+        ]
+      },
+      "started_at": "2026-12-03T01:37:10.065901+00:00",
+      "last_t": 1796860800,
+      "observed_days": 8,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.012046898600344942,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -13.57259,
+      "excess_vs_hold_points": 13.57259
+    },
+    "ee0a54777b421d20b0": {
+      "id": "ee0a54777b421d20b0",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "SOLUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 1.0,
+        "max_hold_days": 1,
+        "rationale": "Tester un rebond de courte durée sur SOLUSD uniquement lorsque le RSI indique une condition de survente en période de correction de marché.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-03T01:37:10.065901+00:00",
+      "last_t": 1796860800,
+      "observed_days": 8,
+      "closed_trades": 3,
+      "orders": 6,
+      "holding_days": 0,
+      "cash_usd": 18.78693349,
+      "units": 0.0,
+      "hold_units": 0.2812373091664239,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 8.48493,
+      "status": "observing_paper_only",
+      "value_usd": 18.786933,
+      "net_pct": -6.06533,
+      "hold_net_pct": -19.25882,
+      "excess_vs_hold_points": 13.19349
+    },
+    "9c482d1bc72280735e": {
+      "id": "9c482d1bc72280735e",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 2.0,
+        "max_hold_days": 1,
+        "rationale": "Capturer de potentielles réactions de survente à court terme sur ETHUSD sous contrainte de volatilité active.",
+        "confirmations": [
+          "active_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-03T07:12:47.791040+00:00",
+      "last_t": 1796860800,
+      "observed_days": 8,
+      "closed_trades": 3,
+      "orders": 6,
+      "holding_days": 0,
+      "cash_usd": 18.97558736,
+      "units": 0.0,
+      "hold_units": 0.012046898600344942,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 8.61428,
+      "status": "observing_paper_only",
+      "value_usd": 18.975587,
+      "net_pct": -5.12206,
+      "hold_net_pct": -13.57259,
+      "excess_vs_hold_points": 8.45053
+    },
+    "e479ae72b99b4fe77f": {
+      "id": "e479ae72b99b4fe77f",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Tester un retour à la moyenne combiné à un filtre de volatilité calme pour éviter les faux signaux dans les phases de forte baisse observées actuellement.",
+        "confirmations": [
+          "quiet_volatility"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796860800,
+      "observed_days": 1,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.013127760480859365,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -5.81822,
+      "excess_vs_hold_points": 5.81822
+    },
+    "84bf60fe7613ca8118": {
+      "id": "84bf60fe7613ca8118",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Recherche d'un rebond technique sur ETHUSD suite à une survente en période de volatilité modérée, mesurée sur des cours clôturés.",
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796860800,
+      "observed_days": 1,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.013127760480859365,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -5.81822,
+      "excess_vs_hold_points": 5.81822
+    },
+    "471075410323282bfc": {
+      "id": "471075410323282bfc",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Tenter de capturer des rebonds de survente sur ETHUSD uniquement lorsque la volatilité sous-jacente se calme, limitant ainsi l'exposition aux chutes continues.",
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-05T19:26:43.948478+00:00",
+      "last_t": 1796860800,
+      "observed_days": 6,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.014030313179108812,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": 0.65691,
+      "excess_vs_hold_points": -0.65691
+    },
+    "f69e4c764448028be0": {
+      "id": "f69e4c764448028be0",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "mean_reversion",
+        "lookback_days": 10,
+        "threshold_pct": 2.0,
+        "max_hold_days": 1,
+        "rationale": "Chercher des rebonds techniques de court terme sur ETHUSD lors de conditions de survente prononcée, évalué strictement hors échantillon avec un budget fictif de 20 USD.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-06T13:37:01.225782+00:00",
+      "last_t": 1796860800,
+      "observed_days": 5,
+      "closed_trades": 2,
+      "orders": 4,
+      "holding_days": 0,
+      "cash_usd": 20.58988523,
+      "units": 0.0,
+      "hold_units": 0.014927144228851453,
+      "peak_usd": 21.16405886,
+      "max_drawdown_pct": 2.72999,
+      "status": "observing_paper_only",
+      "value_usd": 20.589885,
+      "net_pct": 2.94943,
+      "hold_net_pct": 7.091,
+      "excess_vs_hold_points": -4.14157
+    },
+    "3b16048734ea34d93e": {
+      "id": "3b16048734ea34d93e",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "BTCUSD",
+        "logic": "trend_following",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Tester une logique de suivi de tendance avec confirmation par moyenne mobile exponentielle en période de volatilité active, afin d'observer la résistance aux coûts de transaction.",
+        "confirmations": [
+          "active_volatility",
+          "ema_uptrend"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796860800,
+      "observed_days": 1,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.00039306667413702986,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -8.72048,
+      "excess_vs_hold_points": 8.72048
+    },
+    "f2cb6c653558baa4d9": {
+      "id": "f2cb6c653558baa4d9",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 1.0,
+        "max_hold_days": 1,
+        "rationale": "Évaluer un retournement basé sur le RSI en zone de survente sur des horizons courts, pour vérifier si l'ajustement du seuil améliore la sélectivité des ordres.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-06T19:12:48.469143+00:00",
+      "last_t": 1796860800,
+      "observed_days": 5,
+      "closed_trades": 2,
+      "orders": 4,
+      "holding_days": 0,
+      "cash_usd": 20.58988523,
+      "units": 0.0,
+      "hold_units": 0.014927144228851453,
+      "peak_usd": 21.16405886,
+      "max_drawdown_pct": 2.72999,
+      "status": "observing_paper_only",
+      "value_usd": 20.589885,
+      "net_pct": 2.94943,
+      "hold_net_pct": 7.091,
+      "excess_vs_hold_points": -4.14157
+    },
+    "d1f4e013c015f3241b": {
+      "id": "d1f4e013c015f3241b",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 1.0,
+        "max_hold_days": 1,
+        "rationale": "Rechercher des rebonds de court terme dans des contextes de survente modérée avec un filtre de volatilité calme.",
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796860800,
+      "observed_days": 1,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.013127760480859365,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -5.81822,
+      "excess_vs_hold_points": 5.81822
+    },
+    "804c7f82bd34981386": {
+      "id": "804c7f82bd34981386",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "SOLUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 2.0,
+        "max_hold_days": 1,
+        "rationale": "Capturer des rebonds de survente à court terme sur SOLUSD tout en limitant l'exposition temporelle.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796860800,
+      "observed_days": 1,
+      "closed_trades": 0,
+      "orders": 1,
+      "holding_days": 1,
+      "cash_usd": 0.0,
+      "units": 0.317857690026,
+      "hold_units": 0.31785769002645214,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 8.74538,
+      "status": "observing_paper_only",
+      "value_usd": 18.250924,
+      "net_pct": -8.74538,
+      "hold_net_pct": -8.74538,
+      "excess_vs_hold_points": 0.0
+    },
+    "fa36d761c32159b312": {
+      "id": "fa36d761c32159b312",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "BTCUSD",
+        "logic": "ema_trend",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Exploiter une confirmation de tendance haussière par EMA combinée à une volatilité active pour filtrer les faux signaux de breakout sur BTCUSD, tout en maintenant un horizon de détention court pour limiter l'exposition au drawdown.",
+        "confirmations": [
+          "active_volatility",
+          "ema_uptrend"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796860800,
+      "observed_days": 1,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.00039306667413702986,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -8.72048,
+      "excess_vs_hold_points": 8.72048
+    },
+    "97a03622060f20d676": {
+      "id": "97a03622060f20d676",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 0.5,
+        "max_hold_days": 1,
+        "rationale": "Tester un retour à la moyenne ultra-court sur ETHUSD déclenché uniquement en situation de survente RSI et de volatilité calme, afin d'observer la résilience aux frais de transaction par rapport aux échecs historiques observés.",
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796860800,
+      "observed_days": 1,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.013127760480859365,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -5.81822,
+      "excess_vs_hold_points": 5.81822
+    },
+    "9b20a38f9e997ac025": {
+      "id": "9b20a38f9e997ac025",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "mean_reversion",
+        "lookback_days": 20,
+        "threshold_pct": 1.0,
+        "max_hold_days": 3,
+        "rationale": "Rechercher des rebonds techniques de court terme suite à des mouvements de vente excessifs validés par le RSI.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796860800,
+      "observed_days": 1,
+      "closed_trades": 0,
+      "orders": 1,
+      "holding_days": 1,
+      "cash_usd": 0.0,
+      "units": 0.013127760481,
+      "hold_units": 0.013127760480859365,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 5.81822,
+      "status": "observing_paper_only",
+      "value_usd": 18.836355,
+      "net_pct": -5.81822,
+      "hold_net_pct": -5.81822,
+      "excess_vs_hold_points": 0.0
+    },
+    "e014ee1f6b663e4161": {
+      "id": "e014ee1f6b663e4161",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "mean_reversion",
+        "lookback_days": 10,
+        "threshold_pct": 1.0,
+        "max_hold_days": 1,
+        "rationale": "Tester un rebond de survente à court terme sur Ethereum lorsque le RSI indique un excès baissier, avec une détention maximale d'un jour pour minimiser le risque de tendance prolongée.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-10T02:51:43.257013+00:00",
+      "last_t": 1796860800,
+      "observed_days": 1,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.013127760480859365,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -5.81822,
+      "excess_vs_hold_points": 5.81822
+    },
+    "c492166cea0b74455f": {
+      "id": "c492166cea0b74455f",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "volatility_gate",
+        "lookback_days": 40,
+        "threshold_pct": 2.0,
+        "max_hold_days": 7,
+        "rationale": "S'appuie sur une barrière de volatilité active sur l'horizon de 40 jours pour filtrer les faux signaux de breakout en période de stress de marché.",
+        "confirmations": [
+          "active_volatility"
+        ]
+      },
+      "started_at": "2026-12-10T08:32:03.382876+00:00",
+      "last_t": 1796860800,
+      "observed_days": 1,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": 0.013127760480859365,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "observing_paper_only",
+      "value_usd": 20.0,
+      "net_pct": 0.0,
+      "hold_net_pct": -5.81822,
+      "excess_vs_hold_points": 5.81822
+    },
+    "e5824456e9d5a210cf": {
+      "id": "e5824456e9d5a210cf",
+      "source": "gemini_structured_hypothesis",
+      "spec": {
+        "asset": "ETHUSD",
+        "logic": "rsi_reversal",
+        "lookback_days": 10,
+        "threshold_pct": 0.5,
+        "max_hold_days": 1,
+        "rationale": "Tenter de capturer de micros rebonds de court terme sur ETHUSD lorsque l'indicateur RSI signale une survente sur les données clôturées, sous réserve d'une maîtrise stricte des coûts de transaction.",
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "started_at": "2026-12-11T00:26:07.249164+00:00",
+      "last_t": 1796860800,
+      "observed_days": 0,
+      "closed_trades": 0,
+      "orders": 0,
+      "holding_days": 0,
+      "cash_usd": 20.0,
+      "units": 0.0,
+      "hold_units": null,
+      "peak_usd": 20.0,
+      "max_drawdown_pct": 0.0,
+      "status": "awaiting_new_daily_candle"
+    }
+  },
+  "history": {
+    "0b6754e82d8d2cde90": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 15,
+        "closed_trades": 2,
+        "orders": 4,
+        "value_usd": 18.614615,
+        "net_pct": -6.92692,
+        "hold_net_pct": -23.75088,
+        "max_drawdown_pct": 6.92708
+      }
+    ],
+    "c6ada7ed37e0226daa": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 15,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -15.8754,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "15c645dbbf18a7653a": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 15,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -23.75088,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "025318756e1eb551d1": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 15,
+        "closed_trades": 1,
+        "orders": 2,
+        "value_usd": 19.798632,
+        "net_pct": -1.00684,
+        "hold_net_pct": -15.8754,
+        "max_drawdown_pct": 1.00684
+      }
+    ],
+    "c3d372db8943b566f7": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 16,
+        "closed_trades": 8,
+        "orders": 16,
+        "value_usd": 16.911654,
+        "net_pct": -15.44173,
+        "hold_net_pct": -15.23859,
+        "max_drawdown_pct": 18.55411
+      }
+    ],
+    "9177a497fd9d1264e4": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 15,
+        "closed_trades": 3,
+        "orders": 7,
+        "value_usd": 16.063954,
+        "net_pct": -19.68023,
+        "hold_net_pct": -15.8754,
+        "max_drawdown_pct": 24.39718
+      }
+    ],
+    "36ad577697e1957d16": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 15,
+        "closed_trades": 3,
+        "orders": 7,
+        "value_usd": 16.063954,
+        "net_pct": -19.68023,
+        "hold_net_pct": -15.8754,
+        "max_drawdown_pct": 24.39718
+      }
+    ],
+    "600dbf985c90dedf49": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 15,
+        "closed_trades": 7,
+        "orders": 14,
+        "value_usd": 17.205084,
+        "net_pct": -13.97458,
+        "hold_net_pct": -15.8754,
+        "max_drawdown_pct": 17.14096
+      }
+    ],
+    "c97262c9fe9a97c7ec": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 14,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -23.91397,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "baff541f2f05f70208": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 14,
+        "closed_trades": 3,
+        "orders": 7,
+        "value_usd": 18.288388,
+        "net_pct": -8.55806,
+        "hold_net_pct": -15.73932,
+        "max_drawdown_pct": 15.41162
+      }
+    ],
+    "706819724610e5f68d": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 14,
+        "closed_trades": 6,
+        "orders": 12,
+        "value_usd": 16.604692,
+        "net_pct": -16.97654,
+        "hold_net_pct": -23.91397,
+        "max_drawdown_pct": 21.00981
+      }
+    ],
+    "390113302cee905a25": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 13,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -23.10791,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "a02b916ab00a94ea53": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 13,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -14.38124,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "b6a2ba1654a75bee91": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 13,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -14.38124,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "b5783915ffbdfa4918": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 12,
+        "closed_trades": 1,
+        "orders": 2,
+        "value_usd": 17.438286,
+        "net_pct": -12.80857,
+        "hold_net_pct": -13.60882,
+        "max_drawdown_pct": 19.06561
+      }
+    ],
+    "2a5f82983d6475af35": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 12,
+        "closed_trades": 1,
+        "orders": 2,
+        "value_usd": 17.438286,
+        "net_pct": -12.80857,
+        "hold_net_pct": -13.60882,
+        "max_drawdown_pct": 19.06561
+      }
+    ],
+    "6fa692fb932e400902": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 11,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -14.0516,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "0fdf072ab45e1fe9a3": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 11,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -14.0516,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "e44a181cca09927d8a": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 9,
+        "closed_trades": 3,
+        "orders": 6,
+        "value_usd": 18.786933,
+        "net_pct": -6.06533,
+        "hold_net_pct": -21.41088,
+        "max_drawdown_pct": 8.48493
+      }
+    ],
+    "0ca5b6bf8e7772cfaa": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 8,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -13.57259,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "ee0a54777b421d20b0": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 8,
+        "closed_trades": 3,
+        "orders": 6,
+        "value_usd": 18.786933,
+        "net_pct": -6.06533,
+        "hold_net_pct": -19.25882,
+        "max_drawdown_pct": 8.48493
+      }
+    ],
+    "9c482d1bc72280735e": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 8,
+        "closed_trades": 3,
+        "orders": 6,
+        "value_usd": 18.975587,
+        "net_pct": -5.12206,
+        "hold_net_pct": -13.57259,
+        "max_drawdown_pct": 8.61428
+      }
+    ],
+    "e479ae72b99b4fe77f": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 1,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -5.81822,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "84bf60fe7613ca8118": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 1,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -5.81822,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "471075410323282bfc": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 6,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": 0.65691,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "f69e4c764448028be0": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 5,
+        "closed_trades": 2,
+        "orders": 4,
+        "value_usd": 20.589885,
+        "net_pct": 2.94943,
+        "hold_net_pct": 7.091,
+        "max_drawdown_pct": 2.72999
+      }
+    ],
+    "3b16048734ea34d93e": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 1,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -8.72048,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "f2cb6c653558baa4d9": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 5,
+        "closed_trades": 2,
+        "orders": 4,
+        "value_usd": 20.589885,
+        "net_pct": 2.94943,
+        "hold_net_pct": 7.091,
+        "max_drawdown_pct": 2.72999
+      }
+    ],
+    "d1f4e013c015f3241b": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 1,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -5.81822,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "804c7f82bd34981386": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 1,
+        "closed_trades": 0,
+        "orders": 1,
+        "value_usd": 18.250924,
+        "net_pct": -8.74538,
+        "hold_net_pct": -8.74538,
+        "max_drawdown_pct": 8.74538
+      }
+    ],
+    "fa36d761c32159b312": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 1,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -8.72048,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "97a03622060f20d676": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 1,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -5.81822,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "9b20a38f9e997ac025": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 1,
+        "closed_trades": 0,
+        "orders": 1,
+        "value_usd": 18.836355,
+        "net_pct": -5.81822,
+        "hold_net_pct": -5.81822,
+        "max_drawdown_pct": 5.81822
+      }
+    ],
+    "e014ee1f6b663e4161": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 1,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -5.81822,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "c492166cea0b74455f": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 1,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0.0,
+        "hold_net_pct": -5.81822,
+        "max_drawdown_pct": 0.0
+      }
+    ],
+    "e5824456e9d5a210cf": [
+      {
+        "as_of": "2026-12-10",
+        "observed_days": 0,
+        "closed_trades": 0,
+        "orders": 0,
+        "value_usd": 20.0,
+        "net_pct": 0,
+        "hold_net_pct": null,
+        "max_drawdown_pct": 0.0
+      }
+    ]
+  },
+  "archived": [
+    {
+      "id": "253095b8a9544ff8df",
+      "source": "autonomous_grid_search",
+      "last_t": 1793664000,
+      "observed_days": 6,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-05T02:36:52.438007+00:00"
+    },
+    {
+      "id": "e921c860eb3b6e24a0",
+      "source": "autonomous_grid_search",
+      "last_t": 1793664000,
+      "observed_days": 6,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-05T02:36:52.438007+00:00"
+    },
+    {
+      "id": "2f2b7e8c605e3a5d03",
+      "source": "autonomous_grid_search",
+      "last_t": 1793664000,
+      "observed_days": 6,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-05T02:36:52.438007+00:00"
+    },
+    {
+      "id": "0cafd059c30c6a3924",
+      "source": "deterministic_reference",
+      "last_t": 1793664000,
+      "observed_days": 6,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-05T02:36:52.438007+00:00"
+    },
+    {
+      "id": "0a96651dc89ea61036",
+      "source": "deterministic_reference",
+      "last_t": 1793664000,
+      "observed_days": 6,
+      "net_pct": -7.86448,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-05T02:36:52.438007+00:00"
+    },
+    {
+      "id": "5191e3b657d1819654",
+      "source": "deterministic_reference",
+      "last_t": 1793664000,
+      "observed_days": 6,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-05T02:36:52.438007+00:00"
+    },
+    {
+      "id": "43a92df4809f8f30fe",
+      "source": "bounded_evolution",
+      "last_t": 1795478400,
+      "observed_days": 27,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-25T19:46:49.767635+00:00"
+    },
+    {
+      "id": "56bf169e5e3e751450",
+      "source": "bounded_evolution",
+      "last_t": 1795478400,
+      "observed_days": 27,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T00:32:05.734027+00:00"
+    },
+    {
+      "id": "97bc58780a96065b2a",
+      "source": "bounded_evolution",
+      "last_t": 1795478400,
+      "observed_days": 27,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T00:32:05.734027+00:00"
+    },
+    {
+      "id": "09fcd0e2b0dab27ef7",
+      "source": "autonomous_crossover",
+      "last_t": 1795478400,
+      "observed_days": 27,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T00:32:05.734027+00:00"
+    },
+    {
+      "id": "1617d0b2ed93f1d786",
+      "source": "autonomous_crossover",
+      "last_t": 1795478400,
+      "observed_days": 27,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T00:32:05.734027+00:00"
+    },
+    {
+      "id": "143da0502545044195",
+      "source": "autonomous_crossover",
+      "last_t": 1795478400,
+      "observed_days": 27,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T00:32:05.734027+00:00"
+    },
+    {
+      "id": "1cfcfb93666ed07769",
+      "source": "autonomous_crossover",
+      "last_t": 1795478400,
+      "observed_days": 27,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T00:32:05.734027+00:00"
+    },
+    {
+      "id": "2a687faaa0b654a26f",
+      "source": "autonomous_crossover",
+      "last_t": 1795478400,
+      "observed_days": 27,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T00:32:05.734027+00:00"
+    },
+    {
+      "id": "53633ea1a537b8579e",
+      "source": "autonomous_crossover",
+      "last_t": 1795478400,
+      "observed_days": 27,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T00:32:05.734027+00:00"
+    },
+    {
+      "id": "64e754fd7d289d4131",
+      "source": "bounded_local_research_director",
+      "last_t": 1795478400,
+      "observed_days": 27,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T00:32:05.734027+00:00"
+    },
+    {
+      "id": "00e3f7125aee1b131d",
+      "source": "bounded_local_research_director",
+      "last_t": 1795564800,
+      "observed_days": 28,
+      "net_pct": -20.17773,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T03:21:44.990495+00:00"
+    },
+    {
+      "id": "a5e69aa7e003a9b40a",
+      "source": "bounded_local_research_director",
+      "last_t": 1795564800,
+      "observed_days": 28,
+      "net_pct": -45.29424,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T04:11:18.317292+00:00"
+    },
+    {
+      "id": "a3ce1363d50d7a645c",
+      "source": "autonomous_grid_search",
+      "last_t": 1795564800,
+      "observed_days": 21,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T07:01:47.583954+00:00"
+    },
+    {
+      "id": "b311e984e978290b8e",
+      "source": "autonomous_grid_search",
+      "last_t": 1795564800,
+      "observed_days": 21,
+      "net_pct": -31.30413,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T07:01:47.583954+00:00"
+    },
+    {
+      "id": "26c653a8086cf4b6ea",
+      "source": "autonomous_grid_search",
+      "last_t": 1795564800,
+      "observed_days": 21,
+      "net_pct": -21.84252,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T09:52:06.193121+00:00"
+    },
+    {
+      "id": "3230ee642ee98dc381",
+      "source": "bounded_evolution",
+      "last_t": 1795564800,
+      "observed_days": 21,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T12:42:07.333552+00:00"
+    },
+    {
+      "id": "773bbb595aa60986f7",
+      "source": "bounded_evolution",
+      "last_t": 1795564800,
+      "observed_days": 21,
+      "net_pct": -31.30413,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T12:42:07.333552+00:00"
+    },
+    {
+      "id": "55ba36b25e044c0690",
+      "source": "bounded_evolution",
+      "last_t": 1795564800,
+      "observed_days": 21,
+      "net_pct": -3.69943,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-26T19:34:00.662836+00:00"
+    },
+    {
+      "id": "1731a013603e791a42",
+      "source": "autonomous_crossover",
+      "last_t": 1795564800,
+      "observed_days": 21,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-27T01:55:08.145968+00:00"
+    },
+    {
+      "id": "5ced24f9ff7a0ac221",
+      "source": "autonomous_crossover",
+      "last_t": 1795651200,
+      "observed_days": 22,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-27T07:35:12.532794+00:00"
+    },
+    {
+      "id": "1b307e53045ecb74ee",
+      "source": "autonomous_crossover",
+      "last_t": 1795651200,
+      "observed_days": 22,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-27T07:35:12.532794+00:00"
+    },
+    {
+      "id": "200ef27f626ba5bf8a",
+      "source": "autonomous_crossover",
+      "last_t": 1795651200,
+      "observed_days": 22,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-28T01:18:53.361409+00:00"
+    },
+    {
+      "id": "789f1f39be90d7d84c",
+      "source": "autonomous_crossover",
+      "last_t": 1795651200,
+      "observed_days": 22,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-28T01:18:53.361409+00:00"
+    },
+    {
+      "id": "cced23855f81bf4885",
+      "source": "autonomous_crossover",
+      "last_t": 1795737600,
+      "observed_days": 23,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-28T08:29:02.858643+00:00"
+    },
+    {
+      "id": "a7dfc6a4871472fbc0",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1795737600,
+      "observed_days": 20,
+      "net_pct": -24.52655,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-29T00:32:35.521495+00:00"
+    },
+    {
+      "id": "844745f53eae58be7f",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1795824000,
+      "observed_days": 21,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-29T19:05:18.308087+00:00"
+    },
+    {
+      "id": "7beeb98cce02bd5c04",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1795910400,
+      "observed_days": 21,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-30T14:42:36.777378+00:00"
+    },
+    {
+      "id": "ebc664344481f3a621",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1795910400,
+      "observed_days": 21,
+      "net_pct": -16.74608,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-11-30T18:22:33.230719+00:00"
+    },
+    {
+      "id": "e81c1b30f2c8072a8b",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1795996800,
+      "observed_days": 20,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-02T02:31:42.772102+00:00"
+    },
+    {
+      "id": "e00a58e368c731d64a",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796083200,
+      "observed_days": 21,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-02T05:21:35.266788+00:00"
+    },
+    {
+      "id": "dd2ef841f8862ed011",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796083200,
+      "observed_days": 21,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-02T14:19:04.811234+00:00"
+    },
+    {
+      "id": "413b170a6a6a2c4ec2",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796083200,
+      "observed_days": 20,
+      "net_pct": -28.08203,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-03T01:37:10.065901+00:00"
+    },
+    {
+      "id": "df778607f3ebd40009",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796083200,
+      "observed_days": 20,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-03T01:37:10.065901+00:00"
+    },
+    {
+      "id": "15e7dd6e622025250a",
+      "source": "autonomous_crossover",
+      "last_t": 1796083200,
+      "observed_days": 20,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-03T01:37:10.065901+00:00"
+    },
+    {
+      "id": "1255643f6b319557ba",
+      "source": "autonomous_crossover",
+      "last_t": 1796083200,
+      "observed_days": 20,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-03T01:37:10.065901+00:00"
+    },
+    {
+      "id": "550d7c914f03a68af7",
+      "source": "autonomous_crossover",
+      "last_t": 1796169600,
+      "observed_days": 21,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-03T07:12:47.791040+00:00"
+    },
+    {
+      "id": "c2636589d11e0bd051",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796342400,
+      "observed_days": 2,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-05T19:26:43.948478+00:00"
+    },
+    {
+      "id": "c2181ff9192e69c719",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796428800,
+      "observed_days": 3,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-06T13:37:01.225782+00:00"
+    },
+    {
+      "id": "a24cc20211caa35b68",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796428800,
+      "observed_days": 4,
+      "net_pct": -16.49463,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-06T19:12:48.469143+00:00"
+    },
+    {
+      "id": "12c1c9c99f9f162130",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 7,
+      "net_pct": -11.79311,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "a38410b37f30168a44",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": -4.31504,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "c9bcad859899af6676",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "86d2388e166219836a",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": -12.77501,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "c0036e2bbacbcd6657",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": -6.92692,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "16d56661a03f908c95",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": -8.46944,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "f03ad649c318345107",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "84e319f4054351a41c",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": 0.0,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "2d8cff696c50b6ec6e",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796688000,
+      "observed_days": 13,
+      "net_pct": -12.77501,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T02:51:43.257013+00:00"
+    },
+    {
+      "id": "cb949299bb64871260",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796774400,
+      "observed_days": 14,
+      "net_pct": -5.02456,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-10T08:32:03.382876+00:00"
+    },
+    {
+      "id": "efca36b846f200e419",
+      "source": "gemini_structured_hypothesis",
+      "last_t": 1796774400,
+      "observed_days": 14,
+      "net_pct": -5.02456,
+      "status": "archived_capacity_rotation",
+      "archived_at": "2026-12-11T00:26:07.249164+00:00"
+    }
+  ],
+  "updated_at": "2026-12-11T22:37:21.432462+00:00"
+}
