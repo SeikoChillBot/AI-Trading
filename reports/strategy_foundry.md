@@ -1,6 +1,6 @@
 # AIT — Atelier autonome de stratégies
 
-Bilan du 2026-12-11T03:16:48.521000+00:00. Simulation et recherche seulement.
+Bilan du 2026-12-11T05:56:31.052171+00:00. Simulation et recherche seulement.
 
 Hypothèses conservées : 80 ; proposées par Gemini : 42 ; rejouées sur l'histoire : 80.
 
