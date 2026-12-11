@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T21:35:49.325601+00:00",
-  "research_date_utc": "2026-12-10",
-  "review_slot": "2026-12-10T18:00Z",
-  "model_last_called_at": "2026-12-10T18:50:30.641281+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-11T00:26:03.153069+00:00",
+  "research_date_utc": "2026-12-11",
+  "review_slot": "2026-12-11T00:00Z",
+  "model_last_called_at": "2026-12-11T00:26:03.153069+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-10T18:50:30.641281+00:00",
+  "last_attempt_at": "2026-12-11T00:26:03.153069+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des robots et des historiques du laboratoire Seiko au 2026-12-10. Les données montrent un régime de marché globalement orienté à la baisse sur les horizons 7j et 30j (BTCUSD -14.33% sur 7j et -32.98% sur 30j ; ETHUSD -8.20% / -29.19% ; SOLUSD -11.53% / -28.02%), couplé à une volatilité annualisée élevée (entre 78.99% et 90.19%) et un sentiment de peur extrême (Fear & Greed Index à 5). L'échantillon des transferts massifs de stablecoins (3 observations, maximum 3 000 000 USD) ne constitue pas une preuve d'achat ou de vente institutionnelle. Du côté des robots, les performances historiques documentées confirment des rendements nets négatifs substantiels sur les actifs cryptographiques pour les robots actifs (momentum, reversion, breakout, rsi), souvent accentués par les frais et les drawdowns importants (dépassant fréquemment 80%). Les robots de type 'hold' restent des témoins immuables de référence, affichant également des pertes notables dues à la tendance baissière gé",
+  "summary": "Analyse critique des laboratoires Seiko (données du 11 décembre 2026). Sur l'ensemble des robots crypto, les performances historiques hors échantillon et forward paper affichent des pertes nettes significatives (ex: BTCUSD forward -32,85 %, ETHUSD -12,38 %, SOLUSD -13,59 %), avec des drawdowns élevés dans un régime de marché globalement baissier (fear & greed index à 5). Les robots de type hold témoignent d'une baisse continue, tandis que les stratégies actives (momentum, reversion, breakout, rsi) subissent des pertes massives amplifiées par les frais et une volatilité annualisée supérieure à 75-90 %. Aucun robot ne prouve une rentabilité future garantie. Les tests historiques sur les folds confirment l'échec récurrent face aux critères de validation (insuffisance de trades fermés, rendement net moyen négatif et sensibilité excessive aux coûts doubles). L'hypothèse d'une robustesse par simple relecture des holdouts est réfutée. Les robots témoins (hold) restent inchangés et aucune stra",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -25,9 +25,9 @@
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 1,
         "closed_trades": 10,
-        "avg_net_return_pct": -3.0122,
-        "avg_excess_vs_hold_points": 6.375,
-        "avg_net_return_double_cost_pct": -5.5127,
+        "avg_net_return_pct": -3.0292,
+        "avg_excess_vs_hold_points": 7.0212,
+        "avg_net_return_double_cost_pct": -5.5275,
         "worst_drawdown_pct": 19.5062,
         "latest_research_parameters": {
           "window": 40,
@@ -49,11 +49,11 @@
         "folds": 8,
         "positive_oos_folds": 3,
         "beats_hold_folds": 4,
-        "positive_double_cost_folds": 3,
+        "positive_double_cost_folds": 2,
         "closed_trades": 7,
-        "avg_net_return_pct": -0.6638,
-        "avg_excess_vs_hold_points": 9.8561,
-        "avg_net_return_double_cost_pct": -2.6158,
+        "avg_net_return_pct": -0.7814,
+        "avg_excess_vs_hold_points": 10.5882,
+        "avg_net_return_double_cost_pct": -2.7249,
         "worst_drawdown_pct": 26.9191,
         "latest_research_parameters": {
           "window": 40,
@@ -77,12 +77,12 @@
         "beats_hold_folds": 4,
         "positive_double_cost_folds": 1,
         "closed_trades": 16,
-        "avg_net_return_pct": -6.0271,
-        "avg_excess_vs_hold_points": 4.066,
-        "avg_net_return_double_cost_pct": -9.0494,
+        "avg_net_return_pct": -8.2705,
+        "avg_excess_vs_hold_points": 3.0488,
+        "avg_net_return_double_cost_pct": -11.3216,
         "worst_drawdown_pct": 35.0085,
         "latest_research_parameters": {
-          "window": 10,
+          "window": 20,
           "buffer": 0.02
         },
         "research_checks": {
@@ -104,7 +104,30 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [],
+  "strategy_designs": [
+    {
+      "asset": "BTCUSD",
+      "logic": "volatility_gate",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Filtrer les périodes de volatilité excessive sur BTCUSD pour éviter les entrées intempestives en plein selloff, en se basant sur une condition de calme relatif sur les cours clôturés.",
+      "confirmations": [
+        "quiet_volatility"
+      ]
+    },
+    {
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
+      "threshold_pct": 0.5,
+      "max_hold_days": 1,
+      "rationale": "Tenter de capturer de micros rebonds de court terme sur ETHUSD lorsque l'indicateur RSI signale une survente sur les données clôturées, sous réserve d'une maîtrise stricte des coûts de transaction.",
+      "confirmations": [
+        "rsi_oversold"
+      ]
+    }
+  ],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,

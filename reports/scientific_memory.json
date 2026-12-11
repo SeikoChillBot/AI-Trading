@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T21:35:50.892716+00:00",
+  "generated_at": "2026-12-11T00:26:07.512193+00:00",
   "state": "research_memory_recorded",
   "recorded_hypotheses": 144,
   "total_experiment_fingerprints": 144,
-  "new_revisions": 0,
+  "new_revisions": 80,
   "failure_patterns": {
     "positive_with_double_costs": 141,
     "positive_average_net": 134,
-    "enough_closed_trades": 99,
-    "beats_hold_in_most_folds": 96,
+    "enough_closed_trades": 101,
+    "beats_hold_in_most_folds": 86,
     "drawdown_under_20_pct": 53
   },
   "research_agenda": [
@@ -33,7 +33,7 @@
     },
     {
       "category": "trade_density",
-      "failed_historical_checks": 99,
+      "failed_historical_checks": 101,
       "historical_population": 144,
       "hypothesis_to_falsify": "Tester des fenêtres plus courtes et des filtres moins restrictifs sans supposer un meilleur profit.",
       "experiment": "Rejeter les hypothèses dont l'échantillon futur reste insuffisant ou net négatif après frais.",
@@ -42,7 +42,7 @@
     },
     {
       "category": "hold_comparison",
-      "failed_historical_checks": 96,
+      "failed_historical_checks": 86,
       "historical_population": 144,
       "hypothesis_to_falsify": "Tester si un signal ajoute de la valeur au simple achat-conservation sur les mêmes dates.",
       "experiment": "Rejeter la supériorité si le différentiel futur au témoin Hold n'est pas positif.",
@@ -58,7 +58,7 @@
     "rsi_reversal": 53,
     "volatility_gate": 12
   },
-  "prospective_observed": 81,
+  "prospective_observed": 91,
   "recent_lessons": [
     {
       "id": "e014ee1f6b663e4161",
@@ -73,8 +73,8 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 3,
-      "forward_observed_days": 0
+      "historical_revisions": 4,
+      "forward_observed_days": 1
     },
     {
       "id": "7954d56f3430bb9d19",
@@ -87,7 +87,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -103,7 +103,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -120,7 +120,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -131,12 +131,11 @@
         "ema_uptrend"
       ],
       "historical_failure_reasons": [
-        "beats_hold_in_most_folds",
         "enough_closed_trades",
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -152,7 +151,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -168,7 +167,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -185,7 +184,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -202,7 +201,7 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -214,12 +213,11 @@
         "rsi_strength"
       ],
       "historical_failure_reasons": [
-        "beats_hold_in_most_folds",
         "enough_closed_trades",
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -231,12 +229,11 @@
         "rsi_strength"
       ],
       "historical_failure_reasons": [
-        "beats_hold_in_most_folds",
         "enough_closed_trades",
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
+      "historical_revisions": 2,
       "forward_observed_days": 0
     },
     {
@@ -252,8 +249,8 @@
         "positive_average_net",
         "positive_with_double_costs"
       ],
-      "historical_revisions": 1,
-      "forward_observed_days": 0
+      "historical_revisions": 2,
+      "forward_observed_days": 1
     }
   ],
   "no_causal_attribution": true,
