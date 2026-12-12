@@ -1,16 +1,17 @@
-"""Free daily US equities source, calendar-gated and fail-closed."""
-from concurrent.futures import ThreadPoolExecutor
+"""Documented Alpaca Market Data Basic IEX API. GET market data only."""
 from datetime import datetime, timedelta, timezone
 import json
 from math import isfinite
-from urllib.error import HTTPError
+import os
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 NY = ZoneInfo("America/New_York")
 ASSETS = {"SPY": "ETF", "QQQ": "ETF", "IWM": "ETF", "XLF": "ETF",
           "AAPL": "EQUITY", "MSFT": "EQUITY"}
-HOSTS = ("query1.finance.yahoo.com", "query2.finance.yahoo.com")
+SOURCE = "Alpaca Market Data Basic · IEX · ajustements all"
+ENDPOINT = "https://data.alpaca.markets/v2/stocks/bars"
 
 
 def sessions(now):
@@ -24,63 +25,59 @@ def sessions(now):
             if cal.session_close(s).to_pydatetime() + timedelta(minutes=30) <= now]
 
 
-def normalize(symbol, data, expected):
-    result = data["chart"]["result"]
-    if data["chart"]["error"] or len(result) != 1:
-        raise ValueError(f"{symbol}: invalid chart response")
-    item = result[0]
-    meta = item["meta"]
-    if (meta["symbol"] != symbol or meta["currency"] != "USD"
-            or meta["exchangeTimezoneName"] != "America/New_York"
-            or meta["instrumentType"] != ASSETS[symbol]):
-        raise ValueError(f"{symbol}: unexpected quote metadata")
-    ticks = item["timestamp"]
-    quote = item["indicators"]["quote"][0]
-    adj = item["indicators"]["adjclose"][0]["adjclose"]
-    if not (len(ticks) == len(quote["open"]) == len(quote["close"]) == len(adj)):
-        raise ValueError(f"{symbol}: incomplete adjusted quote")
+def normalize(data, expected, out):
+    if not isinstance(data.get("bars"), dict) or set(data["bars"]) - set(ASSETS):
+        raise ValueError("Unexpected adjusted bars response")
     dates = set(expected)
-    out = {}
-    for ts, op, cl, adjusted in zip(ticks, quote["open"], quote["close"], adj):
-        day = datetime.fromtimestamp(ts, timezone.utc).astimezone(NY).date().isoformat()
-        if day not in dates:
-            continue
-        if day in out or not all(type(v) in (float, int) and isfinite(v) and v > 0
-                                 for v in (op, cl, adjusted)):
-            raise ValueError(f"{symbol}: missing, duplicate or invalid adjusted quote for {day}")
-        # Dividend/split adjustment scales a whole session by one factor.
-        # This is a total-return index, not an actual executable quote.
-        out[day] = (op * adjusted / cl, adjusted)
-    return out
+    for symbol, rows in data["bars"].items():
+        for row in rows:
+            ts = datetime.fromisoformat(row["t"].replace("Z", "+00:00"))
+            if ts.utcoffset() is None:
+                raise ValueError("Market bar missing explicit time zone")
+            day = ts.astimezone(NY).date().isoformat()
+            if day not in dates:
+                continue
+            op, cl = row["o"], row["c"]
+            if day in out[symbol] or not all(type(v) in (float, int) and isfinite(v) and v > 0
+                                            for v in (op, cl)):
+                raise ValueError(f"{symbol}: invalid adjusted quote for {day}")
+            out[symbol][day] = (op, cl)
 
 
-def _fetch(symbol, expected, hosts=HOSTS):
-    start = datetime.fromisoformat(expected[0]).replace(tzinfo=timezone.utc) - timedelta(days=1)
-    end = datetime.fromisoformat(expected[-1]).replace(tzinfo=timezone.utc) + timedelta(days=2)
-    for host in hosts:
-        url = (f"https://{host}/v8/finance/chart/{symbol}?interval=1d"
-               f"&period1={int(start.timestamp())}&period2={int(end.timestamp())}"
-               "&events=div%2Csplits&includeAdjustedClose=true")
-        try:
-            req = Request(url, headers={"User-Agent": "SeikoLab-PaperResearch/1.0", "Accept": "application/json"})
-            with urlopen(req, timeout=16) as res:
-                out = normalize(symbol, json.load(res), expected)
-            if set(out) == set(expected):
-                return out
-        except HTTPError as exc:
-            if exc.code in (401, 403, 429):
-                raise PermissionError(f"{symbol}: provider denied or rate-limited the request") from exc
-        except (OSError, ValueError, KeyError, TypeError, IndexError):
-            pass
-    raise ValueError(f"{symbol}: adjusted feed unavailable, missing session or wrong currency")
+def _fetch(expected):
+    key, secret = os.getenv("APCA_API_KEY_ID"), os.getenv("APCA_API_SECRET_KEY")
+    if not key or not secret:
+        raise PermissionError("Data key missing")
+    start = datetime.fromisoformat(expected[0]).replace(tzinfo=NY)
+    end = datetime.fromisoformat(expected[-1]).replace(tzinfo=NY) + timedelta(days=1)
+    query = {"symbols": ",".join(ASSETS), "timeframe": "1Day", "adjustment": "all",
+             "feed": "iex", "currency": "USD", "start": start.isoformat(), "end": end.isoformat(),
+             "limit": 10000}
+    out = {asset: {} for asset in ASSETS}
+    seen = set()
+    for _ in range(4):
+        req = Request(ENDPOINT + "?" + urlencode(query), headers={
+            "APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret, "Accept": "application/json",
+            "User-Agent": "SeikoLab-PaperResearch/1.0"})
+        # No retries through another host, proxy or feed after denied access.
+        with urlopen(req, timeout=20) as res:
+            data = json.load(res)
+        normalize(data, expected, out)
+        token = data.get("next_page_token")
+        if not token:
+            return out
+        if not isinstance(token, str) or token in seen:
+            raise ValueError("Invalid market pagination")
+        seen.add(token)
+        query["page_token"] = token
+    raise ValueError("Incomplete market pagination")
 
 
 def collect(now, *, calendar=sessions, fetch=_fetch):
     closed = calendar(now)[-500:]
     if len(closed) != 500:
         raise ValueError("Insufficient synchronized core sessions")
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        bars = dict(zip(ASSETS, pool.map(lambda s: fetch(s, closed), ASSETS)))
-    if any(set(data) != set(closed) for data in bars.values()):
+    bars = fetch(closed)
+    if set(bars) != set(ASSETS) or any(set(data) != set(closed) for data in bars.values()):
         raise ValueError("Incomplete synchronized quotes")
     return closed, bars

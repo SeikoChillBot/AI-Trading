@@ -1,4 +1,5 @@
 import json
+from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,7 +8,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 from seiko_equities.data import ASSETS, _fetch, normalize, sessions
-from seiko_equities.engine import _buy_budget, _fee, advance, roster, vacant
+from seiko_equities.engine import _buy_budget, _fee, advance, qualifies, roster, vacant
 from seiko_equities.publish import PUBLIC, STATE, advance_state, execute
 
 
@@ -30,25 +31,55 @@ class EquitiesTest(unittest.TestCase):
         self.assertEqual(sessions(before + timedelta(minutes=1))[-1], day)
         self.assertEqual(sessions(before + timedelta(days=2))[-1], day)
 
-    def test_adjusted_prices_require_valid_usd_adjclose(self):
+    def test_adjusted_bars_normalize_or_fail_closed(self):
         day = "2026-12-11"
-        timestamp = int(clock(day).replace(hour=15).timestamp())
-        meta = {"symbol": "SPY", "currency": "USD", "exchangeTimezoneName": "America/New_York",
-                "instrumentType": "ETF"}
-        item = {"meta": meta, "timestamp": [timestamp], "indicators": {
-            "quote": [{"open": [100], "close": [110]}], "adjclose": [{"adjclose": [55]}]}}
-        data = {"chart": {"result": [item], "error": None}}
-        self.assertEqual(normalize("SPY", data, [day]), {day: (50.0, 55)})
-        item["indicators"]["adjclose"][0]["adjclose"][0] = None
+        row = {"t": "2026-12-11T05:00:00Z", "o": 50.0, "c": 55.0}
+        data = {"bars": {"SPY": [row]}}
+        out = {asset: {} for asset in ASSETS}
+        normalize(data, [day], out)
+        self.assertEqual(out["SPY"], {day: (50.0, 55)})
+        row["c"] = None
         with self.assertRaises(ValueError):
-            normalize("SPY", data, [day])
+            normalize(data, [day], {asset: {} for asset in ASSETS})
 
-    def test_access_denial_does_not_try_another_host(self):
+    def test_access_denial_stops_without_an_alternate_host_or_feed(self):
         exc = HTTPError("https://unused.invalid", 429, "rate limited", {}, None)
-        with patch("seiko_equities.data.urlopen", side_effect=exc) as req:
-            with self.assertRaises(PermissionError):
-                _fetch("SPY", ["2026-12-11"])
+        with patch.dict("os.environ", {"APCA_API_KEY_ID": "fixture",
+                                       "APCA_API_SECRET_KEY": "fixture"}), patch(
+                                           "seiko_equities.data.urlopen", side_effect=exc) as req:
+            with self.assertRaises(HTTPError):
+                _fetch(["2026-12-11"])
         self.assertEqual(req.call_count, 1)
+        request = req.call_args.args[0]
+        self.assertTrue(request.full_url.startswith("https://data.alpaca.markets/v2/stocks/bars?"))
+        self.assertIn("adjustment=all", request.full_url)
+        self.assertIn("feed=iex", request.full_url)
+        self.assertEqual(request.get_method(), "GET")
+
+    def test_rebase_tolerated_but_adjusted_return_revision_preserves_whole_book(self):
+        days, bars = fixture()
+        known = days[:-1]
+        state = advance_state(None, known, bars, clock(known[-1]))
+        rebased = {a: {d: (op * .8, cl * .8) for d,(op,cl) in series.items()}
+                   for a,series in bars.items()}
+        op, cl = rebased["SPY"][known[-5]]
+        rebased["SPY"][known[-5]] = (op*1.000001, cl)
+        continued = advance_state(state, days, rebased, clock(days[-1]))
+        self.assertTrue(continued["robots"][0]["history"])
+        revised = deepcopy(rebased)
+        revised["SPY"][known[-5]] = (op*1.002, cl)
+        old = deepcopy(state)
+        with self.assertRaisesRegex(ValueError, "overlapping returns revised"):
+            advance_state(state, days, revised, clock(days[-1]))
+        self.assertEqual(state, old)
+
+    def test_stress_drawdown_and_stop_block_qualification(self):
+        summary = {"closed_trades": 14, "net_pct": 5, "hold_pct": 1, "stress_pct": 4,
+                   "drawdown_pct": 5, "stress_drawdown_pct": 11, "stopped": False,
+                   "stress_stopped": False, "profit_factor": 2.0, "losses": 2, "wins": 12}
+        self.assertFalse(qualifies(summary, [{}]*120, []))
+        self.assertFalse(qualifies({**summary, "stress_drawdown_pct": 5, "stress_stopped": True},
+                                  [{}]*120, []))
 
     def test_buy_spread_floor_and_stress_never_exceed_cash(self):
         for budget in (21.0, 25.0, 280.0, 1000.0):

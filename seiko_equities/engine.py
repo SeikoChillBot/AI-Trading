@@ -131,6 +131,8 @@ def metrics(books):
     net = lambda k: round(100 * (books[k].get("net", CAPITAL) / CAPITAL - 1), 8)
     return {"net_pct": net("strategy"), "stress_pct": net("stress"), "hold_pct": net("hold"),
             "cash_pct": 0.0, "drawdown_pct": round(100 * b["dd"], 8),
+            "stress_drawdown_pct": round(100 * books["stress"]["dd"], 8),
+            "stress_stopped": books["stress"]["stopped"],
             "closed_trades": b["roundtrips"], "orders": b["orders"], "fees_usd": round(b["fees"], 4),
             "profit_factor": b["gain"] / b["loss"] if b["loss"] else None,
             "wins": b["wins"], "losses": b["losses"], "stopped": b["stopped"],
@@ -166,11 +168,13 @@ def historical(spec, days, quotes):
     cuts = [first + (hold - first) * n // 4 for n in range(5)]
     folds = [score_window(spec, points, a, b) for a, b in zip(cuts, cuts[1:])]
     h = score_window(spec, points, hold, end)
-    ok = (all(m["stress_pct"] > 0 and m["drawdown_pct"] <= 10 for m in folds)
+    ok = (all(m["stress_pct"] > 0 and max(m["drawdown_pct"], m["stress_drawdown_pct"]) <= 10
+                  and not m["stopped"] and not m["stress_stopped"] for m in folds)
           and sum(m["net_pct"] > m["hold_pct"] for m in folds) >= 3
           and sum(m["closed_trades"] for m in folds) >= 5
           and h["net_pct"] > max(0, h["hold_pct"]) and h["stress_pct"] > 0
-          and h["closed_trades"] >= 3 and h["drawdown_pct"] <= 10 and not h["stopped"])
+          and h["closed_trades"] >= 3 and max(h["drawdown_pct"], h["stress_drawdown_pct"]) <= 10
+          and not h["stopped"] and not h["stress_stopped"])
     return {"passed": ok, "folds": folds, "holdout": h,
             "holdout_start": days[hold], "historical_end": days[-1]}
 
@@ -178,7 +182,8 @@ def historical(spec, days, quotes):
 def qualifies(m, history, gaps):
     if (gaps or len(history) < MIN_DAYS or m["closed_trades"] < MIN_TRADES
             or m["net_pct"] < 2 or m["net_pct"] <= max(0, m["hold_pct"])
-            or m["stress_pct"] <= 0 or m["drawdown_pct"] > 10 or m["stopped"]
+            or m["stress_pct"] <= 0 or max(m["drawdown_pct"], m["stress_drawdown_pct"]) > 10
+            or m["stopped"] or m["stress_stopped"]
             or not (m["profit_factor"] is not None and m["profit_factor"] > 1.5
                     or m["losses"] == 0 and m["wins"] >= MIN_TRADES)):
         return False

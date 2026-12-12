@@ -17,7 +17,7 @@ function values(card, m) {
   const dl=add(card,"dl","");
   for (const [k,v] of [["Net",pct(m.net_pct)],["Hold du même actif",pct(m.hold_pct)],
     ["Cash",pct(m.cash_pct)],["Net frais doublés",pct(m.stress_pct)],
-    ["Repli maximal",pct(m.drawdown_pct)],["Allers-retours clos",m.closed_trades ?? "—"]]) {
+    ["Repli maximal",pct(m.drawdown_pct)],["Repli frais doublés",pct(m.stress_drawdown_pct)],["Allers-retours clos",m.closed_trades ?? "—"]]) {
     add(dl,"dt",k);add(dl,"dd",String(v));
   }
 }
@@ -29,7 +29,7 @@ async function run() {
     const report=await response.json();
     if (report.paper_only!==true || report.real_orders!==false || !Array.isArray(report.robots))
       throw new Error("rapport non reconnu");
-    line.textContent=(report.status==="published"?"Collecte vérifiée":"Collecte indisponible")
+    line.textContent=(report.status==="published"?"Collecte vérifiée":report.status==="source_not_configured"?"Flux autorisé non configuré":"Collecte indisponible")
       +(report.last_session?" · dernière séance conservée : "+report.last_session:" · aucune séance publiée")
       +" · "+report.robots.length+" robot(s) fictif(s).";
     if(report.gaps?.length) line.textContent+=" Séances manquées : "+report.gaps.join(", ")+".";

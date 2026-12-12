@@ -5,7 +5,8 @@ import os
 from pathlib import Path
 import tempfile
 
-from seiko_equities.data import ASSETS, NY, collect, sessions
+from seiko_equities.data import ASSETS, NY, SOURCE, collect, sessions
+from seiko_equities.integrity import record, verify
 from seiko_equities.engine import (CAPITAL, COST_FLOOR, COST_RATE, MIN_TICKET, POLICY, STREAK,
     advance, historical, metrics, qualifies, roster, vacant)
 
@@ -33,9 +34,12 @@ def advance_state(previous, days, quotes, now):
     current = days[-1]
     wall = now.astimezone(NY).date().isoformat()
     specs = roster()
+    if previous is not None:
+        verify(previous["integrity"], days, quotes)
+    guard = record(days, quotes)
     if previous is None:
         return {"schema": 1, "policy": POLICY, "paper_only": True, "real_orders": False,
-                "first_frozen_on": wall, "last_session": current, "gaps": [], "robots": [
+                "first_frozen_on": wall, "last_session": current, "gaps": [], "integrity": guard, "robots": [
                     {"spec": s, "historical": historical(s, days, quotes[s["asset"]]),
                      "status": "observing", "streak": 0, "books": vacant(), "history": []}
                     for s in specs]}
@@ -49,7 +53,7 @@ def advance_state(previous, days, quotes, now):
         return previous
     pending = [d for d in days if prior < d <= current and d > previous["first_frozen_on"]]
     if not pending:
-        return {**previous, "last_session": current}
+        return {**previous, "last_session": current, "integrity": guard}
     # A missed scheduled session is not retrospectively traded. Freeze
     # prospective validation and stop simulating new fills for this cohort.
     missed = pending[:-1]
@@ -69,7 +73,7 @@ def advance_state(previous, days, quotes, now):
         streak = r["streak"] + 1 if r["historical"]["passed"] and qualifies(result, history, gaps) else 0
         status = "paper_validated" if streak >= STREAK else "provisional" if streak else "observing"
         robots.append({**r, "books": books, "history": history, "streak": streak, "status": status})
-    return {**previous, "last_session": current, "gaps": gaps, "robots": robots}
+    return {**previous, "last_session": current, "gaps": gaps, "robots": robots, "integrity": guard}
 
 
 def report(state, now, status="published"):
@@ -78,7 +82,7 @@ def report(state, now, status="published"):
             "currency": "USD", "built_at": now.isoformat(), "status": status,
             "robots": [{k: v for k, v in r.items() if k != "books"} for r in state["robots"]],
             "last_session": state["last_session"], "first_frozen_on": state["first_frozen_on"],
-            "gaps": state["gaps"], "capital_per_robot_usd": CAPITAL, "source": "Yahoo Finance – Yahoo adjusted close",
+            "gaps": state["gaps"], "capital_per_robot_usd": CAPITAL, "source": SOURCE,
             "calendar": "XNYS – séances régulières US", "assumptions": {
                 "fractional_notional_only": True, "per_order_min_usd": COST_FLOOR,
                 "per_order_rate_pct": COST_RATE * 100, "minimum_ticket_usd": MIN_TICKET,
@@ -111,5 +115,16 @@ def execute(root=ROOT, now=None, *, get=collect, get_sessions=sessions):
     return True
 
 
+def main():
+    allowed = os.getenv("SEIKO_EQUITIES_PUBLIC_RESULTS") == "1"
+    if not allowed or not os.getenv("APCA_API_KEY_ID") or not os.getenv("APCA_API_SECRET_KEY"):
+        status = _read(ROOT / PUBLIC) or {}
+        if status.get("status") != "source_not_configured":
+            _write(ROOT / PUBLIC, report(None, datetime.now(timezone.utc), "source_not_configured"))
+        print("Bourse: no authorized public analytics source configured; no feed called")
+        return 0
+    return 0 if execute() else 1
+
+
 if __name__ == "__main__":
-    raise SystemExit(0 if execute() else 1)
+    raise SystemExit(main())
