@@ -50280,32 +50280,29 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-12T20:32:36.062053+00:00",
+    "generated_at": "2026-12-12T20:39:30.693596+00:00",
     "provider": "gemini",
-    "state": "gemini_hypotheses_available",
+    "state": "local_fallback",
     "availability_reason": null,
     "model_called_at": "2026-12-12T20:32:32.986410+00:00",
-    "used_cache": false,
+    "used_cache": true,
     "hypotheses": [
       {
-        "id": "hyp-2bec2a6c1f2ceff0584b",
-        "source": "gemini_structured",
+        "id": "hyp-29dbc00ca8f6c989af9c",
+        "source": "local_fallback",
         "spec": {
-          "family": "rsi_reversal",
+          "family": "trend",
           "assets": [
-            "SOL"
+            "ETH"
           ],
-          "lookback": 10,
-          "threshold": 0.02,
-          "rebalance_days": 1,
+          "lookback": 40,
+          "threshold": 0.01,
+          "rebalance_days": 7,
           "max_allocation": 0.5,
-          "max_hold_days": 1,
-          "confirmations": [
-            "rsi_oversold"
-          ]
+          "max_hold_days": 21
         },
-        "rationale": "Identifier des rebonds techniques de court terme sur Solana en cas de survente marquée, tout en minimisant la durée de détention pour réduire le risque de tendance baissière prolongée.",
-        "goal": null,
+        "rationale": "Tester si une fréquence de revue plus faible conserve le résultat après frais doublés.",
+        "goal": "cost_resilience",
         "parent_ids": [],
         "test": {
           "controls": [
@@ -50318,13 +50315,8 @@
           "do_not_promote": true
         },
         "provenance": {
-          "provider": "gemini",
-          "provider_source": "gemini_generate_content",
-          "model_called_at": "2026-12-12T20:32:32.986410+00:00",
-          "report_generated_at": "2026-12-12T20:32:32.986410+00:00",
-          "used_cache": false,
-          "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
-          "kind": "strategy_design"
+          "provider": null,
+          "used_cache": false
         },
         "status": "proposed_not_tested",
         "paper_only": true,
@@ -51234,18 +51226,23 @@
         "kind": "strategy_design",
         "index": 0,
         "reason": "already_seen"
+      },
+      {
+        "kind": "strategy_design",
+        "index": 1,
+        "reason": "already_seen"
       }
     ]
   },
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-12T20:32:36.395683+00:00",
+    "collected_at": "2026-12-12T20:39:30.841108+00:00",
     "last_bar": "2026-12-11",
     "workflow": {
-      "run_id": "49022826701",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/49022826701",
-      "event": "workflow_dispatch",
+      "run_id": "49023511633",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/49023511633",
+      "event": "push",
       "state": "publication préparée"
     },
     "alpha": {
@@ -51254,7 +51251,7 @@
     },
     "error": null
   },
-  "generated_at": "2026-12-12T20:32:36.062053+00:00",
+  "generated_at": "2026-12-12T20:39:30.693596+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",
