@@ -122,7 +122,7 @@ def health(root, bars=None, error=None):
 
 def build(root, *, bars=None, now=None):
     from seiko_v3.lifecycle import cycle, load_state, save_state, public_report
-    from seiko_v3.science import research_cycle
+    from seiko_v3.science import proposal_memory, research_cycle
     now = now or utcnow()
     archive = freeze_archive(root)
     path = root / STORE / 'roster.json'
@@ -132,7 +132,7 @@ def build(root, *, bars=None, now=None):
         raise ValueError('no market evidence')
     proposals = read(root / 'reports/ai_research_proposals.json', {})
     status = read(root / 'reports/ai_research_status.json', {})
-    previous_ids = (previous or {}).get('consumed_hypotheses', [])
+    previous_ids = proposal_memory(previous or {})
     # Research proposals act only as bounded data. The roster independently tests them.
     science = research_cycle(proposals, status, (previous or {}).get('robots', []), now=now, previous_ids=previous_ids)
     state = cycle(root, bars, state=previous, research=science, launched_on=now.date().isoformat())
