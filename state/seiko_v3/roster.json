@@ -5,8 +5,8 @@
   "real_orders": false,
   "capital_real": 0,
   "paper_start_usd_per_robot": 1000,
-  "as_of": "2026-12-10",
-  "bars_prefix_sha256": "9ec40fe76226624b3675189e9c1819eb4e514a5638592ce865bdaaede13777c5",
+  "as_of": "2026-12-11",
+  "bars_prefix_sha256": "f917de209e1aa324ef35c606856f40780cd78ea78c61541d01890bcb560a31ba",
   "validation_attempts": 30,
   "robots": [
     {
@@ -49428,6 +49428,27 @@
       "source": "local_fallback",
       "parent_ids": [],
       "recorded_at": "2026-12-11"
+    },
+    {
+      "id": "hyp-25f6d1bb208120a9b87d",
+      "spec": {
+        "family": "mean_reversion",
+        "assets": [
+          "SOL"
+        ],
+        "lookback": 20,
+        "threshold": 0.02,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 3,
+        "confirmations": [
+          "active_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "source": "gemini_structured",
+      "parent_ids": [],
+      "recorded_at": "2026-12-12"
     }
   ],
   "consumed_hypotheses": [

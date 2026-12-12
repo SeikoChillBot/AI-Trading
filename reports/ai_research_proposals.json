@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T23:38:57.495060+00:00",
-  "research_date_utc": "2026-12-11",
-  "review_slot": "2026-12-11T18:00Z",
-  "model_last_called_at": "2026-12-11T19:56:29.688438+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-12T02:27:42.274904+00:00",
+  "research_date_utc": "2026-12-12",
+  "review_slot": "2026-12-12T00:00Z",
+  "model_last_called_at": "2026-12-12T02:27:42.274904+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-11T19:56:29.688438+00:00",
+  "last_attempt_at": "2026-12-12T02:27:42.274904+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des robots et historiques de la laboratoire Seiko au 11 décembre 2026. Les performances historiques des robots actifs montrent des pertes nettes substantielles sur BTC, ETH et SOL (ex. btc_momentum à -86.25 % et btc_rsi à -87.11 %), confirmant la difficulté chronique des stratégies de trading actif dans les régimes de forte volatilité baissière observés. Les tests historiques soulignent des échecs récurrents face aux critères de validation (notamment sur le nombre de transactions, le rendement moyen net et la résistance aux doubles frais). Les robots hold restent des témoins immuables, affichant des baisses concordantes mais évitant les surcoûts d'exécution fréquents. Aucune stratégie n'a prouvé de supériorité robuste future, et toute optimisation passée sur holdout ne garantit aucun profit prospectif.",
+  "summary": "Analyse du laboratoire Seiko : les robots de tendance, de momentum et de retour à la moyenne affichent des pertes historiques nettes importantes, souvent aggravées par les frais de transaction et une sélectivité insuffisante en régime de forte volatilité baissière. Les observations prospectives confirment une sensibilité aux coûts et des performances inférieures au placement en espèces ou aux témoins Hold, sans qu'aucune stratégie ne prouve de rentabilité future garantie. L'examen des challengers BTC, ETH et SOL met en évidence des drawdowns substantiels et une incapacité récurrente à surpasser durablement le Hold après doublement des frais. Les propositions d'ajustement et les pistes de recherche visent à encadrer rigoureusement ces hypothèses par des tests prospectifs falsifiables.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -106,24 +106,14 @@
   "desk_notes": [],
   "strategy_designs": [
     {
-      "asset": "BTCUSD",
-      "logic": "volatility_gate",
+      "asset": "SOLUSD",
+      "logic": "mean_reversion",
       "lookback_days": 20,
-      "threshold_pct": 1.0,
+      "threshold_pct": 2.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées lorsque la volatilité annualisée dépasse des seuils critiques, afin de limiter la fréquence des transactions perdantes en régime de forte instabilité baissière.",
+      "rationale": "Tester si un rebond suite à une survente en période de forte volatilité sur Solana permet de limiter le drawdown comparé au maintien d'une position Hold pure.",
       "confirmations": [
-        "quiet_volatility"
-      ]
-    },
-    {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 10,
-      "threshold_pct": 0.5,
-      "max_hold_days": 1,
-      "rationale": "Tester un signal de retournement court sur RSI survendu pour tenter de capturer des rebonds techniques de brève durée sur ETHUSD.",
-      "confirmations": [
+        "active_volatility",
         "rsi_oversold"
       ]
     }
