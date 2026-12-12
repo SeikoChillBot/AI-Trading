@@ -1,0 +1,58 @@
+name: V3 market observations
+on:
+  schedule:
+    - cron: '6,36 * * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'seiko_v3/market_flux.py'
+      - 'tests/test_v3_market_flux.py'
+      - 'docs/v3/flux*'
+      - '.github/workflows/v3-market-flux.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'seiko_v3/market_flux.py'
+      - 'tests/test_v3_market_flux.py'
+      - 'docs/v3/flux.html'
+      - 'docs/v3/flux.js'
+      - '.github/workflows/v3-market-flux.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m unittest discover -s tests -p test_v3_market_flux.py -v && node --check docs/v3/flux.js
+  collect:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: seiko-trading-lab-serialized
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Synchronize main inside publication lock
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
+          python -m unittest discover -s tests -p test_v3_market_flux.py -q
+          node --check docs/v3/flux.js
+      - name: Observe latest closed UTC interval
+        run: python -m seiko_v3.market_flux
+      - name: Save independent observation only
+        run: |
+          git add -- state/v3_flux docs/v3/flux-data.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "V3: record closed market observation"
+          git push origin HEAD:main
