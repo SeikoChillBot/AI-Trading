@@ -249,6 +249,14 @@ jobs:
         id: paper
         continue-on-error: true
         run: python -m seiko_v3.publish --publish
+      - name: Advance independent paper capital scenarios
+        if: steps.paper.outcome == 'success'
+        id: capital
+        continue-on-error: true
+        run: python -m seiko_v3.capital
+      - name: Warn if capital scenarios could not advance
+        if: steps.capital.outcome == 'failure'
+        run: echo "::warning::Capital scenarios could not advance. Previous observations are preserved; the V3 publication continues without backfill."
       - name: Switch dashboard only after successful V3 initialization
         if: steps.paper.outcome == 'success'
         run: python -m seiko_v3.publish --install-entry
