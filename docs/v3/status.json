@@ -49876,7 +49876,18 @@
       "closed_trades": 0,
       "filled_orders": 1,
       "drawdown_pct": 3.32753116,
-      "redundant_with": []
+      "redundant_with": [],
+      "profile": {
+        "family": "breakout",
+        "assets": [
+          "ETH"
+        ],
+        "lookback": 40,
+        "threshold": 0.01,
+        "rebalance_days": 3,
+        "max_allocation": 0.5,
+        "max_hold_days": 21
+      }
     },
     {
       "hypothesis_id": "hyp-c5a8287a294529a8b228",
@@ -49899,7 +49910,18 @@
       "closed_trades": 0,
       "filled_orders": 0,
       "drawdown_pct": 0.0,
-      "redundant_with": []
+      "redundant_with": [],
+      "profile": {
+        "family": "mean_reversion",
+        "assets": [
+          "SOL"
+        ],
+        "lookback": 30,
+        "threshold": 0.02,
+        "rebalance_days": 3,
+        "max_allocation": 0.5,
+        "max_hold_days": 21
+      }
     },
     {
       "hypothesis_id": "hyp-4df9261dce1aafb381bc",
@@ -49922,7 +49944,18 @@
       "closed_trades": 1,
       "filled_orders": 2,
       "drawdown_pct": 11.26836171,
-      "redundant_with": []
+      "redundant_with": [],
+      "profile": {
+        "family": "momentum",
+        "assets": [
+          "SOL"
+        ],
+        "lookback": 55,
+        "threshold": 0.01,
+        "rebalance_days": 14,
+        "max_allocation": 0.35,
+        "max_hold_days": 35
+      }
     },
     {
       "hypothesis_id": "hyp-f95eed3956f82bf63006",
@@ -49945,7 +49978,18 @@
       "closed_trades": 3,
       "filled_orders": 6,
       "drawdown_pct": 4.19361841,
-      "redundant_with": []
+      "redundant_with": [],
+      "profile": {
+        "family": "trend",
+        "assets": [
+          "BTC"
+        ],
+        "lookback": 30,
+        "threshold": 0.005,
+        "rebalance_days": 7,
+        "max_allocation": 0.5,
+        "max_hold_days": 21
+      }
     },
     {
       "hypothesis_id": "hyp-29dbc00ca8f6c989af9c",
@@ -49968,7 +50012,18 @@
       "closed_trades": 2,
       "filled_orders": 5,
       "drawdown_pct": 2.00712057,
-      "redundant_with": []
+      "redundant_with": [],
+      "profile": {
+        "family": "trend",
+        "assets": [
+          "ETH"
+        ],
+        "lookback": 40,
+        "threshold": 0.01,
+        "rebalance_days": 7,
+        "max_allocation": 0.5,
+        "max_hold_days": 21
+      }
     },
     {
       "hypothesis_id": "hyp-25f6d1bb208120a9b87d",
@@ -49991,7 +50046,22 @@
       "closed_trades": 0,
       "filled_orders": 1,
       "drawdown_pct": 0.0,
-      "redundant_with": []
+      "redundant_with": [],
+      "profile": {
+        "family": "mean_reversion",
+        "assets": [
+          "SOL"
+        ],
+        "lookback": 20,
+        "threshold": 0.02,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 3,
+        "confirmations": [
+          "active_volatility",
+          "rsi_oversold"
+        ]
+      }
     },
     {
       "hypothesis_id": "hyp-977e5fc4d72ba8979ca0",
@@ -50022,14 +50092,62 @@
           "identical_path": false,
           "redundant": true
         }
-      ]
+      ],
+      "profile": {
+        "family": "rsi_reversal",
+        "assets": [
+          "ETH"
+        ],
+        "lookback": 10,
+        "threshold": 0.01,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 1,
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      }
+    },
+    {
+      "hypothesis_id": "hyp-71142354c9ba25def46f",
+      "source": "local_fallback",
+      "family": "trend",
+      "assets": [
+        "SOL"
+      ],
+      "recorded_at": "2026-12-12",
+      "evaluated_on": "2026-12-12",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -10.38595913,
+      "double_fee_net_pct": -10.30415013,
+      "hold_net_pct": 9.18461651,
+      "cash_net_pct": 0.0,
+      "closed_trades": 2,
+      "filled_orders": 4,
+      "drawdown_pct": 10.39737313,
+      "redundant_with": [],
+      "profile": {
+        "family": "trend",
+        "assets": [
+          "SOL"
+        ],
+        "lookback": 60,
+        "threshold": 0.02,
+        "rebalance_days": 7,
+        "max_allocation": 0.5,
+        "max_hold_days": 21
+      }
     }
   ],
   "research_queue_counts": {
-    "recorded": 10,
+    "recorded": 11,
     "launched": 3,
-    "pending": 7,
-    "evaluated": 7
+    "pending": 8,
+    "evaluated": 8
   },
   "counts": {
     "observing": 30,
@@ -50050,32 +50168,29 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-12T06:57:24.190190+00:00",
+    "generated_at": "2026-12-12T07:07:02.934001+00:00",
     "provider": "gemini",
-    "state": "gemini_hypotheses_available",
+    "state": "local_fallback",
     "availability_reason": null,
     "model_called_at": "2026-12-12T06:57:21.497738+00:00",
-    "used_cache": false,
+    "used_cache": true,
     "hypotheses": [
       {
-        "id": "hyp-977e5fc4d72ba8979ca0",
-        "source": "gemini_structured",
+        "id": "hyp-29dbc00ca8f6c989af9c",
+        "source": "local_fallback",
         "spec": {
-          "family": "rsi_reversal",
+          "family": "trend",
           "assets": [
             "ETH"
           ],
-          "lookback": 10,
+          "lookback": 40,
           "threshold": 0.01,
-          "rebalance_days": 1,
+          "rebalance_days": 7,
           "max_allocation": 0.5,
-          "max_hold_days": 1,
-          "confirmations": [
-            "rsi_oversold"
-          ]
+          "max_hold_days": 21
         },
-        "rationale": "Tester un retour à la moyenne à court terme sur ETHUSD basé sur un RSI survendu pour tenter de capturer des rebonds journaliers.",
-        "goal": null,
+        "rationale": "Tester si une fréquence de revue plus faible conserve le résultat après frais doublés.",
+        "goal": "cost_resilience",
         "parent_ids": [],
         "test": {
           "controls": [
@@ -50088,13 +50203,45 @@
           "do_not_promote": true
         },
         "provenance": {
-          "provider": "gemini",
-          "provider_source": "gemini_generate_content",
-          "model_called_at": "2026-12-12T06:57:21.497738+00:00",
-          "report_generated_at": "2026-12-12T06:57:21.497738+00:00",
-          "used_cache": false,
-          "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
-          "kind": "strategy_design"
+          "provider": null,
+          "used_cache": false
+        },
+        "status": "proposed_not_tested",
+        "paper_only": true,
+        "real_orders": false
+      },
+      {
+        "id": "hyp-71142354c9ba25def46f",
+        "source": "local_fallback",
+        "spec": {
+          "family": "trend",
+          "assets": [
+            "SOL"
+          ],
+          "lookback": 60,
+          "threshold": 0.02,
+          "rebalance_days": 7,
+          "max_allocation": 0.5,
+          "max_hold_days": 21
+        },
+        "rationale": "Tester si une fréquence de revue plus faible conserve le résultat après frais doublés.",
+        "goal": "cost_resilience",
+        "parent_ids": [
+          "v3-09b340bf9713ed6a5f53"
+        ],
+        "test": {
+          "controls": [
+            "hold",
+            "cash"
+          ],
+          "cost_multiplier_stress": 2,
+          "historical_window": "chronological_holdout_not_proof",
+          "forward_window": "freeze_before_new_closed_observations",
+          "do_not_promote": true
+        },
+        "provenance": {
+          "provider": null,
+          "used_cache": false
         },
         "status": "proposed_not_tested",
         "paper_only": true,
@@ -51004,18 +51151,23 @@
         "kind": "strategy_design",
         "index": 0,
         "reason": "already_seen"
+      },
+      {
+        "kind": "strategy_design",
+        "index": 1,
+        "reason": "already_seen"
       }
     ]
   },
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-12T06:57:24.640471+00:00",
+    "collected_at": "2026-12-12T07:07:03.270230+00:00",
     "last_bar": "2026-12-11",
     "workflow": {
-      "run_id": "48944281430",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/48944281430",
-      "event": "workflow_dispatch",
+      "run_id": "48945165086",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/48945165086",
+      "event": "push",
       "state": "publication préparée"
     },
     "alpha": {
@@ -51024,7 +51176,7 @@
     },
     "error": null
   },
-  "generated_at": "2026-12-12T06:57:24.190190+00:00",
+  "generated_at": "2026-12-12T07:07:02.934001+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",
