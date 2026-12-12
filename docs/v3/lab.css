@@ -113,3 +113,6 @@ body{background:radial-gradient(ellipse at 30% 0%,#152822 0,var(--bg) 42%)}
 #cohorts .action-link{display:inline-block;margin-top:.7rem}
 #pistes .scroll-table{margin-top:.35rem}
 #pistes td:last-child small{white-space:normal;min-width:9rem}
+
+.lab-sections{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1rem}
+@media (max-width:640px){.lab-sections{grid-template-columns:minmax(0,1fr)}}
