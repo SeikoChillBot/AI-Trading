@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from seiko_v3.science import feedback_context, research_cycle
+from seiko_v3.science import feedback_context, proposal_memory, research_cycle
 
 
 NOW = datetime(2026, 12, 11, 20, tzinfo=timezone.utc)
@@ -35,6 +35,22 @@ def sample_robot():
             "stress": {"net_pct": -1},
             "excess_vs_hold_pct_points": 1, "excess_vs_cash_pct_points": 2,
         }},
+    }
+
+
+def bench_row():
+    return {
+        "hypothesis_id": "id-not-in-feedback", "family": "rsi_reversal",
+        "source": "gemini_structured", "assets": ["ETH"],
+        "classification": "training_diagnostic_only", "days": 120,
+        "evaluated_on": "2026-12-12", "first_day": "2026-05-15", "last_day": "2026-09-11",
+        "net_pct": -7.27447599, "double_fee_net_pct": -10.51493567,
+        "hold_net_pct": 8.25317867, "cash_net_pct": 0, "drawdown_pct": 7.62400401,
+        "closed_trades": 16, "filled_orders": 32, "rationale": "private-data-never-send",
+        "profile": {"family": "rsi_reversal", "assets": ["ETH"], "lookback": 10,
+                    "max_hold_days": 1, "confirmations": ["rsi_oversold"]},
+        "redundant_with": [{"robot_id": "id-not-in-feedback", "overlap_days": 120,
+                            "correlation": .99792112, "identical_path": False, "redundant": True}],
     }
 
 
@@ -139,6 +155,52 @@ class ScienceTests(unittest.TestCase):
             self.assertFalse(l["double_fee_evidence_available"])
             self.assertNotIn("do-not-forward-raw-text",json.dumps(l))
 
+    def test_training_feedback_bounds_and_keeps_scope(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "status.json"
+            row = bench_row()
+            path.write_text(json.dumps({"paper_only": True, "real_orders": False,
+                "research_bench": [row] * 100 + [
+                    {**row, "days": True}, {**row, "net_pct": float("inf")},
+                    {**row, "family": "private-data-never-send"},
+                    {**row, "classification": "paper_qualified"}]}))
+            value = feedback_context(path)["training_bench"]
+            self.assertEqual(value["scope"], "training_diagnostic_only")
+            self.assertTrue(value["not_validation_or_promotion"])
+            self.assertEqual(value["cases"], 60)
+            self.assertEqual(len(value["observations"]), 8)
+            example = value["observations"][0]
+            self.assertIn("redundant_path", example["tags"])
+            self.assertIn("net_loss", example["tags"])
+            self.assertEqual(example["profile"]["lookback"], 10)
+            self.assertEqual(example["strongest_redundancy"]["correlation"], .997921)
+            self.assertNotIn("private-data-never-send", json.dumps(value))
+            self.assertNotIn("id-not-in-feedback", json.dumps(value))
+
+    def test_previous_publication_can_supply_current_matching_profile(self):
+        row = bench_row()
+        profile = row.pop("profile")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "status.json"
+            path.write_text(json.dumps({"paper_only": True, "real_orders": False,
+                "research_bench": [row], "science": {"hypotheses": [
+                    {"id": row["hypothesis_id"], "spec": profile, "rationale": "not exported"}]}}))
+            example = feedback_context(path)["training_bench"]["observations"][0]
+            self.assertEqual(example["profile"]["max_hold_days"], 1)
+            self.assertNotIn("not exported", json.dumps(example))
+
+    def test_exact_failed_or_redundant_profile_not_reproposed(self):
+        p, s = reports(DESIGN)
+        first = research_cycle(p, s, now=NOW)
+        hid = first["hypotheses"][0]["id"]
+        poor = {**bench_row(), "hypothesis_id": hid}
+        state = {"research_bench": [poor]}
+        second = research_cycle(p, s, now=NOW, previous_ids=proposal_memory(state))
+        self.assertEqual(second["rejections"][0]["reason"], "already_seen")
+        self.assertEqual(proposal_memory({"research_bench": [{**poor, "net_pct": 5}]}), {hid})
+        self.assertNotIn(hid, proposal_memory({"research_bench": [
+            {**poor, "net_pct": 5, "redundant_with": []}]}))
+
     def test_feedback_included_in_existing_gemini_request_only(self):
         from research import ai_reflection
         reply = {"summary": "Analyse structurée, sans affirmation de gain.",
@@ -147,7 +209,7 @@ class ScienceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "status.json"
             path.write_text(json.dumps({"paper_only": True, "real_orders": False,
-                                        "robots": [sample_robot()]}), encoding="utf-8")
+                                        "robots": [sample_robot()], "research_bench": [bench_row()]}), encoding="utf-8")
             with patch.object(ai_reflection, "V3_REPORT", path), patch.object(
                     ai_reflection, "_gemini_post_with_503_backoff") as post:
                 post.return_value.json.return_value = {"candidates": [
@@ -157,6 +219,8 @@ class ScienceTests(unittest.TestCase):
                 payload = post.call_args.kwargs["json"]
                 prompt = payload["contents"][0]["parts"][0]["text"]
                 self.assertIn("seiko_v3_scientific_evidence", prompt)
+                self.assertIn("training_diagnostic_only", prompt)
+                self.assertIn("Ne répète pas", payload["systemInstruction"]["parts"][0]["text"])
                 self.assertNotIn("test-only-not-a-real-key", prompt)
 
 

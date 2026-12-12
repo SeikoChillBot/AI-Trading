@@ -502,6 +502,10 @@ def public_report(state):
         "pending": len(state["research_queue"]) - len(state["consumed_hypotheses"]),
     }
     show.setdefault("research_bench", [])
+    profiles = {item["id"]: item["spec"] for item in state["research_queue"]}
+    for row in show["research_bench"]:
+        if row["hypothesis_id"] in profiles:
+            row["profile"] = deepcopy(profiles[row["hypothesis_id"]])
     show["research_queue_counts"]["evaluated"] = len(show["research_bench"])
     show["counts"] = {status: sum(r["status"] == status for r in show["robots"])
                       for status in ("observing", "provisional", "paper_validated", "archived")}

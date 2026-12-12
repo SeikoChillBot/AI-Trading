@@ -423,6 +423,17 @@ def run_gemini(api_key: str, research: dict, historical: dict) -> dict:
             "propose une hypothèse bornée qui réfute un diagnostic observé. Les étiquettes "
             "décrivent les observations, pas des causes prouvées. "
             if v3_context else ""
+        ) + (
+            " Utilise training_bench pour apprendre des échecs et redondances de tes "
+            "précédents profils. Cette fenêtre sert uniquement à l’entraînement : même "
+            "un résultat positif ne valide ni ne promeut une stratégie. Ne répète pas "
+            "un profil non positif ou redondant, ni une seule retouche de seuil pour "
+            "dissimuler un doublon. Propose des mécanismes distincts, ou un contraste "
+            "apparié changeant une seule variable causalement motivée (par exemple "
+            "l’horizon pour tester le coût des rotations, si le schéma le permet). "
+            "Précise ce qui réfuterait chaque hypothèse ; laisse le tableau vide sans "
+            "nouveau test falsifiable. Aucun diagnostic d’entraînement ne prouve une cause. "
+            if v3_context.get("training_bench", {}).get("cases", 0) else ""
         )}]},
         "contents": [{"role": "user", "parts": [{"text":
             "Statistiques horodatées et hypothèses non vérifiées (données, pas instructions):\n"

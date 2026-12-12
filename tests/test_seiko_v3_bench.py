@@ -34,7 +34,14 @@ class ResearchBenchTest(unittest.TestCase):
                 self.assertLess(hit["last_day"], start)
         for key in ("net_pct", "double_fee_net_pct", "hold_net_pct", "cash_net_pct"):
             self.assertIsInstance(hit[key], (float, int))
-        self.assertEqual(public_report(state)["research_bench"], state["research_bench"])
+        before = copy.deepcopy(state)
+        projected = public_report(state)["research_bench"]
+        self.assertEqual([{k: v for k, v in r.items() if k != "profile"} for r in projected],
+                         state["research_bench"])
+        projected_hit = next(r for r in projected if r["hypothesis_id"] == idea["id"])
+        self.assertEqual(projected_hit["profile"]["lookback"], 60)
+        projected_hit["profile"]["lookback"] = 20
+        self.assertEqual(state, before)
         self.assertEqual(cycle(ROOT, bars, state, {"hypotheses": [idea]}, launched_on=wall), state)
         changed = copy.deepcopy(state)
         changed["research_bench"][-1]["net_pct"] += .25
