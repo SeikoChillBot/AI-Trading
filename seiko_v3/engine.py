@@ -297,7 +297,8 @@ class Position:
 
 def evaluate(spec: Mapping, bars: MarketData | Mapping, start: str | None = None,
              end: str | None = None, fee: float = DEFAULT_FEE,
-             initial: float = DEFAULT_INITIAL, keep_curve: bool = True) -> dict:
+             initial: float = DEFAULT_INITIAL, keep_curve: bool = True, *,
+             lot_model=None) -> dict:
     """Replay one immutable policy; all USD values are fictitious.
 
     Fees are a per-side fraction of notional. End-of-day equity includes an
@@ -305,6 +306,8 @@ def evaluate(spec: Mapping, bars: MarketData | Mapping, start: str | None = None
     Entry allocations adapt to prior-close regime; existing lots aren't churned
     to rebalance sizing. Drawdown kill switch liquidates at the next available
     daily open and may overshoot the limit on a gap. No borrowing or shorting.
+    An optional local lot model may constrain fills for isolated paper studies;
+    it is never supplied by a strategy, the roster or a validation gate.
     """
     s, data = validate_spec(spec), _market(bars)
     fee = _number(fee, 0, 0.15, "fee")
@@ -364,9 +367,16 @@ def evaluate(spec: Mapping, bars: MarketData | Mapping, start: str | None = None
 
         old_fees, old_orders = fees_paid, orders
         for a in sorted(set(positions) - desired):
-            p = positions.pop(a)
-            gross = p.units * data.opens[a][i]
-            charge = gross * fee
+            p = positions[a]
+            if lot_model is None:
+                gross = p.units * data.opens[a][i]
+                charge = gross * fee
+            else:
+                sale = lot_model.sell(a, p.units, data.opens[a][i], fee)
+                if sale is None:
+                    continue
+                gross, charge = sale
+            del positions[a]
             cash += gross - charge
             fees_paid += charge
             volume += gross
@@ -381,16 +391,28 @@ def evaluate(spec: Mapping, bars: MarketData | Mapping, start: str | None = None
             else:
                 allocation = min(s["max_allocation"], 1 / len(assets))
                 budget = min(cash, equity_open * allocation * RISK_MULTIPLIER[regime])
-            # Suppress dust (not an exchange minimum-order simulation).
-            if budget < initial * 0.001:
-                continue
-            gross = budget / (1 + fee)
+            if lot_model is None:
+                # Suppress dust (not an exchange minimum-order simulation).
+                if budget < initial * 0.001:
+                    continue
+                gross = budget / (1 + fee)
+                units = gross / data.opens[a][i]
+            else:
+                # No replacement while a sale is blocked; Hold enters only once.
+                if set(positions) - desired or (s["family"] == "hold" and i != start_i):
+                    continue
+                purchase = lot_model.buy(a, budget, data.opens[a][i], fee)
+                if purchase is None:
+                    continue
+                units, gross, budget = purchase
             cash -= budget
             fees_paid += budget - gross
             volume += gross
             orders += 1
-            positions[a] = Position(gross / data.opens[a][i], budget, i)
+            positions[a] = Position(units, budget, i)
 
+        if lot_model is not None:
+            lot_model.mark(positions, data.closes, i)
         equity = marked(i, data.closes)
         peak = max(peak, equity)
         max_drawdown = max(max_drawdown, 1 - equity / peak)
