@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from hashlib import sha256
 import json
 import math
@@ -284,6 +284,14 @@ def _fallback(findings, robots):
                           parents=parents, goal=goal)
 
 
+def proposal_memory(state):
+    """Suppress re-proposal of exact previously diagnosed poor/redundant profiles."""
+    ids = set(state.get("consumed_hypotheses", ()))
+    ids.update(row["hypothesis_id"] for row in state.get("research_bench", ())
+               if row["net_pct"] <= 0 or row["redundant_with"])
+    return ids
+
+
 def research_cycle(proposals, status, robots=(), *, now=None, previous_ids=()):
     """Compile safe, unvalidated ideas from the existing report or local fallback."""
     now = datetime.now(timezone.utc) if now is None else now
@@ -348,6 +356,80 @@ def research_cycle(proposals, status, robots=(), *, now=None, previous_ids=()):
     }
 
 
+def _bench_context(rows):
+    """Recent training diagnostics only; never export IDs or free-form strings."""
+    observations = []
+    for item in reversed(_array(rows)[-64:]):
+        row = _mapping(item)
+        if row.get("classification") != "training_diagnostic_only":
+            continue
+        family = _token(row.get("family"), (*FAMILIES.values(), "ensemble", "rotation", "momentum"))
+        source = _token(row.get("source"), ("gemini_structured", "local_fallback"))
+        assets = _array(row.get("assets"))
+        if (family is None or source is None or not 1 <= len(assets) <= 3
+                or any(not _token(asset, ASSETS.values()) for asset in assets)
+                or len(set(assets)) != len(assets)):
+            continue
+        try:
+            first, last, evaluated = (date.fromisoformat(row[k]) for k in (
+                "first_day", "last_day", "evaluated_on"))
+        except (KeyError, TypeError, ValueError):
+            continue
+        days = row.get("days")
+        if type(days) is not int or days != (last - first).days + 1 or not 30 <= days <= 120 or last >= evaluated:
+            continue
+        numbers = {k: _metric(row, k) for k in (
+            "net_pct", "double_fee_net_pct", "hold_net_pct", "cash_net_pct", "drawdown_pct")}
+        if any(value is None for value in numbers.values()):
+            continue
+        closed, fills = row.get("closed_trades"), row.get("filled_orders")
+        if not (type(closed) is int and type(fills) is int and 0 <= closed <= fills <= 10_000):
+            continue
+        matches = []
+        for match in _array(row.get("redundant_with"))[:32]:
+            match = _mapping(match)
+            overlap, corr = match.get("overlap_days"), _metric(match, "correlation")
+            identical = match.get("identical_path") is True
+            if (match.get("redundant") is True and type(overlap) is int and 30 <= overlap <= days
+                    and (identical or (corr is not None and .995 <= corr <= 1))):
+                matches.append({"overlap_days": overlap,
+                                "correlation": corr if corr is not None and -1 <= corr <= 1 else None,
+                                "identical_path": identical})
+        net, stress = numbers["net_pct"], numbers["double_fee_net_pct"]
+        tags = [label for rule, label in (
+            (net < 0, "net_loss"), (stress <= 0, "nonpositive_double_fee"),
+            (net > 0 >= stress, "positive_lost_at_double_fee"),
+            (net <= numbers["hold_net_pct"], "below_or_equal_hold"),
+            (net <= numbers["cash_net_pct"], "below_or_equal_cash"),
+            (fills == 0, "no_fills"), (fills > 0 and closed == 0, "no_round_trips"),
+            (bool(matches), "redundant_path"),
+        ) if rule]
+        profile = {}
+        try:
+            spec = validate_spec(row.get("profile"))
+        except ValueError:
+            pass
+        else:
+            if spec["family"] == family and spec["assets"] == sorted(assets):
+                profile = {k: spec[k] for k in (
+                    "lookback", "threshold", "max_hold_days", "rebalance_days", "max_allocation")}
+                profile["confirmations"] = spec.get("confirmations", [])
+        observations.append({"family": family, "assets": list(assets), "source": source,
+                             "first_day": first.isoformat(), "last_day": last.isoformat(),
+                             "days": days, "closed_trades": closed, "filled_orders": fills,
+                             "tags": tags, "profile": profile, **numbers,
+                             "stress_delta_pct_points": round(stress - net, 6),
+                             "strongest_redundancy": max(matches, default=None, key=lambda x: (
+                                 x["identical_path"], x["correlation"] or 0, x["overlap_days"]))})
+    # Prioritize the model's own recent work, retain up to two local comparison cases.
+    own = [r for r in observations if r["source"] == "gemini_structured"]
+    local = [r for r in observations if r["source"] == "local_fallback"]
+    return {"scope": "training_diagnostic_only", "not_validation_or_promotion": True,
+            "causal_claim": False, "cases": len(observations),
+            "diagnostic_counts": dict(sorted(Counter(tag for r in observations for tag in r["tags"]).items())),
+            "observations": own[:8 - min(len(local), 2)] + local[:max(2, 8 - len(own))]}
+
+
 def feedback_context(path):
     """Bounded numeric/enum V3 observations for the existing Gemini request."""
     try:
@@ -395,7 +477,8 @@ def feedback_context(path):
                 continue
             preserved.append({"asset": ASSETS[asset], "family": FAMILIES[logic],
                 **{k:_metric(row,k) for k in ("net_pct","hold_net_pct","excess_vs_hold_points","observed_days","closed_trades","max_drawdown_pct")}})
-    if not observations and not preserved:
+    bench = _bench_context(root.get("research_bench"))
+    if not observations and not preserved and not bench["cases"]:
         return {}
     # Rank by sample size for concise context, not by profitability.
     observations.sort(key=lambda row: (
@@ -404,6 +487,7 @@ def feedback_context(path):
         "paper_only": True, "causal_claim": False, "cases": len(observations),
         "diagnostic_counts": dict(sorted(counts.items())),
         "observations": observations[:8],
+        "training_bench": bench,
         "legacy_prospective_research": {
             "scope": "original_paper_protocol_not_v3_validated", "count": len(preserved),
             "positive_active": sum((x["net_pct"] or 0)>0 and (x["closed_trades"] or 0)>0 for x in preserved),
