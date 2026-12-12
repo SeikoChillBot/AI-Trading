@@ -50141,13 +50141,88 @@
         "max_allocation": 0.5,
         "max_hold_days": 21
       }
+    },
+    {
+      "hypothesis_id": "hyp-4df3c1b94bd5c3bfb727",
+      "source": "gemini_structured",
+      "family": "volatility_gate",
+      "assets": [
+        "BTC"
+      ],
+      "recorded_at": "2026-12-12",
+      "evaluated_on": "2026-12-12",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -0.28822328,
+      "double_fee_net_pct": -0.95216732,
+      "hold_net_pct": -6.45934766,
+      "cash_net_pct": 0.0,
+      "closed_trades": 1,
+      "filled_orders": 2,
+      "drawdown_pct": 0.32291597,
+      "redundant_with": [],
+      "profile": {
+        "family": "volatility_gate",
+        "assets": [
+          "BTC"
+        ],
+        "lookback": 20,
+        "threshold": 0.01,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 3,
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      }
+    },
+    {
+      "hypothesis_id": "hyp-0f45f32638d18957f1fa",
+      "source": "gemini_structured",
+      "family": "rsi_reversal",
+      "assets": [
+        "ETH"
+      ],
+      "recorded_at": "2026-12-12",
+      "evaluated_on": "2026-12-12",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -3.48031717,
+      "double_fee_net_pct": -6.11511127,
+      "hold_net_pct": 8.25317867,
+      "cash_net_pct": 0.0,
+      "closed_trades": 7,
+      "filled_orders": 14,
+      "drawdown_pct": 3.48168081,
+      "redundant_with": [],
+      "profile": {
+        "family": "rsi_reversal",
+        "assets": [
+          "ETH"
+        ],
+        "lookback": 10,
+        "threshold": 0.005,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 1,
+        "confirmations": [
+          "active_volatility"
+        ]
+      }
     }
   ],
   "research_queue_counts": {
-    "recorded": 11,
+    "recorded": 13,
     "launched": 3,
-    "pending": 8,
-    "evaluated": 8
+    "pending": 10,
+    "evaluated": 10
   },
   "counts": {
     "observing": 30,
@@ -50168,29 +50243,33 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-12T09:58:12.614097+00:00",
+    "generated_at": "2026-12-12T12:49:40.469017+00:00",
     "provider": "gemini",
-    "state": "local_fallback",
+    "state": "gemini_hypotheses_available",
     "availability_reason": null,
-    "model_called_at": "2026-12-12T06:57:21.497738+00:00",
-    "used_cache": true,
+    "model_called_at": "2026-12-12T12:49:36.784674+00:00",
+    "used_cache": false,
     "hypotheses": [
       {
-        "id": "hyp-29dbc00ca8f6c989af9c",
-        "source": "local_fallback",
+        "id": "hyp-4df3c1b94bd5c3bfb727",
+        "source": "gemini_structured",
         "spec": {
-          "family": "trend",
+          "family": "volatility_gate",
           "assets": [
-            "ETH"
+            "BTC"
           ],
-          "lookback": 40,
+          "lookback": 20,
           "threshold": 0.01,
-          "rebalance_days": 7,
+          "rebalance_days": 1,
           "max_allocation": 0.5,
-          "max_hold_days": 21
+          "max_hold_days": 3,
+          "confirmations": [
+            "quiet_volatility",
+            "rsi_oversold"
+          ]
         },
-        "rationale": "Tester si une fréquence de revue plus faible conserve le résultat après frais doublés.",
-        "goal": "cost_resilience",
+        "rationale": "Filtrer les entrées en période de volatilité excessive pour éviter les faux signaux de breakout, en combinant un seuil de volatilité calme et un RSI survendu sur des cours clôturés.",
+        "goal": null,
         "parent_ids": [],
         "test": {
           "controls": [
@@ -50203,8 +50282,56 @@
           "do_not_promote": true
         },
         "provenance": {
-          "provider": null,
-          "used_cache": false
+          "provider": "gemini",
+          "provider_source": "gemini_generate_content",
+          "model_called_at": "2026-12-12T12:49:36.784674+00:00",
+          "report_generated_at": "2026-12-12T12:49:36.784674+00:00",
+          "used_cache": false,
+          "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
+          "kind": "strategy_design"
+        },
+        "status": "proposed_not_tested",
+        "paper_only": true,
+        "real_orders": false
+      },
+      {
+        "id": "hyp-0f45f32638d18957f1fa",
+        "source": "gemini_structured",
+        "spec": {
+          "family": "rsi_reversal",
+          "assets": [
+            "ETH"
+          ],
+          "lookback": 10,
+          "threshold": 0.005,
+          "rebalance_days": 1,
+          "max_allocation": 0.5,
+          "max_hold_days": 1,
+          "confirmations": [
+            "active_volatility"
+          ]
+        },
+        "rationale": "Tester une stratégie de retournement rapide sur Ethereum en période de forte activité pour exploiter les excès de court terme tout en maintenant une contrainte stricte sur la durée de détention.",
+        "goal": null,
+        "parent_ids": [],
+        "test": {
+          "controls": [
+            "hold",
+            "cash"
+          ],
+          "cost_multiplier_stress": 2,
+          "historical_window": "chronological_holdout_not_proof",
+          "forward_window": "freeze_before_new_closed_observations",
+          "do_not_promote": true
+        },
+        "provenance": {
+          "provider": "gemini",
+          "provider_source": "gemini_generate_content",
+          "model_called_at": "2026-12-12T12:49:36.784674+00:00",
+          "report_generated_at": "2026-12-12T12:49:36.784674+00:00",
+          "used_cache": false,
+          "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
+          "kind": "strategy_design"
         },
         "status": "proposed_not_tested",
         "paper_only": true,
@@ -51109,27 +51236,16 @@
         "causal_claim": false
       }
     ],
-    "rejections": [
-      {
-        "kind": "strategy_design",
-        "index": 0,
-        "reason": "already_seen"
-      },
-      {
-        "kind": "strategy_design",
-        "index": 1,
-        "reason": "already_seen"
-      }
-    ]
+    "rejections": []
   },
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-12T09:58:12.762281+00:00",
+    "collected_at": "2026-12-12T12:49:40.967764+00:00",
     "last_bar": "2026-12-11",
     "workflow": {
-      "run_id": "48960502461",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/48960502461",
+      "run_id": "48976174819",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/48976174819",
       "event": "workflow_dispatch",
       "state": "publication préparée"
     },
@@ -51139,7 +51255,7 @@
     },
     "error": null
   },
-  "generated_at": "2026-12-12T09:58:12.614097+00:00",
+  "generated_at": "2026-12-12T12:49:40.469017+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",

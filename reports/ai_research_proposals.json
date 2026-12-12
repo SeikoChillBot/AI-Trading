@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T09:58:12.521048+00:00",
+  "generated_at": "2026-12-12T12:49:36.784674+00:00",
   "research_date_utc": "2026-12-12",
-  "review_slot": "2026-12-12T06:00Z",
-  "model_last_called_at": "2026-12-12T06:57:21.497738+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-12T12:00Z",
+  "model_last_called_at": "2026-12-12T12:49:36.784674+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-12T06:57:21.497738+00:00",
+  "last_attempt_at": "2026-12-12T12:49:36.784674+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse du laboratoire Seiko au 11 décembre 2026 : Le marché crypto subit un régime de forte volatilité baissière (Fear & Greed à 5, baisses sur 30 jours comprises entre -29.4 % et -36.4 %). Les robots de type momentum, breakout et moyenne mobile affichent des performances historiques nettes négatives marquées par de forts drawdowns et une sensibilité avérée aux coûts de transaction. Les robots de type hold constituent des témoins immuables mais subissent également d'importantes pertes nominales. Aucune stratégie n'a démontré de robustesse universelle OOS après frais doublés. Deux placements fictifs de 20 USD sont proposés sur BTC et SOL pour observer prospectivement des rebonds ou des mouvements de marché sans prétention de rentabilité.",
+  "summary": "L'analyse quantitative des robots et des historiques de laboratoire Seiko révèle une prédominance de rendements nets négatifs sur les actifs cryptographiques majeurs (BTCUSD, ETHUSD, SOLUSD) sur les fenêtres d'observation longues et prospectives, confirmant l'absence de robustesse inconditionnelle des stratégies testées. L'examen des performances passées met en évidence une sensibilité marquée aux coûts de transaction, où les doubles frais dégradent systématiquement les résultats. Le régime de marché actuel se caractérise par une forte volatilité annualisée (dépassant 75-90 %) et un sentiment extrêmement bas (Fear & Greed à 5), constituant un environnement défavorable aux stratégies de momentum et de suivi de tendance court terme, qui subissent des drawdowns importants. Aucune hypothèse historique ne garantit une rentabilité future, et l'optimisation répétée sur les mêmes holdouts présente un risque élevé de surajustement (overfitting). Les robots de type 'hold' demeurent les témoins i",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,20 +111,21 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées sur BTCUSD lorsque la volatilité se calme temporairement pour éviter les faux signaux en régime de forte baisse.",
+      "rationale": "Filtrer les entrées en période de volatilité excessive pour éviter les faux signaux de breakout, en combinant un seuil de volatilité calme et un RSI survendu sur des cours clôturés.",
       "confirmations": [
-        "quiet_volatility"
+        "quiet_volatility",
+        "rsi_oversold"
       ]
     },
     {
       "asset": "ETHUSD",
       "logic": "rsi_reversal",
       "lookback_days": 10,
-      "threshold_pct": 1.0,
+      "threshold_pct": 0.5,
       "max_hold_days": 1,
-      "rationale": "Tester un retour à la moyenne à court terme sur ETHUSD basé sur un RSI survendu pour tenter de capturer des rebonds journaliers.",
+      "rationale": "Tester une stratégie de retournement rapide sur Ethereum en période de forte activité pour exploiter les excès de court terme tout en maintenant une contrainte stricte sur la durée de détention.",
       "confirmations": [
-        "rsi_oversold"
+        "active_volatility"
       ]
     }
   ],
