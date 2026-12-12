@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seiko Lab • Bourse papier</title>
+  <link rel="stylesheet" href="../lab.css?v=3.2">
+  <style>
+    main{max-width:1000px;margin:2rem auto;padding:0 1rem}
+    .stock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem}
+    .stock-card{padding:1rem;min-width:0} .stock-card h2{margin:.25rem 0}
+    dl{display:grid;grid-template-columns:1fr auto;gap:.45rem 1rem} dd{margin:0;text-align:right}
+    section{margin-bottom:1.5rem} .status{padding:1rem} small{display:block;margin-top:.7rem}
+    .stock-links{display:flex;flex-wrap:wrap;gap:1rem}
+  </style>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="stock-links"><a href="../">← Seiko Lab V3</a><a href="../../legacy.html">Archives</a></p>
+      <p class="eyebrow">Laboratoire fictif · marché US</p>
+      <h1>Bourse : actions et ETF</h1>
+      <p>Un volet indépendant de la crypto et des robots historiques. Aucun ordre réel.</p>
+    </header>
+    <section class="panel status"><p id="status" role="status">Chargement du rapport…</p>
+      <noscript><a href="status.json">Ouvrir les données du rapport</a></noscript></section>
+    <section id="robots" aria-label="Robots en simulation" class="stock-grid"></section>
+    <section class="panel status">
+      <h2>Méthode</h2>
+      <p>1 000 $ fictifs par robot, sans levier ni vente à découvert. Signal à la clôture, transaction modélisée à l’ouverture régulière suivante. Frais simulés : 0,90 % ou 1 $ minimum par opération ; un scénario double ces deux coûts. Ticket minimal de 20 $. Fractionnement théorique, sans promesse de disponibilité chez un courtier. Cash non rémunéré, sans impôts, change, financement ou garantie d’exécution.</p>
+      <p>Chaque robot se compare au Hold du même actif et au Cash sur la même période. Le holdout historique ne constitue pas un résultat prospectif. Aucun lancement rétroactif. Une interruption de collecte met en pause la cohorte plutôt que d’inventer des ordres en retard.</p>
+      <p>Les séries normalisées utilisent les ajustements de la source pour les dividendes et fractionnements. Ces prix modélisent le rendement total, pas des prix de marché exécutables.</p>
+      <p class="stock-links"><a href="https://help.yahoo.com/kb/SLN28256.html">Ajustements Yahoo Finance</a><a href="https://www.nyse.com/trade/hours-calendars">Calendrier NYSE</a><a href="status.json">Rapport JSON</a></p>
+    </section>
+  </main>
+</body>
+</html>
