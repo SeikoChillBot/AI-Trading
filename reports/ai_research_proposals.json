@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T17:46:30.063065+00:00",
+  "generated_at": "2026-12-12T20:32:32.986410+00:00",
   "research_date_utc": "2026-12-12",
-  "review_slot": "2026-12-12T12:00Z",
-  "model_last_called_at": "2026-12-12T12:49:36.784674+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-12T18:00Z",
+  "model_last_called_at": "2026-12-12T20:32:32.986410+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-12T12:49:36.784674+00:00",
+  "last_attempt_at": "2026-12-12T20:32:32.986410+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse quantitative des robots et des historiques de laboratoire Seiko révèle une prédominance de rendements nets négatifs sur les actifs cryptographiques majeurs (BTCUSD, ETHUSD, SOLUSD) sur les fenêtres d'observation longues et prospectives, confirmant l'absence de robustesse inconditionnelle des stratégies testées. L'examen des performances passées met en évidence une sensibilité marquée aux coûts de transaction, où les doubles frais dégradent systématiquement les résultats. Le régime de marché actuel se caractérise par une forte volatilité annualisée (dépassant 75-90 %) et un sentiment extrêmement bas (Fear & Greed à 5), constituant un environnement défavorable aux stratégies de momentum et de suivi de tendance court terme, qui subissent des drawdowns importants. Aucune hypothèse historique ne garantit une rentabilité future, et l'optimisation répétée sur les mêmes holdouts présente un risque élevé de surajustement (overfitting). Les robots de type 'hold' demeurent les témoins i",
+  "summary": "L'analyse des robots cryptographiques montre des rendements nets historiques négatifs généralisés, avec des drawdowns importants (souvent supérieurs à 80% pour les stratégies de momentum et RSI) et une sensibilité marquée aux frais. Les indicateurs de marché au 2026-12-11 confirment un régime baissier (chutes sur 30 jours comprises entre -29% et -36%) couplé à une volatilité annualisée élevée (79% à 92%) et un sentiment de peur extrême (Fear & Greed à 5). Aucun robot ne constitue une preuve de rentabilité future, et les tests de robustesse soulignent la fragilité face aux coûts de transaction et au slippage. Les données historiques montrent que les stratégies basées sur des signaux fréquents subissent des frictions trop élevées, tandis que la conservation simple (Hold) ou l'absence de position restent des témoins immuables aux performances également affectées par la tendance de fond du marché.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,21 +111,20 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées en période de volatilité excessive pour éviter les faux signaux de breakout, en combinant un seuil de volatilité calme et un RSI survendu sur des cours clôturés.",
+      "rationale": "Filtrer les entrées lorsque la volatilité dépasse les bornes normales pour éviter les faux signaux en période de forte baisse, en limitant l'exposition aux jours de panique.",
       "confirmations": [
-        "quiet_volatility",
-        "rsi_oversold"
+        "quiet_volatility"
       ]
     },
     {
-      "asset": "ETHUSD",
+      "asset": "SOLUSD",
       "logic": "rsi_reversal",
       "lookback_days": 10,
-      "threshold_pct": 0.5,
+      "threshold_pct": 2.0,
       "max_hold_days": 1,
-      "rationale": "Tester une stratégie de retournement rapide sur Ethereum en période de forte activité pour exploiter les excès de court terme tout en maintenant une contrainte stricte sur la durée de détention.",
+      "rationale": "Identifier des rebonds techniques de court terme sur Solana en cas de survente marquée, tout en minimisant la durée de détention pour réduire le risque de tendance baissière prolongée.",
       "confirmations": [
-        "active_volatility"
+        "rsi_oversold"
       ]
     }
   ],

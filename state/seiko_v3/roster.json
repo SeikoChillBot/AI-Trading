@@ -49529,6 +49529,26 @@
       "source": "gemini_structured",
       "parent_ids": [],
       "recorded_at": "2026-12-12"
+    },
+    {
+      "id": "hyp-2bec2a6c1f2ceff0584b",
+      "spec": {
+        "family": "rsi_reversal",
+        "assets": [
+          "SOL"
+        ],
+        "lookback": 10,
+        "threshold": 0.02,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 1,
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "source": "gemini_structured",
+      "parent_ids": [],
+      "recorded_at": "2026-12-12"
     }
   ],
   "consumed_hypotheses": [
@@ -49833,6 +49853,29 @@
       "closed_trades": 7,
       "filled_orders": 14,
       "drawdown_pct": 3.48168081,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-2bec2a6c1f2ceff0584b",
+      "source": "gemini_structured",
+      "family": "rsi_reversal",
+      "assets": [
+        "SOL"
+      ],
+      "recorded_at": "2026-12-12",
+      "evaluated_on": "2026-12-12",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -3.50804043,
+      "double_fee_net_pct": -6.98388126,
+      "hold_net_pct": 9.18461651,
+      "cash_net_pct": 0.0,
+      "closed_trades": 8,
+      "filled_orders": 16,
+      "drawdown_pct": 3.60399778,
       "redundant_with": []
     }
   ]
