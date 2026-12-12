@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petits capitaux · Seiko Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#091013;--panel:#101b20;--muted:#a9bec4;--line:#25373e;--accent:#77ebc3}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px clamp(16px,4vw,48px) 48px;max-width:1260px;background:var(--bg);color:#eff9f7;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a,summary,b{color:var(--accent)}
+a,button,summary,select{cursor:pointer}
+header,.toolbar,.controls,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:20px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:.04em}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;line-height:1.04;margin:32px 0 12px}
+h2{font-size:20px;margin:0}
+p,small,footer,header span,.sub{color:var(--muted)}
+p{max-width:82ch;margin:6px 0 18px}
+select,button{padding:10px;border:1px solid var(--line);background:var(--panel);color:inherit;border-radius:8px;font:inherit;min-height:44px}
+button[aria-pressed=true]{color:#05281d;background:var(--accent);font-weight:650}
+nav,.controls{justify-content:flex-start;gap:6px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 24px}
+article,details,.empty{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+article strong{display:block;font-size:clamp(24px,4vw,36px);letter-spacing:-.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(315px,100%),1fr));gap:12px}
+.sub{font-size:13px;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:auto auto;margin:12px 0 0;gap:5px}
+dt{color:var(--muted)}dd{margin:0;text-align:right}
+.up{color:var(--accent)}.down,.alert{color:#ffb298}
+footer,details{margin-top:22px}
+details p{margin:10px 0 0}
+#rows details{background:none;border:none;padding:0;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:600px){.cards{gap:5px}.cards article{padding:9px}.cards small{display:block;font-size:12px;line-height:1.3}.controls{width:100%}.controls button{flex:1;padding:8px 4px}nav button{font-size:14px}}
+</style>
+</head>
+<body>
+<header><a href="./">← Seiko Lab V3</a><span>CRYPTO / ARGENT FICTIF</span></header>
+<main>
+<h1>Petits capitaux</h1>
+<p>Que reste-t-il après frais quand certains achats sont trop petits ? Chaque robot dispose de son propre capital en dollars. Les scénarios ne s’additionnent pas.</p>
+<div class="toolbar">
+<nav aria-label="Période"><button id="train" aria-pressed="true">Historique · TRAIN</button><button id="forward" aria-pressed="false">Suivi prospectif</button></nav>
+<div class="controls" id="caps" role="group" aria-label="Capital initial"></div>
+</div>
+<section aria-live="polite">
+<p id="info">Lecture des résultats…</p>
+<div class="cards" id="numbers"></div>
+<div class="toolbar"><h2 id="heading">Résultats</h2>
+<select id="asset" aria-label="Filtrer par actif"><option value="">Tous les actifs</option><option>BTC</option><option>ETH</option><option>SOL</option></select></div>
+<p id="note"></p>
+<div class="grid" id="rows"></div>
+</section>
+</main>
+<details><summary>Hypothèses et limites</summary>
+<p>Scénarios indépendants, positions acheteuses sans levier. Signal de la veille, achat ou vente simulés à l’ouverture UTC suivante. Valorisation indicative à la clôture, frais de sortie estimés inclus. Les frais payés ne comptent que les achats et ventes exécutés.</p>
+<p>Modèle par côté : 0,80 % de <a href="https://www.kraken.com/pro/fees">frais de référence</a> + 0,05 % de glissement + 0,05 % de demi-spread supposés. Stress : 1,80 % par côté. Ce ne sont pas des cotations exécutables.</p>
+<p><a href="https://api.kraken.com/0/public/AssetPairs?pair=XBTUSD,ETHUSD,SOLUSD">Seuils Kraken</a> figés au 12 décembre 2026, non vérifiés aux dates historiques : 0,00006 BTC, 0,002 ETH ou 0,05 SOL et 0,50 $ minimum par ordre. Quantité arrondie vers le bas à huit décimales. Une tentative refusée ne paie aucun frais et peut se répéter. Une vente bloquée conserve la position.</p>
+<p>Hold : acheter au départ et conserver, mêmes actifs, même capital et mêmes contraintes. Cash : ne rien acheter (0 %). Un tiret indique une valeur indisponible. Les semaines complètes vont du lundi au dimanche UTC, y compris les semaines sans transaction. Aucun classement, aucune promotion ni garantie de profit.</p>
+</details>
+<footer>La cohorte est figée pour cette expérience. Elle n’altère ni les robots V3 ni leur historique.</footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const fmt=(x,n=2)=>Number(x).toLocaleString('fr-FR',{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=x=>x==null?'—':(x>0?'+':'')+fmt(x)+' %';
+const usd=x=>fmt(x)+' $';
+const day=d=>d.split('-').reverse().join('/');
+const families={momentum:'Élan',trend:'Tendance',mean_reversion:'Retour à la moyenne',rsi_reversal:'Retournement RSI',ema_trend:'Tendance EMA',volatility_gate:'Filtre de volatilité',dual_confirmation:'Double confirmation',breakout:'Cassure',rotation:'Rotation',ensemble:'Combinaison'};
+let data,cap=20,live=false;
+function node(parent,tag,value,cls){
+ const el=document.createElement(tag);if(value!=null)el.textContent=value;
+ if(cls)el.className=cls;parent.append(el);return el;
+}
+function stat(label,value){
+ const box=node(byId('numbers'),'article');node(box,'small',label);node(box,'strong',value);
+}
+function row(dl,label,value,sign){
+ node(dl,'dt',label);node(dl,'dd',value,sign>0?'up':sign<0?'down':'');
+}
+function card(robot,m){
+ const box=node(byId('rows'),'article'),spec=robot.spec;
+ node(box,'b',spec.assets.join('/')+' · '+(families[spec.family]||spec.family));
+ node(box,'div',robot.id,'sub');node(box,'strong',usd(m.equity));
+ if(m.locked)node(box,'div','Valeur indicative : sortie sous le minimum.','alert');
+ const dl=node(box,'dl');
+ row(dl,'Net après frais',pct(m.net),m.locked?null:m.net);
+ row(dl,'Hold / Cash',pct(m.hold)+' / 0 %');row(dl,'Frais doublés',pct(m.stress));
+ row(dl,'Baisse maximale',fmt(m.drawdown)+' %');
+ row(dl,'Frais payés',fmt(m.fees,4)+' $');row(dl,'Ordres / allers-retours',m.orders+' / '+m.trades);
+ row(dl,'Achats / ventes refusés',m.blocked_buy+' / '+m.blocked_sell);
+ if(live){
+  const weeks=robot.weeks.map(w=>w.returns[cap]),valid=weeks.filter(w=>w.net!=null);
+  const win=valid.filter(w=>w.net>0).length;
+  if(!weeks.length){node(box,'p','Aucune semaine complète.');return;}
+  const more=node(box,'details');
+  node(more,'summary',win+' positive(s) sur '+valid.length+' semaine(s) mesurable(s)');
+  const flat=valid.filter(w=>w.net===0).length;
+  node(more,'p',flat+' stable(s) · '+(valid.length-win-flat)+' négative(s) · '+(weeks.length-valid.length)+' indisponible(s)');
+  for(const w of [...robot.weeks].reverse()){
+   const x=w.returns[cap];
+   node(more,'p',day(w.end)+' · Net '+pct(x.net)+' · Hold '+pct(x.hold)+' · ×2 '+pct(x.stress)+' · '+x.orders+' ordre(s)');
+  }
+ }
+}
+function render(){
+ byId('train').setAttribute('aria-pressed',String(!live));byId('forward').setAttribute('aria-pressed',String(live));
+ for(const b of byId('caps').children)b.setAttribute('aria-pressed',String(+b.value===cap));
+ byId('numbers').replaceChildren();byId('rows').replaceChildren();
+ const asset=byId('asset').value;
+ const robots=data.robots.filter(r=>!asset||r.spec.assets.includes(asset));
+ byId('heading').textContent=live?'Suivi indépendant':'Historique exploratoire';
+ byId('info').textContent=live?(data.start?'Départ : '+day(data.start)+' UTC. '+(data.as_of?'Dernière clôture : '+day(data.as_of)+'.':''):'Activation en attente.'):'Du '+day(data.policy.train[0])+' au '+day(data.policy.train[1])+'. Données d’entraînement, pas une preuve de rentabilité.';
+ byId('note').textContent='Ordre fixe, sans palmarès. La comparaison porte sur la même période.';
+ if(live&&!data.as_of){
+  byId('note').textContent='Aucun résultat prospectif pour ces capitaux.';
+  node(byId('rows'),'div','Les semaines ne sont comptées qu’après sept clôtures consécutives du lundi au dimanche UTC.','empty');return;
+ }
+ const metrics=robots.map(r=>(live?r.latest:r.train)[cap]);
+ const rejected=m=>m.blocked_buy+m.blocked_sell;
+ stat('Robots suivis',robots.length);
+ stat('Robots avec refus',metrics.filter(m=>rejected(m)>0).length);
+ stat('Tentatives refusées',metrics.reduce((a,m)=>a+rejected(m),0));
+ robots.forEach((r,i)=>card(r,metrics[i]));
+}
+fetch('capital.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(payload=>{
+ if(payload.paper_only!==true||payload.real_orders!==false||payload.selection!==false)throw Error();
+ data=payload;
+ for(const n of data.policy.capitals){const b=node(byId('caps'),'button',n+' $');b.value=n;b.onclick=()=>{cap=n;render()}}
+ byId('train').onclick=()=>{live=false;render()};byId('forward').onclick=()=>{live=true;render()};byId('asset').onchange=render;render();
+}).catch(()=>{byId('info').textContent='Résultats indisponibles. Aucune valeur estimée.'});
+</script>
+</body>
+</html>
