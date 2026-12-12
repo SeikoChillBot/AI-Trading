@@ -231,7 +231,7 @@ function generationsView(generations,robots) {
     ...Object.entries(record(r.latest?.checks)).filter(([,v])=>typeof v==="boolean").map(([k,v])=>[initial(k),v?"Oui":"Non"])
   ])),"Aucun lien de généalogie publié."));
 }
-function researchView(research,robots) {
+function researchView(research,robots,bench) {
   const src=research.source??research.provider??research.provenance?.source;
   const hypotheses=list(research.proposals ?? research.hypotheses ?? research.accepted);
   const head=fields([
@@ -249,7 +249,16 @@ function researchView(research,robots) {
     ["Témoins",list(p.test?.controls).join(" / ")||null],["Résultat",p.result??(p.status?status(p.status):null)]
   ])),"Aucune hypothèse compatible publiée pour ce cycle.");
   const rejections=list(research.rejections);
-  replace("research",head,el("p","Hypothèses structurées","subnote"),proposals,
+  const benchRows=list(bench);
+  const benchResults=stack(benchRows.slice(-12).reverse().map(b=>detail(initial(b.family)+" · "+list(b.assets).join(" / "),[
+    ["Provenance",origin(b.source)],["Fenêtre d’entraînement",b.first_day+" → "+b.last_day],
+    ["Net",pct(b.net_pct)],["Net frais ×2",pct(b.double_fee_net_pct)],
+    ["Hold",pct(b.hold_net_pct)],["Cash",pct(b.cash_net_pct)],["Allers-retours",integer(b.closed_trades)],
+    ["Ordres simulés",integer(b.filled_orders)],["Repli maximal",pct(b.drawdown_pct)],
+    ["Robots au comportement redondant",integer(list(b.redundant_with).length)]
+  ])),"Aucun diagnostic publié dans ce rapport.");
+  replace("research",head,el("p","Banc de recherche · entraînement uniquement","subnote"),
+    el("p",benchRows.length+" diagnostic(s). Derniers 12 affichés. Ni test hors échantillon, ni validation prospective.","subnote"),benchResults,el("p","Hypothèses structurées","subnote"),proposals,
     ...(rejections.length?[el("p","Propositions écartées","subnote"),stack(rejections.map(r=>detail(initial(r.kind),[["Motif",initial(r.reason)]])),"")]:[]));
   const findings=list(research.findings);
   if(findings.length){
@@ -315,7 +324,7 @@ function render(data, replay={}, legacy={}) {
   }
   $("updated").textContent=time(data.generated_at??data.as_of);
   countCards(data.robots,data.generations);chart(data.robots,record(replay.replays));ranking(data.robots,data.paper_start_usd_per_robot);promising(data,legacy);generationsView(data.generations,data.robots);presentation(data,legacy);
-  researchView(record(data.science??data.research),data.robots);operationsView(data);
+  researchView(record(data.science??data.research),data.robots,data.research_bench);operationsView(data);
   const manifest=record(data.archive_manifest??data.archives), commit=typeof manifest.source_commit==="string"&&/^[a-f0-9]{7,40}$/.test(manifest.source_commit)?manifest.source_commit:null;
   const archiveSources=list(manifest.sources);
   const files=(Array.isArray(manifest.files)?manifest.files:Object.entries(record(manifest.files)).map(([path,value])=>({...record(value),path})))
