@@ -15,6 +15,8 @@ from seiko_v3.engine import (
     validate_history, validate_spec,
 )
 
+from seiko_v3.bench import assess_pending
+
 ROSTER_SIZE, MIN_DAYS, MIN_TRADES, VALIDATION_STREAK = 30, 120, 12, 14
 ASSETS = ("BTC", "ETH", "SOL")
 MAPPING = {"trend_following": "trend", "ema_trend": "trend", "momentum": "momentum",
@@ -231,7 +233,7 @@ def _new_state():
     return {"schema": 1, "mode": "paper_only", "paper_only": True, "real_orders": False,
             "capital_real": 0, "paper_start_usd_per_robot": 1000, "as_of": None,
             "bars_prefix_sha256": None, "validation_attempts": 0, "robots": [], "generations": [],
-            "decisions": [], "research_queue": [], "consumed_hypotheses": [],
+            "decisions": [], "research_queue": [], "consumed_hypotheses": [], "research_bench": [],
             "archives": deepcopy(ARCHIVES), "knowledge": {}}
 
 
@@ -269,6 +271,12 @@ def _validate_state(state):
     if (len(set(queued)) != len(queued) or len(consumed) != len(state["consumed_hypotheses"])
             or not consumed.issubset(queued)):
         raise ValueError("Invalid research queue lineage")
+    bench = state.get("research_bench", [])
+    assessed = [r["hypothesis_id"] for r in bench]
+    if (len(assessed) != len(set(assessed)) or not set(assessed).issubset(queued)
+            or any(r["classification"] != "training_diagnostic_only"
+                   or not r["first_day"] <= r["last_day"] < r["evaluated_on"] for r in bench)):
+        raise ValueError("Invalid research bench lineage")
 
 
 def _prefix(bars, day):
@@ -478,6 +486,7 @@ def cycle(root, bars, state=None, research=None, *, launched_on=None):
         next_["bars_prefix_sha256"] = _prefix(bars, day)
         _observe(next_, md, day, wall)
     _launch(next_, md, Path(root), wall)
+    assess_pending(next_, md, wall)
     _validate_state(next_)
     _digest(next_)
     return next_
@@ -492,6 +501,8 @@ def public_report(state):
         "recorded": len(state["research_queue"]), "launched": len(state["consumed_hypotheses"]),
         "pending": len(state["research_queue"]) - len(state["consumed_hypotheses"]),
     }
+    show.setdefault("research_bench", [])
+    show["research_queue_counts"]["evaluated"] = len(show["research_bench"])
     show["counts"] = {status: sum(r["status"] == status for r in show["robots"])
                       for status in ("observing", "provisional", "paper_validated", "archived")}
     return show
@@ -515,6 +526,9 @@ def _require_append(existing, proposed):
     for field in ("generations", "decisions", "research_queue", "consumed_hypotheses"):
         if proposed[field][:len(existing[field])] != existing[field]:
             raise ValueError(f"V3 {field} cannot be rewritten")
+    prior_bench = existing.get("research_bench", [])
+    if proposed.get("research_bench", [])[:len(prior_bench)] != prior_bench:
+        raise ValueError("V3 research_bench cannot be rewritten")
     for old, new in zip(existing["robots"], proposed["robots"]):
         if any(old[k] != new[k] for k in ("id", "historical", "historical_as_of")):
             raise ValueError("Frozen definition or historical gate cannot be rewritten")
