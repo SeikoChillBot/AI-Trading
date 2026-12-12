@@ -391,7 +391,7 @@ def _bench_context(rows):
             overlap, corr = match.get("overlap_days"), _metric(match, "correlation")
             identical = match.get("identical_path") is True
             if (match.get("redundant") is True and type(overlap) is int and 30 <= overlap <= days
-                    and (identical or (corr is not None and .995 <= corr <= 1))):
+                    and (identical or (corr is not None and .98 <= corr <= 1))):
                 matches.append({"overlap_days": overlap,
                                 "correlation": corr if corr is not None and -1 <= corr <= 1 else None,
                                 "identical_path": identical})
