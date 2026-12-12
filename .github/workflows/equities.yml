@@ -1,0 +1,81 @@
+name: Seiko Lab – Bourse papier
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'seiko_equities/**'
+      - 'requirements-equities.txt'
+      - '.github/workflows/equities.yml'
+      - 'docs/v3/bourse/**'
+  push:
+    branches: [main]
+    paths:
+      - 'seiko_equities/**'
+      - 'requirements-equities.txt'
+      - '.github/workflows/equities.yml'
+      - 'docs/v3/bourse/index.html'
+      - 'docs/v3/bourse/lab.js'
+  workflow_dispatch:
+  schedule:
+    - cron: '49 22 * * 1-5'
+    - cron: '37 1 * * 2-6'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && github.workflow || 'seiko-trading-lab-serialized' }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-equities.txt
+      - run: python -m unittest discover -s seiko_equities/tests -v
+      - run: node --check docs/v3/bourse/lab.js
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Synchronize main inside serialized queue
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-equities.txt
+      - run: python -m unittest discover -s seiko_equities/tests -v
+      - name: Append one closed snapshot, or preserve and report unavailable data
+        id: book
+        continue-on-error: true
+        env:
+          SEIKO_EQUITIES_PUBLIC_RESULTS: ${{ vars.SEIKO_EQUITIES_PUBLIC_RESULTS }}
+          APCA_API_KEY_ID: ${{ secrets.SEIKO_EQUITIES_APCA_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.SEIKO_EQUITIES_APCA_SECRET_KEY }}
+        run: python -m seiko_equities.publish
+      - name: Publish only independent equity files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/v3/bourse/status.json
+          if test -f state/seiko_equities/roster.json; then git add state/seiko_equities/roster.json; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Bourse papier: publier la dernière séance sûre"
+            git push origin HEAD:main
+          fi
+      - name: Surface a suspended feed after preserving the last state
+        if: steps.book.outcome != 'success'
+        run: exit 1
