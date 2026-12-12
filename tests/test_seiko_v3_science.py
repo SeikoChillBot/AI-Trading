@@ -177,6 +177,18 @@ class ScienceTests(unittest.TestCase):
             self.assertNotIn("private-data-never-send", json.dumps(value))
             self.assertNotIn("id-not-in-feedback", json.dumps(value))
 
+    def test_previous_publication_can_supply_current_matching_profile(self):
+        row = bench_row()
+        profile = row.pop("profile")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "status.json"
+            path.write_text(json.dumps({"paper_only": True, "real_orders": False,
+                "research_bench": [row], "science": {"hypotheses": [
+                    {"id": row["hypothesis_id"], "spec": profile, "rationale": "not exported"}]}}))
+            example = feedback_context(path)["training_bench"]["observations"][0]
+            self.assertEqual(example["profile"]["max_hold_days"], 1)
+            self.assertNotIn("not exported", json.dumps(example))
+
     def test_exact_failed_or_redundant_profile_not_reproposed(self):
         p, s = reports(DESIGN)
         first = research_cycle(p, s, now=NOW)
