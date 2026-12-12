@@ -356,8 +356,11 @@ def research_cycle(proposals, status, robots=(), *, now=None, previous_ids=()):
     }
 
 
-def _bench_context(rows):
+def _bench_context(rows, latest_hypotheses=()):
     """Recent training diagnostics only; never export IDs or free-form strings."""
+    # The previously deployed report may not have a projected profile yet.
+    recent = {h["id"]: h.get("spec") for h in _array(latest_hypotheses)[:4]
+              if isinstance(h, dict) and isinstance(h.get("id"), str)}
     observations = []
     for item in reversed(_array(rows)[-64:]):
         row = _mapping(item)
@@ -406,7 +409,9 @@ def _bench_context(rows):
         ) if rule]
         profile = {}
         try:
-            spec = validate_spec(row.get("profile"))
+            hid = row.get("hypothesis_id")
+            backup = recent.get(hid) if isinstance(hid, str) else None
+            spec = validate_spec(row.get("profile", backup))
         except ValueError:
             pass
         else:
@@ -477,7 +482,7 @@ def feedback_context(path):
                 continue
             preserved.append({"asset": ASSETS[asset], "family": FAMILIES[logic],
                 **{k:_metric(row,k) for k in ("net_pct","hold_net_pct","excess_vs_hold_points","observed_days","closed_trades","max_drawdown_pct")}})
-    bench = _bench_context(root.get("research_bench"))
+    bench = _bench_context(root.get("research_bench"), science.get("hypotheses"))
     if not observations and not preserved and not bench["cases"]:
         return {}
     # Rank by sample size for concise context, not by profitability.
