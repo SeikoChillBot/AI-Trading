@@ -49854,10 +49854,151 @@
       "legacy_forward": "a8416f3ca368d1864944ea9e7aaae81904e524b0564467928823747f80d8b4cd"
     }
   },
+  "research_bench": [
+    {
+      "hypothesis_id": "hyp-f83b6f76df2dabc2040c",
+      "source": "local_fallback",
+      "family": "breakout",
+      "assets": [
+        "ETH"
+      ],
+      "recorded_at": "2026-12-11",
+      "evaluated_on": "2026-12-12",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -0.88689695,
+      "double_fee_net_pct": -1.76318814,
+      "hold_net_pct": 8.25317867,
+      "cash_net_pct": 0.0,
+      "closed_trades": 0,
+      "filled_orders": 1,
+      "drawdown_pct": 3.32753116,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-c5a8287a294529a8b228",
+      "source": "local_fallback",
+      "family": "mean_reversion",
+      "assets": [
+        "SOL"
+      ],
+      "recorded_at": "2026-12-11",
+      "evaluated_on": "2026-12-12",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": 0.0,
+      "double_fee_net_pct": 0.0,
+      "hold_net_pct": 9.18461651,
+      "cash_net_pct": 0.0,
+      "closed_trades": 0,
+      "filled_orders": 0,
+      "drawdown_pct": 0.0,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-4df9261dce1aafb381bc",
+      "source": "local_fallback",
+      "family": "momentum",
+      "assets": [
+        "SOL"
+      ],
+      "recorded_at": "2026-12-11",
+      "evaluated_on": "2026-12-12",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -11.26463091,
+      "double_fee_net_pct": -11.68812472,
+      "hold_net_pct": 9.18461651,
+      "cash_net_pct": 0.0,
+      "closed_trades": 1,
+      "filled_orders": 2,
+      "drawdown_pct": 11.26836171,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-f95eed3956f82bf63006",
+      "source": "local_fallback",
+      "family": "trend",
+      "assets": [
+        "BTC"
+      ],
+      "recorded_at": "2026-12-11",
+      "evaluated_on": "2026-12-12",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -1.34911307,
+      "double_fee_net_pct": -3.73798337,
+      "hold_net_pct": -6.45934766,
+      "cash_net_pct": 0.0,
+      "closed_trades": 3,
+      "filled_orders": 6,
+      "drawdown_pct": 4.19361841,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-29dbc00ca8f6c989af9c",
+      "source": "local_fallback",
+      "family": "trend",
+      "assets": [
+        "ETH"
+      ],
+      "recorded_at": "2026-12-11",
+      "evaluated_on": "2026-12-12",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": 14.28832315,
+      "double_fee_net_pct": 12.40227576,
+      "hold_net_pct": 8.25317867,
+      "cash_net_pct": 0.0,
+      "closed_trades": 2,
+      "filled_orders": 5,
+      "drawdown_pct": 2.00712057,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-25f6d1bb208120a9b87d",
+      "source": "gemini_structured",
+      "family": "mean_reversion",
+      "assets": [
+        "SOL"
+      ],
+      "recorded_at": "2026-12-12",
+      "evaluated_on": "2026-12-12",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": 1.00522493,
+      "double_fee_net_pct": 0.09517391,
+      "hold_net_pct": 9.18461651,
+      "cash_net_pct": 0.0,
+      "closed_trades": 0,
+      "filled_orders": 1,
+      "drawdown_pct": 0.0,
+      "redundant_with": []
+    }
+  ],
   "research_queue_counts": {
     "recorded": 9,
     "launched": 3,
-    "pending": 6
+    "pending": 6,
+    "evaluated": 6
   },
   "counts": {
     "observing": 30,
@@ -49878,12 +50019,12 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-12T02:27:44.891828+00:00",
+    "generated_at": "2026-12-12T04:04:56.197489+00:00",
     "provider": "gemini",
     "state": "gemini_hypotheses_available",
     "availability_reason": null,
     "model_called_at": "2026-12-12T02:27:42.274904+00:00",
-    "used_cache": false,
+    "used_cache": true,
     "hypotheses": [
       {
         "id": "hyp-25f6d1bb208120a9b87d",
@@ -49920,8 +50061,8 @@
           "provider": "gemini",
           "provider_source": "gemini_generate_content",
           "model_called_at": "2026-12-12T02:27:42.274904+00:00",
-          "report_generated_at": "2026-12-12T02:27:42.274904+00:00",
-          "used_cache": false,
+          "report_generated_at": "2026-12-12T04:04:56.071799+00:00",
+          "used_cache": true,
           "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
           "kind": "strategy_design"
         },
@@ -50833,12 +50974,12 @@
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-12T02:27:45.040836+00:00",
+    "collected_at": "2026-12-12T04:04:56.725068+00:00",
     "last_bar": "2026-12-11",
     "workflow": {
-      "run_id": "48919248854",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/48919248854",
-      "event": "workflow_dispatch",
+      "run_id": "48928665822",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/48928665822",
+      "event": "push",
       "state": "publication préparée"
     },
     "alpha": {
@@ -50847,7 +50988,7 @@
     },
     "error": null
   },
-  "generated_at": "2026-12-12T02:27:44.891828+00:00",
+  "generated_at": "2026-12-12T04:04:56.197489+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",
