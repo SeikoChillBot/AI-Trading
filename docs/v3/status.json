@@ -49992,13 +49992,44 @@
       "filled_orders": 1,
       "drawdown_pct": 0.0,
       "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-977e5fc4d72ba8979ca0",
+      "source": "gemini_structured",
+      "family": "rsi_reversal",
+      "assets": [
+        "ETH"
+      ],
+      "recorded_at": "2026-12-12",
+      "evaluated_on": "2026-12-12",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -7.27447599,
+      "double_fee_net_pct": -10.51493567,
+      "hold_net_pct": 8.25317867,
+      "cash_net_pct": 0.0,
+      "closed_trades": 16,
+      "filled_orders": 32,
+      "drawdown_pct": 7.62400401,
+      "redundant_with": [
+        {
+          "robot_id": "v3-464769634926f8603096",
+          "overlap_days": 120,
+          "correlation": 0.99792112,
+          "identical_path": false,
+          "redundant": true
+        }
+      ]
     }
   ],
   "research_queue_counts": {
-    "recorded": 9,
+    "recorded": 10,
     "launched": 3,
-    "pending": 6,
-    "evaluated": 6
+    "pending": 7,
+    "evaluated": 7
   },
   "counts": {
     "observing": 30,
@@ -50019,32 +50050,31 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-12T04:04:56.197489+00:00",
+    "generated_at": "2026-12-12T06:57:24.190190+00:00",
     "provider": "gemini",
     "state": "gemini_hypotheses_available",
     "availability_reason": null,
-    "model_called_at": "2026-12-12T02:27:42.274904+00:00",
-    "used_cache": true,
+    "model_called_at": "2026-12-12T06:57:21.497738+00:00",
+    "used_cache": false,
     "hypotheses": [
       {
-        "id": "hyp-25f6d1bb208120a9b87d",
+        "id": "hyp-977e5fc4d72ba8979ca0",
         "source": "gemini_structured",
         "spec": {
-          "family": "mean_reversion",
+          "family": "rsi_reversal",
           "assets": [
-            "SOL"
+            "ETH"
           ],
-          "lookback": 20,
-          "threshold": 0.02,
+          "lookback": 10,
+          "threshold": 0.01,
           "rebalance_days": 1,
           "max_allocation": 0.5,
-          "max_hold_days": 3,
+          "max_hold_days": 1,
           "confirmations": [
-            "active_volatility",
             "rsi_oversold"
           ]
         },
-        "rationale": "Tester si un rebond suite à une survente en période de forte volatilité sur Solana permet de limiter le drawdown comparé au maintien d'une position Hold pure.",
+        "rationale": "Tester un retour à la moyenne à court terme sur ETHUSD basé sur un RSI survendu pour tenter de capturer des rebonds journaliers.",
         "goal": null,
         "parent_ids": [],
         "test": {
@@ -50060,9 +50090,9 @@
         "provenance": {
           "provider": "gemini",
           "provider_source": "gemini_generate_content",
-          "model_called_at": "2026-12-12T02:27:42.274904+00:00",
-          "report_generated_at": "2026-12-12T04:04:56.071799+00:00",
-          "used_cache": true,
+          "model_called_at": "2026-12-12T06:57:21.497738+00:00",
+          "report_generated_at": "2026-12-12T06:57:21.497738+00:00",
+          "used_cache": false,
           "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
           "kind": "strategy_design"
         },
@@ -50969,26 +50999,32 @@
         "causal_claim": false
       }
     ],
-    "rejections": []
+    "rejections": [
+      {
+        "kind": "strategy_design",
+        "index": 0,
+        "reason": "already_seen"
+      }
+    ]
   },
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-12T04:04:56.725068+00:00",
+    "collected_at": "2026-12-12T06:57:24.640471+00:00",
     "last_bar": "2026-12-11",
     "workflow": {
-      "run_id": "48928665822",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/48928665822",
-      "event": "push",
+      "run_id": "48944281430",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/48944281430",
+      "event": "workflow_dispatch",
       "state": "publication préparée"
     },
     "alpha": {
       "status": "cash_research",
-      "last_bar": "2026-12-10"
+      "last_bar": "2026-12-11"
     },
     "error": null
   },
-  "generated_at": "2026-12-12T04:04:56.197489+00:00",
+  "generated_at": "2026-12-12T06:57:24.190190+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",

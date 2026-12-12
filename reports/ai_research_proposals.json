@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T04:04:56.071799+00:00",
+  "generated_at": "2026-12-12T06:57:21.497738+00:00",
   "research_date_utc": "2026-12-12",
-  "review_slot": "2026-12-12T00:00Z",
-  "model_last_called_at": "2026-12-12T02:27:42.274904+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-12T06:00Z",
+  "model_last_called_at": "2026-12-12T06:57:21.497738+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-12T02:27:42.274904+00:00",
+  "last_attempt_at": "2026-12-12T06:57:21.497738+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse du laboratoire Seiko : les robots de tendance, de momentum et de retour à la moyenne affichent des pertes historiques nettes importantes, souvent aggravées par les frais de transaction et une sélectivité insuffisante en régime de forte volatilité baissière. Les observations prospectives confirment une sensibilité aux coûts et des performances inférieures au placement en espèces ou aux témoins Hold, sans qu'aucune stratégie ne prouve de rentabilité future garantie. L'examen des challengers BTC, ETH et SOL met en évidence des drawdowns substantiels et une incapacité récurrente à surpasser durablement le Hold après doublement des frais. Les propositions d'ajustement et les pistes de recherche visent à encadrer rigoureusement ces hypothèses par des tests prospectifs falsifiables.",
+  "summary": "Analyse du laboratoire Seiko au 11 décembre 2026 : Le marché crypto subit un régime de forte volatilité baissière (Fear & Greed à 5, baisses sur 30 jours comprises entre -29.4 % et -36.4 %). Les robots de type momentum, breakout et moyenne mobile affichent des performances historiques nettes négatives marquées par de forts drawdowns et une sensibilité avérée aux coûts de transaction. Les robots de type hold constituent des témoins immuables mais subissent également d'importantes pertes nominales. Aucune stratégie n'a démontré de robustesse universelle OOS après frais doublés. Deux placements fictifs de 20 USD sont proposés sur BTC et SOL pour observer prospectivement des rebonds ou des mouvements de marché sans prétention de rentabilité.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -106,14 +106,24 @@
   "desk_notes": [],
   "strategy_designs": [
     {
-      "asset": "SOLUSD",
-      "logic": "mean_reversion",
+      "asset": "BTCUSD",
+      "logic": "volatility_gate",
       "lookback_days": 20,
-      "threshold_pct": 2.0,
+      "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Tester si un rebond suite à une survente en période de forte volatilité sur Solana permet de limiter le drawdown comparé au maintien d'une position Hold pure.",
+      "rationale": "Filtrer les entrées sur BTCUSD lorsque la volatilité se calme temporairement pour éviter les faux signaux en régime de forte baisse.",
       "confirmations": [
-        "active_volatility",
+        "quiet_volatility"
+      ]
+    },
+    {
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
+      "threshold_pct": 1.0,
+      "max_hold_days": 1,
+      "rationale": "Tester un retour à la moyenne à court terme sur ETHUSD basé sur un RSI survendu pour tenter de capturer des rebonds journaliers.",
+      "confirmations": [
         "rsi_oversold"
       ]
     }
