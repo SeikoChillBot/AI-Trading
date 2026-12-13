@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-13T05:23:45.071702+00:00",
+  "generated_at": "2026-12-13T06:28:36.398556+00:00",
   "research_date_utc": "2026-12-13",
-  "review_slot": "2026-12-13T00:00Z",
-  "model_last_called_at": "2026-12-13T02:33:50.568536+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-13T06:00Z",
+  "model_last_called_at": "2026-12-13T06:28:36.398556+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-13T02:33:50.568536+00:00",
+  "last_attempt_at": "2026-12-13T06:28:36.398556+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des données du laboratoire Seiko au 11 décembre 2026. Les marchés crypto observent un régime baissier prononcé avec une volatilité annualisée élevée (BTC à 86.54 %, ETH à 79.13 %, SOL à 92.26 %) et un sentiment d'extrême peur (Fear & Greed à 5). La plupart des robots historiques affichent des pertes nettes significatives, impactés par les coûts de transaction et la persistance des tendances baissières, sans qu'aucune stratégie ne puisse revendiquer une robustesse universelle face au simple achat-conservation (Hold). Les tests prospectifs et le banc d'entraînement soulignent la sensibilité aux frais et la forte proportion de trajectoires sous les liquidités en espèces ou le Hold, confirmant qu'aucune inférence causale ou promesse de rendement ne peut être établie à partir d'échantillons courts.",
+  "summary": "L'analyse quantitative des robots cryptographiques et multi-actifs du laboratoire Seiko à la date du 2026-12-11 montre une persistance de régimes de marché baissiers et une volatilité annualisée élevée sur BTC, ETH et SOL (dépassant 79%). Les performances historiques et hors échantillon confirment que la majorité des stratégies actives testées subissent des rendements nets négatifs et des drawdowns prononcés, souvent accentués par les coûts de transaction. Les robots de type 'hold' servent de témoins immuables mais subissent également des pertes importantes dans ce contexte macroéconomique. Les tests prospectifs et l'entraînement sur banc d'essai soulignent l'insuffisance de la sensibilité aux frais et la récurrence de chemins redondants sans validation causale. Aucune stratégie ne présente de robustesse universelle justifiant un déploiement réel.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -107,25 +107,26 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
+      "logic": "volatility_gate",
+      "lookback_days": 40,
+      "threshold_pct": 2.0,
       "max_hold_days": 3,
-      "rationale": "Exploiter les rebonds potentiels après des mouvements de vente excessifs en régime de haute volatilité, tout en filtrant par un RSI survendu pour limiter les faux signaux en tendance baissière marquée.",
+      "rationale": "Filtrer les entrées lors des régimes de forte volatilité pour limiter l'exposition au bruit directionnel et observer la résistance du capital par rapport au Hold.",
       "confirmations": [
-        "active_volatility",
+        "quiet_volatility",
         "rsi_oversold"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "volatility_gate",
-      "lookback_days": 40,
-      "threshold_pct": 2.0,
-      "max_hold_days": 7,
-      "rationale": "Limiter l'exposition aux phases de correction brutale en suspendant les entrées lorsque la volatilité dépasse les seuils critiques, favorisant une préservation du capital face au risque de marché.",
+      "logic": "rsi_reversal",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 1,
+      "rationale": "Tester une logique de retour à la moyenne à court terme sur ETH, conditionnée par une force de RSI pour identifier des rebonds potentiels après des mouvements de baisse.",
       "confirmations": [
-        "quiet_volatility"
+        "active_volatility",
+        "rsi_strength"
       ]
     }
   ],

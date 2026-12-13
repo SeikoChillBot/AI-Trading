@@ -60002,6 +60002,48 @@
       "source": "gemini_structured",
       "parent_ids": [],
       "recorded_at": "2026-12-13"
+    },
+    {
+      "id": "hyp-c7fb45ce83dc91ab9bb7",
+      "spec": {
+        "family": "volatility_gate",
+        "assets": [
+          "BTC"
+        ],
+        "lookback": 40,
+        "threshold": 0.02,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 3,
+        "confirmations": [
+          "quiet_volatility",
+          "rsi_oversold"
+        ]
+      },
+      "source": "gemini_structured",
+      "parent_ids": [],
+      "recorded_at": "2026-12-13"
+    },
+    {
+      "id": "hyp-e1189a16dc99b58ce517",
+      "spec": {
+        "family": "rsi_reversal",
+        "assets": [
+          "ETH"
+        ],
+        "lookback": 20,
+        "threshold": 0.01,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 1,
+        "confirmations": [
+          "active_volatility",
+          "rsi_strength"
+        ]
+      },
+      "source": "gemini_structured",
+      "parent_ids": [],
+      "recorded_at": "2026-12-13"
     }
   ],
   "consumed_hypotheses": [
@@ -60375,6 +60417,52 @@
       "closed_trades": 6,
       "filled_orders": 12,
       "drawdown_pct": 7.70847291,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-c7fb45ce83dc91ab9bb7",
+      "source": "gemini_structured",
+      "family": "volatility_gate",
+      "assets": [
+        "BTC"
+      ],
+      "recorded_at": "2026-12-13",
+      "evaluated_on": "2026-12-13",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -3.20147834,
+      "double_fee_net_pct": -4.45728834,
+      "hold_net_pct": -6.45934766,
+      "cash_net_pct": 0.0,
+      "closed_trades": 2,
+      "filled_orders": 4,
+      "drawdown_pct": 3.20147834,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-e1189a16dc99b58ce517",
+      "source": "gemini_structured",
+      "family": "rsi_reversal",
+      "assets": [
+        "ETH"
+      ],
+      "recorded_at": "2026-12-13",
+      "evaluated_on": "2026-12-13",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -0.01734811,
+      "double_fee_net_pct": -0.37388477,
+      "hold_net_pct": 8.25317867,
+      "cash_net_pct": 0.0,
+      "closed_trades": 1,
+      "filled_orders": 2,
+      "drawdown_pct": 0.01734811,
       "redundant_with": []
     }
   ]
