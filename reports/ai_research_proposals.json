@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T23:43:44.040562+00:00",
-  "research_date_utc": "2026-12-12",
-  "review_slot": "2026-12-12T18:00Z",
-  "model_last_called_at": "2026-12-12T20:32:32.986410+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-13T02:33:50.568536+00:00",
+  "research_date_utc": "2026-12-13",
+  "review_slot": "2026-12-13T00:00Z",
+  "model_last_called_at": "2026-12-13T02:33:50.568536+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-12T20:32:32.986410+00:00",
+  "last_attempt_at": "2026-12-13T02:33:50.568536+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques montre des rendements nets historiques négatifs généralisés, avec des drawdowns importants (souvent supérieurs à 80% pour les stratégies de momentum et RSI) et une sensibilité marquée aux frais. Les indicateurs de marché au 2026-12-11 confirment un régime baissier (chutes sur 30 jours comprises entre -29% et -36%) couplé à une volatilité annualisée élevée (79% à 92%) et un sentiment de peur extrême (Fear & Greed à 5). Aucun robot ne constitue une preuve de rentabilité future, et les tests de robustesse soulignent la fragilité face aux coûts de transaction et au slippage. Les données historiques montrent que les stratégies basées sur des signaux fréquents subissent des frictions trop élevées, tandis que la conservation simple (Hold) ou l'absence de position restent des témoins immuables aux performances également affectées par la tendance de fond du marché.",
+  "summary": "Analyse critique des données du laboratoire Seiko au 11 décembre 2026. Les marchés crypto observent un régime baissier prononcé avec une volatilité annualisée élevée (BTC à 86.54 %, ETH à 79.13 %, SOL à 92.26 %) et un sentiment d'extrême peur (Fear & Greed à 5). La plupart des robots historiques affichent des pertes nettes significatives, impactés par les coûts de transaction et la persistance des tendances baissières, sans qu'aucune stratégie ne puisse revendiquer une robustesse universelle face au simple achat-conservation (Hold). Les tests prospectifs et le banc d'entraînement soulignent la sensibilité aux frais et la forte proportion de trajectoires sous les liquidités en espèces ou le Hold, confirmant qu'aucune inférence causale ou promesse de rendement ne peut être établie à partir d'échantillons courts.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -82,8 +82,8 @@
         "avg_net_return_double_cost_pct": -8.195,
         "worst_drawdown_pct": 22.1522,
         "latest_research_parameters": {
-          "window": 20,
-          "buffer": 0.02
+          "window": 40,
+          "buffer": 0.005
         },
         "research_checks": {
           "six_or_more_oos_folds": true,
@@ -107,24 +107,25 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "volatility_gate",
+      "logic": "rsi_reversal",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées lorsque la volatilité dépasse les bornes normales pour éviter les faux signaux en période de forte baisse, en limitant l'exposition aux jours de panique.",
+      "rationale": "Exploiter les rebonds potentiels après des mouvements de vente excessifs en régime de haute volatilité, tout en filtrant par un RSI survendu pour limiter les faux signaux en tendance baissière marquée.",
       "confirmations": [
-        "quiet_volatility"
+        "active_volatility",
+        "rsi_oversold"
       ]
     },
     {
-      "asset": "SOLUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 10,
+      "asset": "ETHUSD",
+      "logic": "volatility_gate",
+      "lookback_days": 40,
       "threshold_pct": 2.0,
-      "max_hold_days": 1,
-      "rationale": "Identifier des rebonds techniques de court terme sur Solana en cas de survente marquée, tout en minimisant la durée de détention pour réduire le risque de tendance baissière prolongée.",
+      "max_hold_days": 7,
+      "rationale": "Limiter l'exposition aux phases de correction brutale en suspendant les entrées lorsque la volatilité dépasse les seuils critiques, favorisant une préservation du capital face au risque de marché.",
       "confirmations": [
-        "rsi_oversold"
+        "quiet_volatility"
       ]
     }
   ],

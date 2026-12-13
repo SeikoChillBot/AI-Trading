@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-12T23:43:43.801394+00:00",
+  "generated_at": "2026-12-13T02:33:50.269821+00:00",
   "model": "kraken_daily_walkforward_v1",
   "instruments": {
     "BTCUSD": {
       "source": "Kraken public daily OHLC (USD spot)",
-      "source_sha256": "66e420c5b38d69017be80a80d05fa945ce4c94abe1e3f568a30372fbbc8a2c92",
+      "source_sha256": "83bcf171be6a82757544ab78c79c5efcc36e6b6ecc1bcb5b011746d8bc1e7bf3",
       "first_closed_day": 1733702400,
-      "last_closed_day": 1796947200,
-      "bars": 733,
+      "last_closed_day": 1797033600,
+      "bars": 734,
       "folds": [
         {
           "train_first": 1733702400,
@@ -163,10 +163,10 @@
     },
     "ETHUSD": {
       "source": "Kraken public daily OHLC (USD spot)",
-      "source_sha256": "40e80e6e7847df863b6c8048a0b24d04f6d8a5f64ca964ab1c35e90bee811ce8",
+      "source_sha256": "54b8e888370d2db7d920072dcbad6d8be45820eb66ec11bb7a1175c768837127",
       "first_closed_day": 1733702400,
-      "last_closed_day": 1796947200,
-      "bars": 733,
+      "last_closed_day": 1797033600,
+      "bars": 734,
       "folds": [
         {
           "train_first": 1733702400,
@@ -321,10 +321,10 @@
     },
     "SOLUSD": {
       "source": "Kraken public daily OHLC (USD spot)",
-      "source_sha256": "a1f787edc095301c2c512390b3c319d8173d93a7d868919fc6e674c7a019b0b7",
+      "source_sha256": "0a4a316091bc54018927520f253b004ee29646f194670ebb332e43599d80f07a",
       "first_closed_day": 1733702400,
-      "last_closed_day": 1796947200,
-      "bars": 733,
+      "last_closed_day": 1797033600,
+      "bars": 734,
       "folds": [
         {
           "train_first": 1733702400,
@@ -472,8 +472,8 @@
       "total_oos_closed_trades": 13,
       "max_oos_drawdown_pct": 22.15223,
       "candidate_parameters": {
-        "window": 20,
-        "buffer": 0.02
+        "window": 40,
+        "buffer": 0.005
       },
       "status": "research_only_not_proven"
     }
