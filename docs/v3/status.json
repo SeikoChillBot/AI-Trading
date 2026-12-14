@@ -61316,13 +61316,50 @@
           "positive_momentum"
         ]
       }
+    },
+    {
+      "hypothesis_id": "hyp-e63bc0dd7cb514fd9cff",
+      "source": "gemini_structured",
+      "family": "rsi_reversal",
+      "assets": [
+        "ETH"
+      ],
+      "recorded_at": "2026-12-14",
+      "evaluated_on": "2026-12-14",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -5.77565536,
+      "double_fee_net_pct": -8.3531524,
+      "hold_net_pct": 8.25317867,
+      "cash_net_pct": 0.0,
+      "closed_trades": 8,
+      "filled_orders": 16,
+      "drawdown_pct": 6.52602486,
+      "redundant_with": [],
+      "profile": {
+        "family": "rsi_reversal",
+        "assets": [
+          "ETH"
+        ],
+        "lookback": 20,
+        "threshold": 0.01,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 3,
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      }
     }
   ],
   "research_queue_counts": {
-    "recorded": 21,
+    "recorded": 22,
     "launched": 3,
-    "pending": 18,
-    "evaluated": 18
+    "pending": 19,
+    "evaluated": 19
   },
   "counts": {
     "observing": 30,
@@ -61343,18 +61380,18 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-14T05:34:16.231868+00:00",
+    "generated_at": "2026-12-14T08:24:29.001922+00:00",
     "provider": "gemini",
     "state": "gemini_hypotheses_available",
     "availability_reason": null,
-    "model_called_at": "2026-12-14T02:44:20.845717+00:00",
-    "used_cache": true,
+    "model_called_at": "2026-12-14T08:24:25.323492+00:00",
+    "used_cache": false,
     "hypotheses": [
       {
-        "id": "hyp-fe613d8f84e4b46bd350",
+        "id": "hyp-e63bc0dd7cb514fd9cff",
         "source": "gemini_structured",
         "spec": {
-          "family": "ema_trend",
+          "family": "rsi_reversal",
           "assets": [
             "ETH"
           ],
@@ -61364,10 +61401,10 @@
           "max_allocation": 0.5,
           "max_hold_days": 3,
           "confirmations": [
-            "positive_momentum"
+            "rsi_oversold"
           ]
         },
-        "rationale": "Rechercher une confirmation de tendance par moyenne mobile exponentielle sur Ethereum pour limiter l'exposition en tendance baissière.",
+        "rationale": "Identifier des rebonds potentiels sur ETHUSD uniquement lorsque le RSI indique une condition de survente prononcée, tout en limitant la détention à 3 jours pour réduire le coût des rotations.",
         "goal": null,
         "parent_ids": [],
         "test": {
@@ -61383,9 +61420,9 @@
         "provenance": {
           "provider": "gemini",
           "provider_source": "gemini_generate_content",
-          "model_called_at": "2026-12-14T02:44:20.845717+00:00",
-          "report_generated_at": "2026-12-14T05:34:16.135594+00:00",
-          "used_cache": true,
+          "model_called_at": "2026-12-14T08:24:25.323492+00:00",
+          "report_generated_at": "2026-12-14T08:24:25.323492+00:00",
+          "used_cache": false,
           "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
           "kind": "strategy_design"
         },
@@ -62307,11 +62344,11 @@
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-14T05:34:16.416100+00:00",
+    "collected_at": "2026-12-14T08:24:29.469342+00:00",
     "last_bar": "2026-12-13",
     "workflow": {
-      "run_id": "49220353456",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/49220353456",
+      "run_id": "49243743470",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/49243743470",
       "event": "workflow_dispatch",
       "state": "publication préparée"
     },
@@ -62321,7 +62358,7 @@
     },
     "error": null
   },
-  "generated_at": "2026-12-14T05:34:16.231868+00:00",
+  "generated_at": "2026-12-14T08:24:29.001922+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",
