@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-13T23:52:19.846583+00:00",
-  "research_date_utc": "2026-12-13",
-  "review_slot": "2026-12-13T18:00Z",
-  "model_last_called_at": "2026-12-13T20:18:21.150753+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-14T02:44:20.845717+00:00",
+  "research_date_utc": "2026-12-14",
+  "review_slot": "2026-12-14T00:00Z",
+  "model_last_called_at": "2026-12-14T02:44:20.845717+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-13T20:18:21.150753+00:00",
+  "last_attempt_at": "2026-12-14T02:44:20.845717+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse du laboratoire Seiko au 11 décembre 2026 : les robots basés sur des règles dynamiques (momentum, RSI, breakout) affichent des pertes nettes et des drawdowns substantiels sur l'ensemble des cryptomonnaies étudiées (BTCUSD, ETHUSD, SOLUSD), souvent supplantés par les témoins de détention pure (hold) ou alourdis par les frottements de frais. L'examen des historiques journaliers et des données prospectives (v3) confirme la sensibilité accrue aux frais de transaction et l'absence de robustesse trans-régime, en particulier en période de forte volatilité baissière. Aucune stratégie ne peut être qualifiée de rentable de manière garantie.",
+  "summary": "Analyse quantitative du laboratoire Seiko au 11 décembre 2026. Les robots basés sur des règles dynamiques (momentum, RSI, breakout, scalping) affichent globalement des pertes nettes et des drawdowns sévères sur l'échantillon historique (souvent supérieurs à 80 %), subissant l'impact cumulé des frais et de la forte volatilité baissière observée sur BTC, ETH et SOL (volatilité annualisée à 30 jours entre 79 % et 92 %). Les témoins hold confirment la difficulté des régimes de tendance baissière récente (-11 % à -15 % sur 7 jours). Les tests prospectifs v3 et les fenêtres d'entraînement soulignent la sensibilité aux frais et la rareté des exécutions rentables après double coût. Aucune stratégie ne prouve une robustesse future.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -108,23 +108,23 @@
     {
       "asset": "BTCUSD",
       "logic": "volatility_gate",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Filtrer les entrées lorsque la volatilité dépasse les seuils critiques pour réduire la rotation excessive et limiter l'impact des frais sur BTCUSD.",
+      "lookback_days": 40,
+      "threshold_pct": 2.0,
+      "max_hold_days": 7,
+      "rationale": "Évaluer une porte de volatilité calme pour éviter les périodes de forte dégradation des cours observées sur Bitcoin.",
       "confirmations": [
         "quiet_volatility"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 10,
-      "threshold_pct": 0.5,
-      "max_hold_days": 1,
-      "rationale": "Capturer des rebonds de court terme sur des niveaux de survente stricts tout en minimisant l'exposition temporelle sur ETHUSD.",
+      "logic": "ema_trend",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Rechercher une confirmation de tendance par moyenne mobile exponentielle sur Ethereum pour limiter l'exposition en tendance baissière.",
       "confirmations": [
-        "rsi_oversold"
+        "positive_momentum"
       ]
     }
   ],
