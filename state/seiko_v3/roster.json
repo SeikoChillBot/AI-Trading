@@ -60513,6 +60513,46 @@
       "source": "gemini_structured",
       "parent_ids": [],
       "recorded_at": "2026-12-14"
+    },
+    {
+      "id": "hyp-6a37a18bf77fdff5b284",
+      "spec": {
+        "family": "volatility_gate",
+        "assets": [
+          "BTC"
+        ],
+        "lookback": 40,
+        "threshold": 0.02,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 3,
+        "confirmations": [
+          "quiet_volatility"
+        ]
+      },
+      "source": "gemini_structured",
+      "parent_ids": [],
+      "recorded_at": "2026-12-14"
+    },
+    {
+      "id": "hyp-5989c995c6961d73d81d",
+      "spec": {
+        "family": "rsi_reversal",
+        "assets": [
+          "ETH"
+        ],
+        "lookback": 20,
+        "threshold": 0.01,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 1,
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "source": "gemini_structured",
+      "parent_ids": [],
+      "recorded_at": "2026-12-14"
     }
   ],
   "consumed_hypotheses": [
@@ -61024,6 +61064,52 @@
       "closed_trades": 8,
       "filled_orders": 16,
       "drawdown_pct": 6.52602486,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-6a37a18bf77fdff5b284",
+      "source": "gemini_structured",
+      "family": "volatility_gate",
+      "assets": [
+        "BTC"
+      ],
+      "recorded_at": "2026-12-14",
+      "evaluated_on": "2026-12-14",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -4.86483284,
+      "double_fee_net_pct": -10.17822326,
+      "hold_net_pct": -6.45934766,
+      "cash_net_pct": 0.0,
+      "closed_trades": 12,
+      "filled_orders": 25,
+      "drawdown_pct": 6.72898496,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-5989c995c6961d73d81d",
+      "source": "gemini_structured",
+      "family": "rsi_reversal",
+      "assets": [
+        "ETH"
+      ],
+      "recorded_at": "2026-12-14",
+      "evaluated_on": "2026-12-14",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -7.06026981,
+      "double_fee_net_pct": -10.86506282,
+      "hold_net_pct": 8.25317867,
+      "cash_net_pct": 0.0,
+      "closed_trades": 15,
+      "filled_orders": 30,
+      "drawdown_pct": 7.72801182,
       "redundant_with": []
     }
   ]
