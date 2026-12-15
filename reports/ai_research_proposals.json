@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-15T10:16:23.423022+00:00",
+  "generated_at": "2026-12-15T12:45:39.478749+00:00",
   "research_date_utc": "2026-12-15",
-  "review_slot": "2026-12-15T06:00Z",
-  "model_last_called_at": "2026-12-15T07:26:05.590257+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-15T12:00Z",
+  "model_last_called_at": "2026-12-15T12:45:39.478749+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-15T07:26:05.590257+00:00",
+  "last_attempt_at": "2026-12-15T12:45:39.478749+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques de Seiko révèle une persistance des rendements nets négatifs et des drawdowns prononcés sur BTCUSD, ETHUSD et SOLUSD, reflétant un régime de forte volatilité et de tendance baissière marquée. Les données historiques montrent que la majorité des stratégies testées échouent aux critères de robustesse face aux coûts de transaction et aux doubles frais. Le benchmark de formation (training_bench) confirme que de nombreuses configurations génèrent des pertes nettes ou sous-performent le simple achat-conservation (Hold), soulignant les limites des optimisations répétées sur les mêmes fenêtres. Aucune rentabilité future ne peut être garantie et la prudence est de mise face aux hypothèses de trading actif.",
+  "summary": "L'analyse des données de Seiko montre des régimes baissiers persistants sur les actifs crypto (BTC, ETH, SOL) avec des volatilités annualisées élevées comprises entre 79% et 92%. Les robots de trading systématique (momentum, reversion, breakout, RSI) affichent globalement des performances nettes négatives et des drawdowns prononcés (souvent supérieurs à 80%), soulignant la sensibilité critique aux coûts de transaction et la difficulté à surmonter une détention simple (Hold) dans un marché en tendance baissière. Les analyses historiques et prospectives révèlent que les stratégies testées échouent fréquemment aux critères de rentabilité nette après frais doublés, confirmant l'absence de robustesse universelle des signaux actuels.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -107,24 +107,24 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
+      "logic": "volatility_gate",
+      "lookback_days": 40,
+      "threshold_pct": 2.0,
       "max_hold_days": 3,
-      "rationale": "Tester une logique de retournement basée sur un RSI survendu avec une fenêtre de 20 jours et un filtre de confirmation pour limiter les faux signaux en régime de forte volatilité baissière.",
+      "rationale": "Filtrer les entrées en période de haute volatilité pour limiter l'exposition lors des phases de fort décrochage sur le Bitcoin.",
       "confirmations": [
-        "rsi_oversold"
+        "quiet_volatility"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "ema_trend",
-      "lookback_days": 40,
-      "threshold_pct": 2.0,
-      "max_hold_days": 7,
-      "rationale": "Évaluer une approche de suivi de tendance par moyenne mobile exponentielle sur 40 jours avec confirmation de momentum positif pour identifier des mouvements durables tout en filtrant le bruit.",
+      "logic": "rsi_reversal",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Capturer de potentiels rebonds de survente sur Ethereum tout en imposant une durée de détention courte pour maîtriser le risque de drawdown.",
       "confirmations": [
-        "positive_momentum"
+        "rsi_oversold"
       ]
     }
   ],
