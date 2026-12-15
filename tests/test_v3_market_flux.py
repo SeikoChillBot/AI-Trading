@@ -61,6 +61,67 @@ class FluxTests(unittest.TestCase):
         self.assertEqual(result["status"], "partial")
         self.assertEqual(result["observed_trades"], 2)
 
+    @patch.object(m, "PAGE", 1)
+    def test_busy_window_extends_beyond_legacy_eight_pages(self):
+        requests = []
+        def fetch(method, **params):
+            requests.append(params["since"])
+            n = len(requests)
+            t = START + n * 100 if n < 12 else START + 1800
+            return [trade(t, n)], t * 10**9
+        result = m.prints(fetch, "X", START, START+1800, clock=lambda: 0)
+        self.assertEqual(len(requests), 12)
+        self.assertEqual(result["status"], "observed")
+        self.assertEqual(result["observed_trades"], 11)
+        self.assertEqual(result["large_prints_100k_usd"], 11)
+
+    @patch.object(m, "PAGE", 1)
+    def test_hot_window_still_stops_at_hard_page_cap(self):
+        requests = []
+        def fetch(method, **params):
+            requests.append(params["since"])
+            n = len(requests)
+            t = START + n
+            return [trade(t, n)], t * 10**9
+        result = m.prints(fetch, "X", START, START+1800, clock=lambda: 0)
+        self.assertEqual(len(requests), 16)
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["reason"], "page_cap")
+        self.assertEqual(result["large_prints_100k_usd"], 16)
+        self.assertEqual(result["coverage_to"], m.utc(START+16))
+
+    @patch.object(m, "PAGE", 1)
+    def test_deadline_preserves_partial_counts_and_coverage(self):
+        elapsed = [0]
+        requests = []
+        def fetch(method, **params):
+            requests.append(params["since"])
+            n = len(requests)
+            elapsed[0] += 15
+            t = START + n * 10
+            return [trade(t, n)], t * 10**9
+        result = m.prints(fetch, "X", START, START+1800, clock=lambda: elapsed[0])
+        self.assertEqual(len(requests), 4)
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["reason"], "time_budget")
+        self.assertEqual(result["observed_trades"], 4)
+        self.assertEqual(result["coverage_to"], m.utc(START+40))
+        # A later asset gets a fresh deadline, not the previous asset's remainder.
+        result = m.prints(fetch, "Y", START, START+1800, clock=lambda: elapsed[0])
+        self.assertEqual(len(requests), 8)
+        self.assertEqual(result["observed_trades"], 4)
+
+    @patch.object(m, "PAGE", 2)
+    def test_normal_window_does_not_request_extra_pages(self):
+        requests = []
+        def fetch(method, **params):
+            requests.append(params["since"])
+            return [trade(START+1800, 1)], (START+1800)*10**9
+        result = m.prints(fetch, "X", START, START+1800, clock=lambda: 0)
+        self.assertEqual(len(requests), 1)
+        self.assertEqual(result["status"], "observed")
+        self.assertEqual(result["observed_trades"], 0)
+
     @patch.object(m, "atomic_json")
     @patch.object(Path, "exists", return_value=True)
     def test_retry_does_not_change_archive(self, _exists, output):
