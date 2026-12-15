@@ -60983,6 +60983,46 @@
       "source": "gemini_structured",
       "parent_ids": [],
       "recorded_at": "2026-12-15"
+    },
+    {
+      "id": "hyp-47642eb12b01c884a4cd",
+      "spec": {
+        "family": "rsi_reversal",
+        "assets": [
+          "BTC"
+        ],
+        "lookback": 20,
+        "threshold": 0.01,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 3,
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      },
+      "source": "gemini_structured",
+      "parent_ids": [],
+      "recorded_at": "2026-12-15"
+    },
+    {
+      "id": "hyp-269fcb4977a0f77a464d",
+      "spec": {
+        "family": "ema_trend",
+        "assets": [
+          "ETH"
+        ],
+        "lookback": 40,
+        "threshold": 0.02,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 7,
+        "confirmations": [
+          "positive_momentum"
+        ]
+      },
+      "source": "gemini_structured",
+      "parent_ids": [],
+      "recorded_at": "2026-12-15"
     }
   ],
   "consumed_hypotheses": [
@@ -61586,6 +61626,52 @@
       "closed_trades": 9,
       "filled_orders": 18,
       "drawdown_pct": 3.97101418,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-47642eb12b01c884a4cd",
+      "source": "gemini_structured",
+      "family": "rsi_reversal",
+      "assets": [
+        "BTC"
+      ],
+      "recorded_at": "2026-12-15",
+      "evaluated_on": "2026-12-15",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -5.10263148,
+      "double_fee_net_pct": -6.71322391,
+      "hold_net_pct": -6.45934766,
+      "cash_net_pct": 0.0,
+      "closed_trades": 5,
+      "filled_orders": 10,
+      "drawdown_pct": 5.73769325,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-269fcb4977a0f77a464d",
+      "source": "gemini_structured",
+      "family": "ema_trend",
+      "assets": [
+        "ETH"
+      ],
+      "recorded_at": "2026-12-15",
+      "evaluated_on": "2026-12-15",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": 1.55043708,
+      "double_fee_net_pct": -2.8191944,
+      "hold_net_pct": 8.25317867,
+      "cash_net_pct": 0.0,
+      "closed_trades": 6,
+      "filled_orders": 13,
+      "drawdown_pct": 2.84079705,
       "redundant_with": []
     }
   ]
