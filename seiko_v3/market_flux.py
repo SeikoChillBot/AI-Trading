@@ -14,7 +14,10 @@ from urllib.parse import urlencode
 from urllib.request import urlopen
 
 PAIRS = {"BTC": "XBTUSD", "ETH": "ETHUSD", "SOL": "SOLUSD"}
-PERIOD, PAGE, MAX_PAGES = 1800, 1000, 8
+PERIOD, PAGE, MAX_PAGES = 1800, 1000, 16
+# Per-asset soft deadline: an in-flight request may take up to its timeout.
+# Normal windows still stop at the first page reaching the interval end.
+PRINTS_BUDGET_SECONDS = 60
 API = "https://api.kraken.com/0/public/"
 SCHEMA = 1
 
@@ -69,13 +72,19 @@ def volume(rows, start):
                       robust_z=robust_z, unusual=bool(ratio is not None and ratio >= 2 and robust_z is not None and robust_z >= 3))
     return result
 
-def prints(fetch, pair, start, end, cap=MAX_PAGES):
+def prints(fetch, pair, start, end, cap=MAX_PAGES, *, clock=time.monotonic):
     cursor = start * 10**9
     seen = set()
     pages, largest, big, count = 0, None, 0, 0
     coverage_to, status, reason = start, "partial", "page_cap"
     previous_time = Decimal(start)
+    deadline = clock() + PRINTS_BUDGET_SECONDS
     for _ in range(cap):
+        # Never skip the initial page; only extend while the per-asset budget allows.
+        # Every asset gets its own deadline so BTC cannot starve ETH or SOL.
+        if pages and clock() >= deadline:
+            reason = "time_budget"
+            break
         try:
             rows, next_cursor = fetch("Trades", pair=pair, since=str(cursor), count=PAGE)
             next_cursor = int(next_cursor)

@@ -35,7 +35,7 @@ async function load() {
     add(card, "p", p.status === "observed" ? "Échanges couverts sur le créneau." :
       p.status === "partial" ? "Couverture partielle jusqu'au " + date(p.coverage_to) + "." : "Échanges indisponibles.");
     if (Number.isInteger(p.large_prints_100k_usd)) {
-      add(card, "p", p.large_prints_100k_usd + " grand(s) échange(s) observé(s) • plus gros : " + usd(p.largest_print_usd));
+      add(card, "p", (p.status === "partial" ? "Au moins " : "") + p.large_prints_100k_usd + " grand(s) échange(s) observé(s) • plus gros observé : " + usd(p.largest_print_usd));
     }
     assets.append(card);
   }
