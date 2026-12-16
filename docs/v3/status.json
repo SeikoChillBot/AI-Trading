@@ -62419,57 +62419,13 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-16T12:34:53.453735+00:00",
+    "generated_at": "2026-12-16T15:20:44.624221+00:00",
     "provider": "gemini",
-    "state": "gemini_hypotheses_available",
+    "state": "no_new_compatible_hypotheses",
     "availability_reason": null,
     "model_called_at": "2026-12-16T12:34:47.278716+00:00",
-    "used_cache": false,
-    "hypotheses": [
-      {
-        "id": "hyp-e0c0ef32cd7c27a0f05f",
-        "source": "gemini_structured",
-        "spec": {
-          "family": "volatility_gate",
-          "assets": [
-            "BTC"
-          ],
-          "lookback": 20,
-          "threshold": 0.02,
-          "rebalance_days": 1,
-          "max_allocation": 0.5,
-          "max_hold_days": 3,
-          "confirmations": [
-            "quiet_volatility"
-          ]
-        },
-        "rationale": "Filtrer les entrées en période de forte volatilité pour limiter les faux signaux de breakout et réduire la fréquence des transactions coûteuses.",
-        "goal": null,
-        "parent_ids": [],
-        "test": {
-          "controls": [
-            "hold",
-            "cash"
-          ],
-          "cost_multiplier_stress": 2,
-          "historical_window": "chronological_holdout_not_proof",
-          "forward_window": "freeze_before_new_closed_observations",
-          "do_not_promote": true
-        },
-        "provenance": {
-          "provider": "gemini",
-          "provider_source": "gemini_generate_content",
-          "model_called_at": "2026-12-16T12:34:47.278716+00:00",
-          "report_generated_at": "2026-12-16T12:34:47.278716+00:00",
-          "used_cache": false,
-          "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
-          "kind": "strategy_design"
-        },
-        "status": "proposed_not_tested",
-        "paper_only": true,
-        "real_orders": false
-      }
-    ],
+    "used_cache": true,
+    "hypotheses": [],
     "findings": [
       {
         "robot_id": "v3-d1eb3b02ad3165c71fd1",
@@ -63372,16 +63328,22 @@
         "causal_claim": false
       }
     ],
-    "rejections": []
+    "rejections": [
+      {
+        "kind": "strategy_design",
+        "index": 0,
+        "reason": "already_seen"
+      }
+    ]
   },
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-16T12:34:53.905678+00:00",
+    "collected_at": "2026-12-16T15:20:44.779765+00:00",
     "last_bar": "2026-12-15",
     "workflow": {
-      "run_id": "49797733949",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/49797733949",
+      "run_id": "49831305112",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/49831305112",
       "event": "workflow_dispatch",
       "state": "publication préparée"
     },
@@ -63391,7 +63353,7 @@
     },
     "error": null
   },
-  "generated_at": "2026-12-16T12:34:53.453735+00:00",
+  "generated_at": "2026-12-16T15:20:44.624221+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",
