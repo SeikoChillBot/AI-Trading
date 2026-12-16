@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T09:48:12.325932+00:00",
+  "generated_at": "2026-12-16T12:34:47.278716+00:00",
   "research_date_utc": "2026-12-16",
-  "review_slot": "2026-12-16T06:00Z",
-  "model_last_called_at": "2026-12-16T09:48:12.325932+00:00",
+  "review_slot": "2026-12-16T12:00Z",
+  "model_last_called_at": "2026-12-16T12:34:47.278716+00:00",
   "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
-  "attempts_in_slot": 2,
-  "last_attempt_at": "2026-12-16T09:48:12.325932+00:00",
+  "attempts_in_slot": 1,
+  "last_attempt_at": "2026-12-16T12:34:47.278716+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des données de Seiko met en évidence un régime persistant de tendance baissière et de forte volatilité annualisée sur BTCUSD, ETHUSD et SOLUSD (dépassant 75% à 90%). Les historiques OOS et les tests prospectifs montrent que la quasi-totalité des robots actifs subissent des pertes nettes importantes et des drawdowns sévères, souvent aggravés par les frais de transaction. Aucun signal historique ou prospectif ne garantit une rentabilité future. Les stratégies de type Hold et Cash continuent d'agir comme témoins indispensables pour mesurer l'impact des coûts de rotation.",
+  "summary": "L'analyse des robots de laboratoire Seiko et des données de marché prospectives met en évidence un régime global de tendance baissière et de forte volatilité annualisée (dépassant 85-90 % sur BTC et SOL). Les robots actifs affichent des performances historiques négatives et des drawdowns profonds, confirmant la sensibilité aux frais et la difficulté de battre durablement une stratégie de détention passive (Hold). L'examen des fenêtres OOS et des tests de stress (y compris les doubles frais) montre que la majorité des stratégies testées échouent sur les critères de robustesse. Aucune stratégie ne garantit un rendement futur et la répétition des tests sur les mêmes holdouts présente un risque de sur-optimisation.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -109,22 +109,11 @@
       "asset": "BTCUSD",
       "logic": "volatility_gate",
       "lookback_days": 20,
-      "threshold_pct": 1.0,
+      "threshold_pct": 2.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les périodes de forte volatilité pour limiter l'exposition en tendance baissière tout en contrôlant la fréquence des ordres.",
+      "rationale": "Filtrer les entrées en période de forte volatilité pour limiter les faux signaux de breakout et réduire la fréquence des transactions coûteuses.",
       "confirmations": [
         "quiet_volatility"
-      ]
-    },
-    {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 10,
-      "threshold_pct": 0.5,
-      "max_hold_days": 1,
-      "rationale": "Chercher de potentielles micro-rebonds suite à des conditions de survente à court terme, soumis à une validation stricte post-frais.",
-      "confirmations": [
-        "rsi_oversold"
       ]
     }
   ],

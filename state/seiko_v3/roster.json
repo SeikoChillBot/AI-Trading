@@ -61413,6 +61413,26 @@
       "source": "gemini_structured",
       "parent_ids": [],
       "recorded_at": "2026-12-15"
+    },
+    {
+      "id": "hyp-e0c0ef32cd7c27a0f05f",
+      "spec": {
+        "family": "volatility_gate",
+        "assets": [
+          "BTC"
+        ],
+        "lookback": 20,
+        "threshold": 0.02,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 3,
+        "confirmations": [
+          "quiet_volatility"
+        ]
+      },
+      "source": "gemini_structured",
+      "parent_ids": [],
+      "recorded_at": "2026-12-16"
     }
   ],
   "consumed_hypotheses": [
@@ -62062,6 +62082,29 @@
       "closed_trades": 6,
       "filled_orders": 13,
       "drawdown_pct": 2.84079705,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-e0c0ef32cd7c27a0f05f",
+      "source": "gemini_structured",
+      "family": "volatility_gate",
+      "assets": [
+        "BTC"
+      ],
+      "recorded_at": "2026-12-16",
+      "evaluated_on": "2026-12-16",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -7.50006969,
+      "double_fee_net_pct": -11.34157161,
+      "hold_net_pct": -6.45934766,
+      "cash_net_pct": 0.0,
+      "closed_trades": 11,
+      "filled_orders": 22,
+      "drawdown_pct": 8.08821843,
       "redundant_with": []
     }
   ]
