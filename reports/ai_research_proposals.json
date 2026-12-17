@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-16T21:48:43.967682+00:00",
-  "research_date_utc": "2026-12-16",
-  "review_slot": "2026-12-16T18:00Z",
-  "model_last_called_at": "2026-12-16T18:11:43.825927+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-17T00:39:37.830120+00:00",
+  "research_date_utc": "2026-12-17",
+  "review_slot": "2026-12-17T00:00Z",
+  "model_last_called_at": "2026-12-17T00:39:37.830120+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-16T18:11:43.825927+00:00",
+  "last_attempt_at": "2026-12-17T00:39:37.830120+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots sur le laboratoire crypto montre une prédominance de rendements nets négatifs sur l'ensemble de l'historique disponible, avec des drawdowns élevés (souvent supérieurs à 80 % pour les stratégies de momentum et de RSI). Les témoins hold affichent également des pertes sensibles (BTC : -43,36 %, ETH : -39,62 %, SOL : -45,60 %), confirmant un régime de marché globalement baissier et fortement volatil. Les tests de résistance sur les coûts et les structures de stratégie montrent que l'augmentation des frais ou la récurrence de la recherche sur les mêmes jeux de données de référence surestiment fréquemment la robustesse apparente des règles. Aucune stratégie n'a démontré de supériorité prospective systématique et robuste face aux coûts de transaction et aux drawdowns. Le capital fictif de 20 USD par scénario sert uniquement à des fins d'observation prospective sans promesse de gain.",
+  "summary": "Analyse critique des données de laboratoire Seiko du 11 décembre 2026. Les robots de trading systématique (momentum, reversion, breakout, rsi) enregistrent des performances nettes négatives et des drawdowns prononcés sur les actifs BTCUSD, ETHUSD et SOLUSD, souvent inférieurs aux témoins Hold, reflétant un régime de forte volatilité baissière (volatilité annualisée 30j entre 79% et 92%, sentiment de peur extrême à 5). Les observations prospectives V3 et le benchmark d'entraînement montrent une forte proportion de cas sous le niveau de liquidités (cash) et des pertes après doublement des frais, confirmant la sensibilité aux coûts et l'absence de robustesse out-of-sample garantie. Aucune stratégie ne prouve une rentabilité future sans validation prospective indépendante.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,18 +111,18 @@
       "lookback_days": 20,
       "threshold_pct": 2.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées lorsque la volatilité annualisée dépasse les seuils critiques, limitant ainsi la participation aux mouvements de vente brutaux observés sur BTCUSD.",
+      "rationale": "Filtrer les périodes de forte volatilité pour réduire l'exposition sur BTCUSD lors des régimes de décroissance rapide et maîtriser les frais.",
       "confirmations": [
         "quiet_volatility"
       ]
     },
     {
       "asset": "ETHUSD",
-      "logic": "mean_reversion",
-      "lookback_days": 40,
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
       "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Identifier des rebonds potentiels sur des conditions de survente confirmées par le RSI sur une fenêtre de moyenne mobile intermédiaire, tout en maîtrisant la rotation des ordres.",
+      "max_hold_days": 1,
+      "rationale": "Capturer des micro-rebonds de survente en intraday sur ETHUSD en limitant le temps de détention pour réduire le risque de retournement.",
       "confirmations": [
         "rsi_oversold"
       ]
