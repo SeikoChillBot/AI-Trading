@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-17T04:19:41.668128+00:00",
+  "generated_at": "2026-12-17T07:14:46.555745+00:00",
   "research_date_utc": "2026-12-17",
-  "review_slot": "2026-12-17T00:00Z",
-  "model_last_called_at": "2026-12-17T00:39:37.830120+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-17T06:00Z",
+  "model_last_called_at": "2026-12-17T07:14:46.555745+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-17T00:39:37.830120+00:00",
+  "last_attempt_at": "2026-12-17T07:14:46.555745+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des données de laboratoire Seiko du 11 décembre 2026. Les robots de trading systématique (momentum, reversion, breakout, rsi) enregistrent des performances nettes négatives et des drawdowns prononcés sur les actifs BTCUSD, ETHUSD et SOLUSD, souvent inférieurs aux témoins Hold, reflétant un régime de forte volatilité baissière (volatilité annualisée 30j entre 79% et 92%, sentiment de peur extrême à 5). Les observations prospectives V3 et le benchmark d'entraînement montrent une forte proportion de cas sous le niveau de liquidités (cash) et des pertes après doublement des frais, confirmant la sensibilité aux coûts et l'absence de robustesse out-of-sample garantie. Aucune stratégie ne prouve une rentabilité future sans validation prospective indépendante.",
+  "summary": "L'analyse des robots de laboratoire Seiko sur les cryptomonnaies (BTCUSD, ETHUSD, SOLUSD) montre des performances globalement négatives sur les périodes historiques et de test en cours, fortement impactées par les régimes baissiers et la volatilité élevée (entre 79% et 92% annualisée). Les stratégies actives (momentum, RSI, breakout) enregistrent des pertes importantes et des drawdowns prononcés (souvent supérieurs à 80%), soulignant la sensibilité aux frais de transaction et le coût des rotations fréquentes. Les témoins Hold conservent des pertes substantielles mais affichent dans plusieurs cas une meilleure résilience relative que les robots hyper-actifs. L'analyse des données prospectives et des diagnostics d'entraînement (training_bench) confirme que la plupart des familles de stratégies (rsi_reversal, volatility_gate, mean_reversion) peinent à battre le simple achat-conservation ou le maintien en liquidités après application des frais et stress des coûts. Aucune règle n'est consid",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -106,23 +106,24 @@
   "desk_notes": [],
   "strategy_designs": [
     {
-      "asset": "BTCUSD",
+      "asset": "ETHUSD",
       "logic": "volatility_gate",
       "lookback_days": 20,
-      "threshold_pct": 2.0,
+      "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les périodes de forte volatilité pour réduire l'exposition sur BTCUSD lors des régimes de décroissance rapide et maîtriser les frais.",
+      "rationale": "Filtrer les entrées sur ETHUSD en période de volatilité calme combinée à un RSI survendu pour éviter les faux signaux de breakout en forte tendance baissière, visant une meilleure maîtrise du drawdown.",
       "confirmations": [
-        "quiet_volatility"
+        "quiet_volatility",
+        "rsi_oversold"
       ]
     },
     {
-      "asset": "ETHUSD",
+      "asset": "BTCUSD",
       "logic": "rsi_reversal",
       "lookback_days": 10,
-      "threshold_pct": 1.0,
+      "threshold_pct": 0.5,
       "max_hold_days": 1,
-      "rationale": "Capturer des micro-rebonds de survente en intraday sur ETHUSD en limitant le temps de détention pour réduire le risque de retournement.",
+      "rationale": "Tester une réaction de retour à la moyenne à très court terme (1 jour) sur BTCUSD lors de conditions de survente prononcée, avec un seuil strict pour limiter la fréquence des transactions et l'impact des frais.",
       "confirmations": [
         "rsi_oversold"
       ]
