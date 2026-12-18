@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T14:13:12.455586+00:00",
+  "generated_at": "2026-12-18T16:18:35.138462+00:00",
   "research_date_utc": "2026-12-18",
   "review_slot": "2026-12-18T12:00Z",
-  "model_last_called_at": null,
+  "model_last_called_at": "2026-12-18T16:18:35.138462+00:00",
   "used_cache": false,
-  "last_http_status": 503,
-  "error_type": "HTTPError",
-  "error_code": "UNAVAILABLE",
-  "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-18T14:13:12.455586+00:00",
-  "source": "deterministic_fallback",
-  "state": "model_reflection_failed",
+  "last_http_status": null,
+  "error_type": null,
+  "error_code": null,
+  "attempts_in_slot": 2,
+  "last_attempt_at": "2026-12-18T16:18:35.138462+00:00",
+  "source": "gemini_generate_content",
+  "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse Gemini indisponible (HTTPError, HTTP 503). Repli sur les tests statistiques.",
+  "summary": "L'analyse quantitative des robots et de la mémoire scientifique du laboratoire Seiko met en évidence un régime de marché fortement baissier et volatil sur les actifs crypto (BTCUSD, ETHUSD, SOLUSD) à la date du 11 décembre 2026. L'indice de peur et de cupidité est à 5, et les variations sur 30 jours affichent des baisses prononcées comprises entre -29% et -36% avec des volatilités annualisées dépassant les 79%. Sur l'échantillon historique et prospectif, la quasi-totalité des stratégies actives (momentum, retour à la moyenne, breakout, RSI) subit des rendements nets négatifs substantiels et des drawdowns élevés, dépassant souvent les pertes des simples témoins Hold de référence. Les analyses sur la sensibilité aux frais et les tests hors échantillon (OOS) confirment qu'aucune stratégie actuelle ne démontre une robustesse suffisante face aux coûts de transaction et au stress de marché, les hypothèses de recherche antérieures échouant systématiquement sur les critères de rentabilité nett",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -100,51 +100,34 @@
     "eligible_for_automatic_promotion": false,
     "risk_note": "Repeated research on the same holdouts can overfit. Further untouched data and prospective validation are required."
   },
-  "experiments": [
+  "experiments": [],
+  "bot_adjustments": [],
+  "scenario_proposals": [],
+  "desk_notes": [],
+  "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "title": "Contrôler la robustesse historique de BTCUSD",
-      "hypothesis": "Les paramètres actuels peuvent être sensibles aux frais et au régime de marché.",
-      "experiment": "Comparer le témoin Hold, les frais actuels et doublés, puis attendre des données prospectives jamais utilisées pour choisir les seuils.",
-      "rejection_rule": "Rejeter si la performance nette ou la résistance aux frais ne s'améliore pas hors échantillon.",
-      "evidence_state": "non_validated",
-      "blocking_checks": [
-        "twenty_or_more_closed_trades",
-        "positive_average_net_return",
-        "positive_average_with_double_costs"
+      "logic": "volatility_gate",
+      "lookback_days": 20,
+      "threshold_pct": 2.0,
+      "max_hold_days": 3,
+      "rationale": "Filtrer les périodes de volatilité excessive sur BTCUSD pour limiter l'exposition en régime de forte baisse, en s'appuyant sur un seuil de volatilité calme pour exiger une confirmation avant toute tentative de positionnement spot.",
+      "confirmations": [
+        "quiet_volatility"
       ]
     },
     {
       "asset": "ETHUSD",
-      "title": "Contrôler la robustesse historique de ETHUSD",
-      "hypothesis": "Les paramètres actuels peuvent être sensibles aux frais et au régime de marché.",
-      "experiment": "Comparer le témoin Hold, les frais actuels et doublés, puis attendre des données prospectives jamais utilisées pour choisir les seuils.",
-      "rejection_rule": "Rejeter si la performance nette ou la résistance aux frais ne s'améliore pas hors échantillon.",
-      "evidence_state": "non_validated",
-      "blocking_checks": [
-        "twenty_or_more_closed_trades",
-        "positive_average_with_double_costs"
-      ]
-    },
-    {
-      "asset": "SOLUSD",
-      "title": "Contrôler la robustesse historique de SOLUSD",
-      "hypothesis": "Les paramètres actuels peuvent être sensibles aux frais et au régime de marché.",
-      "experiment": "Comparer le témoin Hold, les frais actuels et doublés, puis attendre des données prospectives jamais utilisées pour choisir les seuils.",
-      "rejection_rule": "Rejeter si la performance nette ou la résistance aux frais ne s'améliore pas hors échantillon.",
-      "evidence_state": "non_validated",
-      "blocking_checks": [
-        "twenty_or_more_closed_trades",
-        "positive_average_net_return",
-        "positive_average_with_double_costs",
-        "drawdown_below_20_pct"
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
+      "threshold_pct": 1.0,
+      "max_hold_days": 1,
+      "rationale": "Tester une logique de retournement de court terme conditionnée par un RSI survendu sur ETHUSD, afin de mesurer la sélectivité des ordres et la résistance aux frais face au scénario de vente massive.",
+      "confirmations": [
+        "rsi_oversold"
       ]
     }
   ],
-  "bot_adjustments": [],
-  "scenario_proposals": [],
-  "desk_notes": [],
-  "strategy_designs": [],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
