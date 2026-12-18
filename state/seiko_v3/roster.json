@@ -62274,6 +62274,46 @@
       "source": "gemini_structured",
       "parent_ids": [],
       "recorded_at": "2026-12-17"
+    },
+    {
+      "id": "hyp-88e61d8824e5088f6294",
+      "spec": {
+        "family": "trend",
+        "assets": [
+          "BTC"
+        ],
+        "lookback": 40,
+        "threshold": 0.02,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 7,
+        "confirmations": [
+          "quiet_volatility"
+        ]
+      },
+      "source": "gemini_structured",
+      "parent_ids": [],
+      "recorded_at": "2026-12-18"
+    },
+    {
+      "id": "hyp-294353c9facf51daa059",
+      "spec": {
+        "family": "volatility_gate",
+        "assets": [
+          "ETH"
+        ],
+        "lookback": 20,
+        "threshold": 0.01,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 3,
+        "confirmations": [
+          "active_volatility"
+        ]
+      },
+      "source": "gemini_structured",
+      "parent_ids": [],
+      "recorded_at": "2026-12-18"
     }
   ],
   "consumed_hypotheses": [
@@ -63015,6 +63055,52 @@
       "closed_trades": 15,
       "filled_orders": 30,
       "drawdown_pct": 8.053711,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-88e61d8824e5088f6294",
+      "source": "gemini_structured",
+      "family": "trend",
+      "assets": [
+        "BTC"
+      ],
+      "recorded_at": "2026-12-18",
+      "evaluated_on": "2026-12-18",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -4.56433416,
+      "double_fee_net_pct": -10.2171657,
+      "hold_net_pct": -6.45934766,
+      "cash_net_pct": 0.0,
+      "closed_trades": 7,
+      "filled_orders": 15,
+      "drawdown_pct": 8.19559657,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-294353c9facf51daa059",
+      "source": "gemini_structured",
+      "family": "volatility_gate",
+      "assets": [
+        "ETH"
+      ],
+      "recorded_at": "2026-12-18",
+      "evaluated_on": "2026-12-18",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -1.8349893,
+      "double_fee_net_pct": -2.69436433,
+      "hold_net_pct": 8.25317867,
+      "cash_net_pct": 0.0,
+      "closed_trades": 1,
+      "filled_orders": 2,
+      "drawdown_pct": 1.83558214,
       "redundant_with": []
     }
   ]
