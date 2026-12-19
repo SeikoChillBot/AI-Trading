@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-18T22:05:30.587308+00:00",
-  "research_date_utc": "2026-12-18",
-  "review_slot": "2026-12-18T18:00Z",
-  "model_last_called_at": "2026-12-18T19:05:17.974648+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-19T00:51:58.963370+00:00",
+  "research_date_utc": "2026-12-19",
+  "review_slot": "2026-12-19T00:00Z",
+  "model_last_called_at": "2026-12-19T00:51:58.963370+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-18T19:05:17.974648+00:00",
+  "last_attempt_at": "2026-12-19T00:51:58.963370+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots de laboratoire sur les actifs crypto (BTCUSD, ETHUSD, SOLUSD) montre une prédominance de rendements nets négatifs et de drawdowns importants sur les historiques observés. Les portefeuilles 'Hold' témoins accusent également des pertes substantielles, en phase avec un régime de marché globalement orienté à la baisse et une forte volatilité annualisée (dépassant 75-90%). Les stratégies dynamiques (momentum, RSI, breakout) subissent l'impact cumulé des frais et des faux signaux, sans surpasser de manière robuste et constante l'achat-conservation. Les tests prospectifs et l'analyse du banc d'entraînement (training_bench) confirment la sensibilité aux coûts et la rareté des configurations réellement supérioritaires après doublement des frais. Aucune stratégie ne présente de profil de rentabilité garanti.",
+  "summary": "L'analyse des robots de laboratoire Seiko sur les actifs crypto montre un régime de marché globalement baissier et fortement volatil (volatilité annualisée sur 30 jours supérieure à 75 % pour BTC, ETH et SOL). Les robots de type hold enregistrent des pertes importantes et des drawdowns élevés (par exemple, btc_hold affiche -43,35 % de rendement net et un drawdown de 49,73 %). Les stratégies actives (momentum, reversion, breakout, RSI) subissent également des drawdowns sévères, souvent supérieurs à 80 %, soulignant la difficulté de capturer des tendances saines ou des retournements rentables après frais dans ces conditions. Les observations prospectives V3 confirment une forte proportion d'échantillons insuffisants et de résultats inférieurs au cash, sans qu'aucune rentabilité ne soit garantie.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,7 +111,7 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées lors des régimes de volatilité extrême pour limiter l'impact des retournements brusques sur BTCUSD.",
+      "rationale": "Filtrer les entrées lorsque la volatilité est trop élevée pour éviter le bruit des fortes baisses, en se reposant sur un filtre de calme relatif.",
       "confirmations": [
         "quiet_volatility"
       ]
@@ -122,7 +122,7 @@
       "lookback_days": 10,
       "threshold_pct": 0.5,
       "max_hold_days": 1,
-      "rationale": "Tester une réaction de court terme sur des conditions de survente confirmées sur ETHUSD, avec rotation rapide pour limiter l'exposition.",
+      "rationale": "Tester un retournement court terme sur des conditions de survente prononcées avec un horizon de détention minimal pour limiter l'exposition.",
       "confirmations": [
         "rsi_oversold"
       ]
