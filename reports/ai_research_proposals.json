@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T10:47:42.383406+00:00",
+  "generated_at": "2026-12-19T13:33:53.147006+00:00",
   "research_date_utc": "2026-12-19",
-  "review_slot": "2026-12-19T06:00Z",
-  "model_last_called_at": "2026-12-19T06:59:29.357494+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-19T12:00Z",
+  "model_last_called_at": "2026-12-19T13:33:53.147006+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-19T06:59:29.357494+00:00",
+  "last_attempt_at": "2026-12-19T13:33:53.147006+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques et des performances prospectives (V3) confirme un régime de marché baissier et fortement volatil sur BTCUSD, ETHUSD et SOLUSD (volatilité annualisée à 30 jours comprise entre 79% et 92%). La grande majorité des stratégies testées historiquement et prospectivement subissent des rendements négatifs et échouent à battre durablement le témoin Hold après frais de transaction. Aucun gain futur ne peut être garanti. Les robots de type 'hold' restent des témoins passifs immuables subissant les baisses du marché. L'examen des données d'entraînement et de recherche montre une sensibilité prononcée aux frais et aux coûts de rotation, invalidant toute promesse d'optimisation simple de la rentabilité. Aucune stratégie ne s'avère robuste de manière universelle sur toutes les fenêtres.",
+  "summary": "L'analyse des robots cryptographiques montre des rendements nets négatifs généralisés, amplifiés par des coûts de friction et des drawdowns importants (ex. BTC Momentum à -86.25% net). Les observations prospectives et les données d'entraînement confirment la sensibilité aux frais et la difficulté à battre systématiquement le témoin Hold sur toutes les fenêtres. Aucune stratégie ne prouve une robustesse future sans validation hors échantillon stricts.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -107,22 +107,22 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "trend_following",
-      "lookback_days": 40,
-      "threshold_pct": 2.0,
-      "max_hold_days": 7,
-      "rationale": "Tester si un suivi de tendance avec filtre de volatilité active sur BTCUSD permet de limiter les pertes nettes en période de forte baisse sans multiplier excessivement les frais de rotation.",
+      "logic": "volatility_gate",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Filtrer l'entrée par la volatilité passée pour réduire l'exposition lors des régimes de forte baisse observés sur les cryptos.",
       "confirmations": [
         "active_volatility"
       ]
     },
     {
-      "asset": "SOLUSD",
+      "asset": "ETHUSD",
       "logic": "rsi_reversal",
       "lookback_days": 10,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Examiner la réaction de SOLUSD face à des signaux de survente de court terme combinés à un seuil restrictif, afin d'observer la résistance aux coûts de transaction répétés.",
+      "threshold_pct": 0.5,
+      "max_hold_days": 1,
+      "rationale": "Capturer de potentiels rebonds de court terme en période de survente RSI tout en minimisant la durée de détention pour limiter les drawdowns.",
       "confirmations": [
         "rsi_oversold"
       ]
