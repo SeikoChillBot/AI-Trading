@@ -63838,100 +63838,13 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-19T06:59:33.155225+00:00",
+    "generated_at": "2026-12-19T07:59:31.163458+00:00",
     "provider": "gemini",
-    "state": "gemini_hypotheses_available",
+    "state": "no_new_compatible_hypotheses",
     "availability_reason": null,
     "model_called_at": "2026-12-19T06:59:29.357494+00:00",
-    "used_cache": false,
-    "hypotheses": [
-      {
-        "id": "hyp-41e545ec19186b094e41",
-        "source": "gemini_structured",
-        "spec": {
-          "family": "trend",
-          "assets": [
-            "BTC"
-          ],
-          "lookback": 40,
-          "threshold": 0.02,
-          "rebalance_days": 1,
-          "max_allocation": 0.5,
-          "max_hold_days": 7,
-          "confirmations": [
-            "active_volatility"
-          ]
-        },
-        "rationale": "Tester si un suivi de tendance avec filtre de volatilité active sur BTCUSD permet de limiter les pertes nettes en période de forte baisse sans multiplier excessivement les frais de rotation.",
-        "goal": null,
-        "parent_ids": [],
-        "test": {
-          "controls": [
-            "hold",
-            "cash"
-          ],
-          "cost_multiplier_stress": 2,
-          "historical_window": "chronological_holdout_not_proof",
-          "forward_window": "freeze_before_new_closed_observations",
-          "do_not_promote": true
-        },
-        "provenance": {
-          "provider": "gemini",
-          "provider_source": "gemini_generate_content",
-          "model_called_at": "2026-12-19T06:59:29.357494+00:00",
-          "report_generated_at": "2026-12-19T06:59:29.357494+00:00",
-          "used_cache": false,
-          "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
-          "kind": "strategy_design"
-        },
-        "status": "proposed_not_tested",
-        "paper_only": true,
-        "real_orders": false
-      },
-      {
-        "id": "hyp-e301d98e3d3d47b04d60",
-        "source": "gemini_structured",
-        "spec": {
-          "family": "rsi_reversal",
-          "assets": [
-            "SOL"
-          ],
-          "lookback": 10,
-          "threshold": 0.01,
-          "rebalance_days": 1,
-          "max_allocation": 0.5,
-          "max_hold_days": 3,
-          "confirmations": [
-            "rsi_oversold"
-          ]
-        },
-        "rationale": "Examiner la réaction de SOLUSD face à des signaux de survente de court terme combinés à un seuil restrictif, afin d'observer la résistance aux coûts de transaction répétés.",
-        "goal": null,
-        "parent_ids": [],
-        "test": {
-          "controls": [
-            "hold",
-            "cash"
-          ],
-          "cost_multiplier_stress": 2,
-          "historical_window": "chronological_holdout_not_proof",
-          "forward_window": "freeze_before_new_closed_observations",
-          "do_not_promote": true
-        },
-        "provenance": {
-          "provider": "gemini",
-          "provider_source": "gemini_generate_content",
-          "model_called_at": "2026-12-19T06:59:29.357494+00:00",
-          "report_generated_at": "2026-12-19T06:59:29.357494+00:00",
-          "used_cache": false,
-          "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
-          "kind": "strategy_design"
-        },
-        "status": "proposed_not_tested",
-        "paper_only": true,
-        "real_orders": false
-      }
-    ],
+    "used_cache": true,
+    "hypotheses": [],
     "findings": [
       {
         "robot_id": "v3-d1eb3b02ad3165c71fd1",
@@ -64856,17 +64769,28 @@
         "causal_claim": false
       }
     ],
-    "rejections": []
+    "rejections": [
+      {
+        "kind": "strategy_design",
+        "index": 0,
+        "reason": "already_seen"
+      },
+      {
+        "kind": "strategy_design",
+        "index": 1,
+        "reason": "already_seen"
+      }
+    ]
   },
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-19T06:59:33.522634+00:00",
+    "collected_at": "2026-12-19T07:59:31.326587+00:00",
     "last_bar": "2026-12-18",
     "workflow": {
-      "run_id": "50457236141",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/50457236141",
-      "event": "workflow_dispatch",
+      "run_id": "50462621895",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/50462621895",
+      "event": "schedule",
       "state": "publication préparée"
     },
     "alpha": {
@@ -64875,7 +64799,7 @@
     },
     "error": null
   },
-  "generated_at": "2026-12-19T06:59:33.155225+00:00",
+  "generated_at": "2026-12-19T07:59:31.163458+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",
