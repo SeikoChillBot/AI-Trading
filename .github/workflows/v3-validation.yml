@@ -24,5 +24,6 @@ jobs:
           python -m unittest project_alpha.test_alpha -v
           python -m compileall -q seiko_v3
           node --check docs/v3/lab.js
+          node --test tests/test_v3_lab_activity.cjs
       - name: Integration using immutable checked-in OHLC
         run: python -m unittest discover -s tests -p 'test_seiko_v3_publish.py' -v

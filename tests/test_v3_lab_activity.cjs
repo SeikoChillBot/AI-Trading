@@ -69,3 +69,12 @@ test("handles incomplete, unavailable, old and untrusted Kraken windows",()=>{
   assert.match(summary(status(),f)[key],/non renseigné/);
   assert.match(summary(status(),{})[key],/non renseigné/);
 });
+
+test("never substitutes a bar date, invalid date, or future time for report publication",()=>{
+  const s=status();
+  for (const invalid of [undefined,null,"2026-12-19","bad","2026-12-21T05:11:27Z"]) {
+    s.generated_at=invalid;
+    assert.equal(summary(s,{})["Rapport V3 publié"],"Non renseignée");
+  }
+  assert.match(code,/\$\("updated"\)\.textContent=publishedTime\(data\.generated_at\)/);
+});
