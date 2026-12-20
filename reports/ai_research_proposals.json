@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-20T05:55:06.672345+00:00",
+  "generated_at": "2026-12-20T08:47:17.545353+00:00",
   "research_date_utc": "2026-12-20",
-  "review_slot": "2026-12-20T00:00Z",
-  "model_last_called_at": "2026-12-20T01:57:28.315086+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-20T06:00Z",
+  "model_last_called_at": "2026-12-20T08:47:17.545353+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-20T01:57:28.315086+00:00",
+  "last_attempt_at": "2026-12-20T08:47:17.545353+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des robots et stratégies de laboratoire Seiko. Les données du 11 décembre 2026 confirment un régime de marché baissier marqué sur les cryptomonnaies (BTCUSD, ETHUSD, SOLUSD), avec des baisses sur 30 jours comprises entre -29.4 % et -36.4 % et une volatilité annualisée élevée (79 % à 92 %). La plupart des robots historiques et de momentum affichent des pertes nettes importantes et des drawdowns profonds dépassant 80 %, sous l'effet cumulé de la baisse des actifs et des coûts de transaction. L'analyse des tests hors échantillon (OOS) et du protocole V3 montre que l'immense majorité des règles (volatility_gate, rsi_reversal, trend) échouent à battre durablement l'actif sous-jacent (Hold) ou l'encaisse (Cash) après doublement des frais, ce qui confirme l'absence de robustesse universelle. La détention spot de trois jours ou les backtests itératifs ne constituent pas des preuves prospectives de rentabilité. Le capital fictif de 20 USD par scénario sert uniquement à des simu",
+  "summary": "L'analyse des robots cryptographiques et multi-actifs du laboratoire Seiko au 11 décembre 2026 montre des rendements nets négatifs globaux en période de repli de marché, avec des performances historiques et prospectives montrant une forte sensibilité aux frais et aux drawdowns importants (notamment sur BTCUSD, ETHUSD et SOLUSD). Les robots de type 'hold' et les stratégies automatisées échouent fréquemment à battre durablement une détention simple ou le cash sans une gestion rigoureuse des coûts et de la volatilité.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -109,9 +109,9 @@
       "asset": "BTCUSD",
       "logic": "volatility_gate",
       "lookback_days": 20,
-      "threshold_pct": 2.0,
+      "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées sur BTCUSD en période de volatilité extrême en n'autorisant les positions que lorsque la volatilité se détend sous un seuil critique, afin de limiter l'exposition aux drawdowns profonds observés dans les régimes de baisse.",
+      "rationale": "Filtrer les entrées en période de haute volatilité pour limiter les drawdowns excessifs observés sur les robots de momentum.",
       "confirmations": [
         "quiet_volatility"
       ]
@@ -120,9 +120,9 @@
       "asset": "ETHUSD",
       "logic": "rsi_reversal",
       "lookback_days": 10,
-      "threshold_pct": 1.0,
+      "threshold_pct": 0.5,
       "max_hold_days": 1,
-      "rationale": "Tester un mécanisme de retour à la moyenne à très court terme (1 jour) sur ETHUSD fondé sur un RSI survendu, en évitant la sur-optimisation et en mesurant rigoureusement l'impact des frais de rotation.",
+      "rationale": "Capturer des rebonds de court terme lors de conditions de survente confirmées tout en minimisant la durée d'exposition.",
       "confirmations": [
         "rsi_oversold"
       ]
