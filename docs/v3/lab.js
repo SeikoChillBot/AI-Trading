@@ -98,7 +98,8 @@ function resource(item) {
 function navigate() {
   const raw = location.hash.slice(1);
   if (raw === "main") return;
-  const id = ["vue","robots","pistes","recherche","archives","operations"].includes(raw) ? raw : "vue";
+  const id = ["recap","vue","robots","pistes","recherche","archives","operations"].includes(raw) ? raw : "recap";
+  document.body.dataset.labView=id;
   document.querySelectorAll(".view").forEach(s=>{s.hidden=s.id!==id;});
   document.querySelectorAll(".tabs a").forEach(a=>{
     if(a.hash==="#" + id) a.setAttribute("aria-current","page");
@@ -410,7 +411,21 @@ function homeBrief(data, flux={}, capital={}, equity={}, now=Date.now()) {
     simulated(equity)&&homeDay(equity.last_session)&&equity.last_session<=lastDay?
       `Dernière séance publiée : ${homeDate(equity.last_session)}. Simulations séparées de la crypto.`:
       "État des simulations boursières non confirmé.";
-  return {headline,context,next,cards:[
+  const sameDay=!!snapshot&&robots.every(r=>list(r.history).at(-1)?.as_of===day);
+  const samples=sameDay?robots.map(r=>list(r.history).at(-1).observations):[];
+  const days=samples.length&&samples.every(x=>Number.isSafeInteger(x)&&x>=0)?
+    [Math.min(...samples),Math.max(...samples)]:null;
+  const liveHeadline=validated===null?"Le bilan n’est pas disponible.":
+    validated===0?"On ne sait pas encore.":validated+" sur "+robots.length+" ont passé les critères en simulation.";
+  const liveContext=snapshot?
+    (validated===0?`Aucune des ${robots.length} méthodes testées n’a encore fait ses preuves.`:
+      "Ça ne veut pas dire que ces méthodes gagneraient avec de l’argent réel.")+
+    (counts?` Au ${homeDate(day)} : ${counts[0]} en hausse, ${counts[1]} stables, ${counts[2]} en baisse depuis le début de leur test.`:"")+
+    (quality?"":" Le rapport n’est pas confirmé à jour."):"Les résultats ne sont pas confirmés pour le moment.";
+  const proof=days&&days[0]===days[1]?
+    `Le dernier bilan couvre ${days[0]} ${days[0]===1?"jour":"jours"} de simulation pour chaque méthode. Un solde qui monte peut simplement suivre le marché : la position n’a pas forcément été revendue.`:
+    "Une hausse sur quelques jours ne démontre pas qu’une méthode fonctionne sur la durée.";
+  return {headline,context,next,liveHeadline,liveContext,proof,cards:[
     ["Petits budgets",budget,"./capital.html","Comparer les budgets fictifs"],
     ["Gros échanges crypto",market,"./flux.html","Voir les relevés"],
     ["Recherche",research,"#recherche","Voir les idées et essais"],
@@ -419,13 +434,17 @@ function homeBrief(data, flux={}, capital={}, equity={}, now=Date.now()) {
 }
 function renderHome(data,flux,capital,equity) {
   const b=homeBrief(data,flux,capital,equity);
-  replace("home-verdict",el("p",b.headline,"home-lead"),el("p",b.context,"home-context"),el("p",b.next,"home-next"));
-  replace("home-progress",...b.cards.map(([title,copy,href,label])=>{
-    const node=el("section",null,"home-card"),a=el("a",label);
-    a.href=href;
-    node.append(el("h3",title),el("p",copy),a);
-    return node;
-  }));
+  replace("home-verdict",el("p",b.liveHeadline,"home-lead"),el("p",b.liveContext,"home-context"));
+  $("recap-proof").textContent=b.proof;
+  $("recap-next").textContent=b.next;
+  const items=el("ul",null,"recap-track");
+  for(const [title,copy,href,label] of b.cards){
+    const row=el("li"), link=el("a",label);
+    link.href=href;
+    row.append(el("strong",title),el("p",copy),link);
+    items.append(row);
+  }
+  replace("home-progress",items);
 }
 function operationsView(data){
   const market=record(data.market??data.data), health=record(data.health);
@@ -499,7 +518,10 @@ function reportRequestOptions() {
 function applyLoadFailure(error) {
   $("updated").textContent="Non renseignée";
   replace("lab-activity",empty("État du labo indisponible : le rapport V3 n’a pas pu être affiché."));
-  if($("home-verdict"))replace("home-verdict",empty("Le dernier bilan n’est pas disponible."));
+  if($("home-verdict")){
+    replace("home-verdict",empty("Le dernier bilan n’est pas disponible."));
+    replace("home-progress",empty("Le dernier suivi n’a pas pu être lu."));
+  }
   const notice=$("notice");
   notice.hidden=false;
   notice.textContent=error instanceof SyntaxError ? "Le dernier rapport V3 est illisible." :
