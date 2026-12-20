@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-20T11:33:43.223907+00:00",
+  "generated_at": "2026-12-20T12:27:57.735211+00:00",
   "research_date_utc": "2026-12-20",
-  "review_slot": "2026-12-20T06:00Z",
-  "model_last_called_at": "2026-12-20T08:47:17.545353+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-20T12:00Z",
+  "model_last_called_at": "2026-12-20T12:27:57.735211+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-20T08:47:17.545353+00:00",
+  "last_attempt_at": "2026-12-20T12:27:57.735211+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques et multi-actifs du laboratoire Seiko au 11 décembre 2026 montre des rendements nets négatifs globaux en période de repli de marché, avec des performances historiques et prospectives montrant une forte sensibilité aux frais et aux drawdowns importants (notamment sur BTCUSD, ETHUSD et SOLUSD). Les robots de type 'hold' et les stratégies automatisées échouent fréquemment à battre durablement une détention simple ou le cash sans une gestion rigoureuse des coûts et de la volatilité.",
+  "summary": "Analyse quantitative des données du laboratoire Seiko au 11 décembre 2026. Les marchés crypto observés (BTCUSD, ETHUSD, SOLUSD) confirment un régime de forte baisse sur 30 jours (entre -29 % et -36 %) couplé à une volatilité annualisée élevée (79 % à 92 %) et un sentiment de peur extrême (Fear & Greed à 5). L'examen des robots de laboratoire (comme les variantes momentum, reversion et breakout) met en évidence des rendements négatifs profonds et des drawdowns importants, dépassant souvent 80 %. Les tests prospectifs (V3) et les données historiques montrent que la majorité des stratégies automatisées échouent à battre le simple achat-conservation (Hold) ou le maintien en liquidités (Cash), en particulier après prise en compte des frais de transaction et du stress de double coût. Aucune stratégie n'est prouvée robuste prospectivement. Les robots 'hold' témoins restent les points de référence immuables.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -107,24 +107,24 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "volatility_gate",
+      "logic": "mean_reversion",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées en période de haute volatilité pour limiter les drawdowns excessifs observés sur les robots de momentum.",
+      "rationale": "Tester un mécanisme de retour à la moyenne sur BTCUSD filtré par une volatilité calme pour tenter de capturer des rebonds techniques limités en période de stress.",
       "confirmations": [
         "quiet_volatility"
       ]
     },
     {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 10,
-      "threshold_pct": 0.5,
-      "max_hold_days": 1,
-      "rationale": "Capturer des rebonds de court terme lors de conditions de survente confirmées tout en minimisant la durée d'exposition.",
+      "asset": "SOLUSD",
+      "logic": "breakout",
+      "lookback_days": 20,
+      "threshold_pct": 2.0,
+      "max_hold_days": 3,
+      "rationale": "Évaluer une règle de cassure sur SOLUSD avec confirmation de volatilité active afin d'observer la résistance aux faux signaux en régime de forte tendance baissière.",
       "confirmations": [
-        "rsi_oversold"
+        "active_volatility"
       ]
     }
   ],
