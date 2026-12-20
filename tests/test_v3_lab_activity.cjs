@@ -78,3 +78,21 @@ test("never substitutes a bar date, invalid date, or future time for report publ
   }
   assert.match(code,/\$\("updated"\)\.textContent=publishedTime\(data\.generated_at\)/);
 });
+
+test("a report load failure removes the loading placeholder and invalidates the hero",()=>{
+  const nodes={"updated":{textContent:"old time"},"notice":{hidden:true},
+    "lab-activity":{replaceChildren(node){this.child=node;}}};
+  const context={
+    window:{addEventListener(){}},location:{hash:"#main"},
+    document:{getElementById(id){return nodes[id];},createElement(){return {};}},
+  };
+  const handlers=vm.runInNewContext(code.slice(0,init)+"\n({applyLoadFailure,reportRequestOptions})",context);
+  handlers.applyLoadFailure({name:"TimeoutError",message:"raw timeout detail"});
+  assert.equal(nodes.updated.textContent,"Non renseignée");
+  assert.match(nodes["lab-activity"].child.textContent,/État du labo indisponible/);
+  assert.equal(nodes.notice.hidden,false);
+  assert.match(nodes.notice.textContent,/délai prévu/);
+  assert.equal(handlers.reportRequestOptions().signal,undefined);
+  context.AbortSignal={timeout(ms){return {ms}}};
+  assert.equal(handlers.reportRequestOptions().signal.ms,9000);
+});

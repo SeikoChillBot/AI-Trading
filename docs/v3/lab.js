@@ -406,19 +406,33 @@ function render(data, replay={}, legacy={}) {
     $("notice").hidden=true;
   }
 }
+function reportRequestOptions() {
+  const options={cache:"no-cache"};
+  if(typeof globalThis.AbortSignal?.timeout==="function") options.signal=globalThis.AbortSignal.timeout(9000);
+  return options;
+}
+function applyLoadFailure(error) {
+  $("updated").textContent="Non renseignée";
+  replace("lab-activity",empty("État du labo indisponible : le rapport V3 n’a pas pu être affiché."));
+  const notice=$("notice");
+  notice.hidden=false;
+  notice.textContent=error instanceof SyntaxError ? "Le dernier rapport V3 est illisible." :
+    error?.name==="TimeoutError" ? "Le rapport V3 n’a pas répondu dans le délai prévu." :
+    error?.message || "Le dernier rapport V3 n’a pas pu être lu.";
+}
 (async () => {
   try {
-    const response=await fetch("./status.json",{cache:"no-cache"});
+    const response=await fetch("./status.json",reportRequestOptions());
     if(!response.ok)throw new Error("Dernier rapport V3 indisponible (HTTP "+response.status+").");
     const data=await response.json();
-    const optional=async path=>{try{const r=await fetch(path,{cache:"no-cache"});if(!r.ok)return {};const x=await r.json();return x.paper_only===true&&x.real_orders===false?x:{};}catch{return {};}};
-    const optionalFlux=async()=>{try{const r=await fetch("./flux-data.json",{cache:"no-cache",signal:AbortSignal.timeout(5000)});return r.ok?record(await r.json()):{};}catch{return {};}};
+    const optional=async path=>{try{const r=await fetch(path,reportRequestOptions());if(!r.ok)return {};const x=await r.json();return x.paper_only===true&&x.real_orders===false?x:{};}catch{return {};}};
+    const optionalFlux=async()=>{try{const r=await fetch("./flux-data.json",reportRequestOptions());return r.ok?record(await r.json()):{};}catch{return {};}};
     const flux=optionalFlux();
     const [replay,legacy]=await Promise.all([optional("./replay.json"),optional("./legacy-summary.json")]);
     render(data,replay,legacy);
     replace("lab-activity",fields(labActivity(data,await flux)));
   } catch(error) {
-    $("notice").textContent=error instanceof SyntaxError?"Le dernier rapport V3 est illisible.":error.message || "Le dernier rapport V3 n’a pas pu être lu.";
+    applyLoadFailure(error);
   }
 })();
 
