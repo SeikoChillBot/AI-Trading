@@ -287,6 +287,58 @@ function researchView(research,robots,bench) {
   }
   replace("diagnostics",stack(observations,"Pas encore d’observations prospectives permettant de décrire les pertes ou réussites."));
 }
+function labActivity(data, flux, now=Date.now()) {
+  const utcDay = s => typeof s==="string" && /^\d{4}-\d{2}-\d{2}$/.test(s) &&
+    Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0,10)===s ? s : null;
+  const instant = s => typeof s==="string" && /T.*(?:Z|[+-]\d{2}:\d{2})$/i.test(s) &&
+    Number.isFinite(Date.parse(s)) ? Date.parse(s) : null;
+  const stamp = s => instant(s)!==null ? time(s) : "Non renseignée";
+  const health=record(data.health), science=record(data.science);
+  const day=utcDay(health.last_bar);
+  const expected=new Date(now-86400000).toISOString().slice(0,10);
+  const unhealthy=["stale","unavailable","error","data_unavailable"].includes(health.state);
+  const bar=day ? day+" (UTC)" : "Non renseignée";
+  const daily=unhealthy ? "Collecte signalée en défaut · dernière journée publiée : "+bar :
+    day && day<expected ? "En attente de la dernière journée close · publiée : "+bar :
+    day ? "Dernière journée publiée : "+bar : "Dernière journée publiée : non renseignée";
+  const paper=data.paper_only===true&&data.real_orders===false;
+  const robots=list(data.robots);
+  const observing=robots.filter(r=>r?.status==="observing").length;
+  const orders=robots.map(r=>record(r?.latest?.results?.strategy));
+  const completeOrders=paper&&!unhealthy&&!!day&&day===utcDay(data.as_of)&&robots.length>0&&orders.every(r=>
+    r.paper_only===true && r.real_orders===false && utcDay(r.start) && r.end===day &&
+    Number.isSafeInteger(r.filled_orders)&&r.filled_orders>=0);
+  const fills=completeOrders ? orders.reduce((sum,r)=>sum+r.filled_orders,0) : null;
+  const activity=paper&&robots.length ? observing+" sur "+robots.length+" robots en observation · "+
+    (Number.isSafeInteger(fills) ? integer(fills)+(fills===1 ? " exécution fictive cumulée" : " exécutions fictives cumulées")+
+      " depuis le lancement individuel (pas un compteur du jour)." :
+      "Cumul des exécutions non confirmé dans le rapport.") :
+    "Activité prospective non renseignée.";
+  const end=instant(flux.window_end), start=instant(flux.window_start);
+  let stream="Dernier créneau : non renseigné.";
+  if(flux.schema===1&&flux.source==="Kraken Spot"&&flux.scope==="market_observation_only"&&
+      start!==null&&end!==null&&end-start===1800000&&end<=now) {
+    const assets=["BTC","ETH","SOL"].map(k=>record(flux.assets?.[k]));
+    const all=assets.every(a=>a.volume?.status==="observed"&&a.prints?.status==="observed"&&instant(a.prints?.coverage_to)===end);
+    const any=assets.some(a=>a.volume?.status==="observed"||["observed","partial"].includes(a.prints?.status));
+    const coverage=all ? "complète" : any ? "partielle" : "non confirmée";
+    stream="Créneau clos à "+time(flux.window_end)+" · couverture "+coverage+
+      (flux.collection_mode==="dot_fallback" ? " · collecte de secours" : "")+
+      (now-end>45*60000 ? " · dernier créneau ancien" : "");
+  }
+  const lastCall=instant(science.model_called_at);
+  const scienceState=science.state==="no_new_compatible_hypotheses" ? "Aucune nouvelle hypothèse compatible dans le rapport." :
+    science.state ? status(science.state)+"." : "État non renseigné.";
+  const research=scienceState + (science.used_cache===true ? " Réponse Gemini en cache." : "") +
+    (lastCall!==null ? " Dernier appel : "+time(science.model_called_at)+"." : "");
+  return [
+    ["Bougies journalières",daily],
+    ["Rapport V3 publié",stamp(data.generated_at)],
+    ["Flux Kraken (observation, par créneau de 30 min)",stream],
+    ["Simulation V3",activity],
+    ["Recherche",research],
+  ];
+}
 function operationsView(data){
   const market=record(data.market??data.data), health=record(data.health);
   const workflows=data.workflows??data.workflow??(health.workflow?[{...health.workflow,name:"Publication V3"}]:null);
@@ -323,6 +375,7 @@ function render(data, replay={}, legacy={}) {
     throw new Error("Le rapport ne respecte pas le format V3 de simulation.");
   }
   $("updated").textContent=time(data.generated_at??data.as_of);
+  replace("lab-activity",fields(labActivity(data,{})));
   countCards(data.robots,data.generations);chart(data.robots,record(replay.replays));ranking(data.robots,data.paper_start_usd_per_robot);promising(data,legacy);generationsView(data.generations,data.robots);presentation(data,legacy);
   researchView(record(data.science??data.research),data.robots,data.research_bench);operationsView(data);
   const manifest=record(data.archive_manifest??data.archives), commit=typeof manifest.source_commit==="string"&&/^[a-f0-9]{7,40}$/.test(manifest.source_commit)?manifest.source_commit:null;
@@ -356,8 +409,11 @@ function render(data, replay={}, legacy={}) {
     if(!response.ok)throw new Error("Dernier rapport V3 indisponible (HTTP "+response.status+").");
     const data=await response.json();
     const optional=async path=>{try{const r=await fetch(path,{cache:"no-cache"});if(!r.ok)return {};const x=await r.json();return x.paper_only===true&&x.real_orders===false?x:{};}catch{return {};}};
+    const optionalFlux=async()=>{try{const r=await fetch("./flux-data.json",{cache:"no-cache",signal:AbortSignal.timeout(5000)});return r.ok?record(await r.json()):{};}catch{return {};}};
+    const flux=optionalFlux();
     const [replay,legacy]=await Promise.all([optional("./replay.json"),optional("./legacy-summary.json")]);
     render(data,replay,legacy);
+    replace("lab-activity",fields(labActivity(data,await flux)));
   } catch(error) {
     $("notice").textContent=error instanceof SyntaxError?"Le dernier rapport V3 est illisible.":error.message || "Le dernier rapport V3 n’a pas pu être lu.";
   }
