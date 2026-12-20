@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '6,36 * * * *'
   workflow_dispatch:
+    inputs:
+      recovery_slot:
+        description: Optional UTC interval end from the stale-slot watchdog
+        type: string
+        required: false
   pull_request:
     paths:
       - 'seiko_v3/market_flux.py'
@@ -47,8 +52,29 @@ jobs:
           python -m unittest discover -s tests -p test_v3_market_flux.py -q
           node --check docs/v3/flux.js
       - name: Observe latest closed UTC interval
-        run: python -m seiko_v3.market_flux
+        id: slot
+        env:
+          RECOVERY_SLOT: ${{ inputs.recovery_slot || '' }}
+        run: |
+          set -e
+          if [ -z "$RECOVERY_SLOT" ]; then
+            python -m seiko_v3.market_flux
+            echo "valid=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python - <<'PY'
+          import os, time
+          from pathlib import Path
+          from research.v3_market_recovery import collect_recovery
+          from seiko_v3.market_flux import run
+          valid = collect_recovery(Path.cwd(), os.environ["RECOVERY_SLOT"], time.time, run)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"valid={str(valid).lower()}", file=out)
+          if not valid:
+              print("Requested recovery slot elapsed; no market requests.")
+          PY
       - name: Save independent observation only
+        if: steps.slot.outputs.valid == 'true'
         run: |
           git add -- state/v3_flux docs/v3/flux-data.json
           if git diff --cached --quiet; then exit 0; fi
