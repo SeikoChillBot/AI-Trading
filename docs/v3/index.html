@@ -6,21 +6,22 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Seiko Lab V3 : laboratoire indépendant de stratégies fictives et d'expérimentation prospective.">
   <title>Seiko Lab V3 · Laboratoire de recherche</title>
-  <link rel="stylesheet" href="lab.css?v=3.4">
-  <script defer src="lab.js?v=3.4"></script>
+  <link rel="stylesheet" href="lab.css?v=3.5">
+  <script defer src="lab.js?v=3.5"></script>
 </head>
-<body>
+<body data-lab-view="recap">
   <a class="skip" href="#main">Aller au contenu</a>
   <header class="masthead">
     <div class="topbar wrap">
-      <a class="identity" href="#vue" aria-label="Seiko Lab, tableau de bord">
+      <a class="identity" href="#recap" aria-label="Seiko Lab, accueil">
         <svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#9bf2c9"/><path d="M7 22h18M10 19l4-7 4 4 4-7" stroke="#09261d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="22" cy="9" r="2" fill="#09261d"/></svg>
         <span>Seiko Lab <b>V3</b></span>
       </a>
       <span class="mode"><i aria-hidden="true"></i> Simulation uniquement</span>
     </div>
     <nav class="tabs wrap" aria-label="Rubriques du laboratoire">
-      <a href="#vue" aria-current="page">Vue d’ensemble</a>
+      <a href="#recap" aria-current="page">Accueil</a>
+      <a href="#vue">Tableau de bord</a>
       <a href="#robots">Robots</a>
       <a href="#pistes">Pistes prometteuses</a>
       <a href="#recherche">Recherche</a>
@@ -31,25 +32,44 @@
   <main class="wrap" id="main">
     <div id="notice" class="notice" role="status">Lecture du dernier rapport V3…</div>
     <noscript><p class="notice">JavaScript est nécessaire pour afficher le rapport. <a href="status.json">Ouvrir les données V3</a>.</p></noscript>
-    <section class="view" id="vue" aria-labelledby="vue-title">
-      <div class="hero">
-        <div><p class="eyebrow">Laboratoire financier expérimental</p><h1 id="vue-title">Seiko Lab <span class="mint">V3</span></h1><p class="intro">On teste des façons d’acheter et de vendre avec de l’argent fictif. Le but : savoir si elles font mieux que ne rien acheter ou acheter et garder, une fois les frais déduits.</p></div>
-        <div class="stamp"><span>DERNIÈRE PUBLICATION</span><strong id="updated">Non chargée</strong><span>Capital et ordres entièrement fictifs</span></div>
+    <section class="view recap" id="recap" aria-labelledby="recap-title">
+      <div class="recap-intro">
+        <p class="eyebrow">Seiko Lab · le récap</p>
+        <h1 id="recap-title">Est-ce que ça marche ?</h1>
+        <p>On teste des règles d’achat et de vente sans utiliser d’argent réel.</p>
       </div>
-      <article class="panel home-brief" aria-labelledby="home-brief-title">
-        <p class="eyebrow">Le labo en une minute</p>
-        <h2 id="home-brief-title">Où en est-on ?</h2>
-        <div id="home-verdict" aria-live="polite"><p class="subnote">Lecture des derniers résultats fictifs…</p></div>
-        <div id="home-progress" class="home-progress"></div>
-        <details class="home-changes">
-          <summary>Ce qui a changé récemment</summary>
-          <ul>
-            <li><time datetime="2026-12-20">20 décembre</time> : l’accueil sépare les résultats fictifs, les travaux en cours et ce qui reste à prouver.</li>
-            <li><time datetime="2026-12-20">20 décembre</time> : un contrôle supplémentaire peut relancer une collecte de gros échanges manquante. Les trous restent visibles ; ce suivi ne passe aucun ordre.</li>
-            <li><time datetime="2026-12-15">15 décembre</time> : la collecte peut lire plus d’échanges quand le marché s’active. Une demi-heure incomplète n’est pas comptée comme zéro échange.</li>
+      <article class="recap-result" aria-label="Dernier bilan fictif">
+        <div id="home-verdict" aria-live="polite"><p class="home-context">Lecture du dernier bilan fictif…</p></div>
+      </article>
+      <div class="recap-questions" aria-label="Questions à explorer">
+        <details name="lab-recap">
+          <summary>Pourquoi c’est trop tôt pour conclure ?</summary>
+          <div class="recap-answer">
+            <p id="recap-proof">Une hausse sur quelques jours ne démontre pas qu’une méthode fonctionne sur la durée.</p>
+            <p><strong>Un exemple :</strong> si une règle transforme 100 $ fictifs en 102 $ après frais, c’est un gain. Mais si acheter et garder aurait donné 105 $, la règle n’a pas fait mieux.</p>
+            <p id="recap-next">La prochaine étape est de regarder des semaines complètes.</p>
+          </div>
+        </details>
+        <details name="lab-recap">
+          <summary>Qu’est-ce qu’on teste en ce moment ?</summary>
+          <div id="home-progress" class="recap-answer"><p>Lecture des derniers rapports…</p></div>
+        </details>
+        <details name="lab-recap">
+          <summary>Qu’est-ce qui a changé récemment ?</summary>
+          <ul class="recap-answer recap-log">
+            <li><time datetime="2026-12-20">20 décembre</time> : cet accueil est maintenant séparé des tableaux et graphiques.</li>
+            <li><time datetime="2026-12-20">20 décembre</time> : un contrôle supplémentaire peut relancer une collecte de gros échanges si elle manque.</li>
+            <li><time datetime="2026-12-15">15 décembre</time> : le labo peut lire plus d’échanges quand le marché s’active. Une collecte incomplète n’est pas comptée comme zéro échange.</li>
           </ul>
         </details>
-      </article>
+      </div>
+      <a class="recap-cta" href="#vue">Voir les graphiques et tous les chiffres <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="view" id="vue" aria-labelledby="vue-title" hidden>
+      <div class="hero">
+        <div><p class="eyebrow">Laboratoire financier expérimental</p><h1 id="vue-title">Tableau de bord <span class="mint">V3</span></h1><p class="intro">On teste des façons d’acheter et de vendre avec de l’argent fictif. Le but : savoir si elles font mieux que ne rien acheter ou acheter et garder, une fois les frais déduits.</p></div>
+        <div class="stamp"><span>DERNIÈRE PUBLICATION</span><strong id="updated">Non chargée</strong><span>Capital et ordres entièrement fictifs</span></div>
+      </div>
       <nav class="resources lab-sections" aria-label="Modules du laboratoire">
         <a href="./flux.html"><strong>Flux de marché</strong><small>Gros échanges crypto et limites des sources</small></a>
         <a href="./bourse/"><strong>Bourse</strong><small>Actions et ETF · voir l’état des données</small></a>
