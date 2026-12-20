@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-19T23:06:56.523190+00:00",
-  "research_date_utc": "2026-12-19",
-  "review_slot": "2026-12-19T18:00Z",
-  "model_last_called_at": "2026-12-19T18:35:07.755412+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-20T01:57:28.315086+00:00",
+  "research_date_utc": "2026-12-20",
+  "review_slot": "2026-12-20T00:00Z",
+  "model_last_called_at": "2026-12-20T01:57:28.315086+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-19T18:35:07.755412+00:00",
+  "last_attempt_at": "2026-12-20T01:57:28.315086+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques et des performances historiques de Seiko montre une prédominance de régimes de baisses prolongées et de volatilité élevée (entre 79% et 92% annualisée sur BTC, ETH et SOL au 11 décembre 2026). Les robots de type momentum, retour à la moyenne ou breakout affichent des rendements nets négatifs substantiels sur les 6299 observations, souvent inférieurs au simple maintien des actifs (« Hold »). L'examen de la base V3 et des historiques d'entraînement confirme la sensibilité accrue aux frais de transaction et l'insuffisance fréquente d'échantillons gagnants robustes face au double coût. Aucune stratégie ne prouve une supériorité inconditionnelle future, et les tests prospectifs montrent un nombre élevé de scénarios sous le niveau du cash ou du hold.",
+  "summary": "Analyse critique des robots et stratégies de laboratoire Seiko. Les données du 11 décembre 2026 confirment un régime de marché baissier marqué sur les cryptomonnaies (BTCUSD, ETHUSD, SOLUSD), avec des baisses sur 30 jours comprises entre -29.4 % et -36.4 % et une volatilité annualisée élevée (79 % à 92 %). La plupart des robots historiques et de momentum affichent des pertes nettes importantes et des drawdowns profonds dépassant 80 %, sous l'effet cumulé de la baisse des actifs et des coûts de transaction. L'analyse des tests hors échantillon (OOS) et du protocole V3 montre que l'immense majorité des règles (volatility_gate, rsi_reversal, trend) échouent à battre durablement l'actif sous-jacent (Hold) ou l'encaisse (Cash) après doublement des frais, ce qui confirme l'absence de robustesse universelle. La détention spot de trois jours ou les backtests itératifs ne constituent pas des preuves prospectives de rentabilité. Le capital fictif de 20 USD par scénario sert uniquement à des simu",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -106,23 +106,23 @@
   "desk_notes": [],
   "strategy_designs": [
     {
-      "asset": "ETHUSD",
+      "asset": "BTCUSD",
       "logic": "volatility_gate",
       "lookback_days": 20,
-      "threshold_pct": 1.0,
+      "threshold_pct": 2.0,
       "max_hold_days": 3,
-      "rationale": "Filtrer les entrées en période de volatilité excessive pour éviter les faux signaux de breakout sur ETHUSD et limiter l'impact des frais répétés.",
+      "rationale": "Filtrer les entrées sur BTCUSD en période de volatilité extrême en n'autorisant les positions que lorsque la volatilité se détend sous un seuil critique, afin de limiter l'exposition aux drawdowns profonds observés dans les régimes de baisse.",
       "confirmations": [
         "quiet_volatility"
       ]
     },
     {
-      "asset": "BTCUSD",
+      "asset": "ETHUSD",
       "logic": "rsi_reversal",
       "lookback_days": 10,
-      "threshold_pct": 0.5,
+      "threshold_pct": 1.0,
       "max_hold_days": 1,
-      "rationale": "Tester une logique de retournement à court terme lors de conditions de survente prononcées, sans effet de levier, pour observer la robustesse face au Hold.",
+      "rationale": "Tester un mécanisme de retour à la moyenne à très court terme (1 jour) sur ETHUSD fondé sur un RSI survendu, en évitant la sur-optimisation et en mesurant rigoureusement l'impact des frais de rotation.",
       "confirmations": [
         "rsi_oversold"
       ]
