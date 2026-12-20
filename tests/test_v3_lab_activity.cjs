@@ -96,3 +96,63 @@ test("a report load failure removes the loading placeholder and invalidates the 
   context.AbortSignal={timeout(ms){return {ms}}};
   assert.equal(handlers.reportRequestOptions().signal.ms,9000);
 });
+
+
+const homeBrief=vm.runInNewContext(code.slice(0,init)+"\nhomeBrief",{
+  window:{addEventListener(){}},location:{hash:"#main"}
+});
+const paper={paper_only:true,real_orders:false};
+function homeStatus(){
+  const s=status();
+  s.science={...s.science,...paper};
+  [0.2,0,-0.3].forEach((net_pct,i)=>{
+    if(!s.robots[i])s.robots[i]={status:"observing"};
+    s.robots[i].history=[{as_of:s.as_of,net_pct}];
+  });
+  return s;
+}
+const card=(brief,title)=>brief.cards.find(x=>x[0]===title)[1];
+
+test("plain-language home separates performance from validation and handles stale or missing results",()=>{
+  const s=homeStatus();
+  const b=homeBrief(s,flux(),{},{...paper,status:"source_not_configured"},now);
+  assert.match(b.headline,/Aucun robot/);
+  assert.match(b.context,/3 stratégies crypto.*1 en hausse, 1 à l’équilibre, 1 en baisse/);
+  assert.match(b.next,/frais doublés/);
+  assert.match(card(b,"Bourse"),/n’ont pas démarré/);
+  assert.match(card(b,"Recherche"),/sans nouvelle réponse/);
+  s.robots[0].status="paper_validated";
+  assert.match(homeBrief(s,{},{},{},now).headline,/1 sur 3.*en simulation, pas en réel/);
+  s.robots[0].history[0].net_pct=null;
+  assert.doesNotMatch(homeBrief(s,{},{},{},now).context,/hausse/);
+  s.health.state="stale";
+  assert.match(homeBrief(s,{},{},{},now).context,/pas confirmé à jour/);
+  s.real_orders=true;
+  assert.match(homeBrief(s,{},{},{},now).headline,/non confirmés/);
+});
+
+test("plain-language flux distinguishes unavailable, partial, complete and stale windows",()=>{
+  const f=flux(), t=(x,n=now)=>card(homeBrief(homeStatus(),x,{},{},n),"Gros échanges crypto");
+  assert.match(t(f),/Relevé complet/);
+  f.assets.SOL.prints.status="partial";
+  assert.match(t(f),/Relevé incomplet/);
+  assert.match(t(f,now+3600000),/ancien/);
+  f.scope="other";
+  assert.match(t(f),/non disponible/);
+});
+
+test("small-capital summary requires a complete published week, all days and all stakes",()=>{
+  const day=86400000,t=Date.parse("2026-12-21T04:00:00Z");
+  const amounts=["20","50","100","1000"];
+  const record={end:"2026-12-20",returns:Object.fromEntries(amounts.map((key,i)=>[key,{net:i===0?null:0}]))};
+  const ledger={...paper,as_of:"2026-12-20",robots:[{weeks:[structuredClone(record)]},{weeks:[structuredClone(record)]}],
+    observations:Array.from({length:8},(_,i)=>({day:new Date(Date.parse(record.end)-i*day).toISOString().slice(0,10)}))};
+  const summary=()=>card(homeBrief(homeStatus(),{},ledger,{},t),"Petits budgets");
+  assert.match(summary(),/Dernière semaine complète publiée.*20 décembre/);
+  assert.match(card(homeBrief(homeStatus(),{},ledger,{},now),"Petits budgets"),/indisponible/);
+  delete ledger.robots[1].weeks[0].returns["20"].net;
+  assert.match(summary(),/Pas encore de bilan/);
+  ledger.robots[1].weeks[0].returns["20"].net=0;
+  ledger.observations.pop();
+  assert.match(summary(),/Pas encore de bilan/);
+});
