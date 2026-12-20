@@ -64340,13 +64340,50 @@
           "active_volatility"
         ]
       }
+    },
+    {
+      "hypothesis_id": "hyp-4566520ba8c9ea4035dc",
+      "source": "gemini_structured",
+      "family": "mean_reversion",
+      "assets": [
+        "ETH"
+      ],
+      "recorded_at": "2026-12-20",
+      "evaluated_on": "2026-12-20",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": 0.0,
+      "double_fee_net_pct": 0.0,
+      "hold_net_pct": 8.25317867,
+      "cash_net_pct": 0.0,
+      "closed_trades": 0,
+      "filled_orders": 0,
+      "drawdown_pct": 0.0,
+      "redundant_with": [],
+      "profile": {
+        "family": "mean_reversion",
+        "assets": [
+          "ETH"
+        ],
+        "lookback": 40,
+        "threshold": 0.02,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 1,
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      }
     }
   ],
   "research_queue_counts": {
-    "recorded": 40,
+    "recorded": 41,
     "launched": 3,
-    "pending": 37,
-    "evaluated": 37
+    "pending": 38,
+    "evaluated": 38
   },
   "counts": {
     "observing": 30,
@@ -64367,31 +64404,31 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-20T17:58:06.089103+00:00",
+    "generated_at": "2026-12-20T18:31:11.993354+00:00",
     "provider": "gemini",
     "state": "gemini_hypotheses_available",
     "availability_reason": null,
-    "model_called_at": "2026-12-20T12:27:57.735211+00:00",
-    "used_cache": true,
+    "model_called_at": "2026-12-20T18:31:08.374427+00:00",
+    "used_cache": false,
     "hypotheses": [
       {
-        "id": "hyp-efbffbeb2b276f3834e2",
+        "id": "hyp-4566520ba8c9ea4035dc",
         "source": "gemini_structured",
         "spec": {
-          "family": "breakout",
+          "family": "mean_reversion",
           "assets": [
-            "SOL"
+            "ETH"
           ],
-          "lookback": 20,
+          "lookback": 40,
           "threshold": 0.02,
           "rebalance_days": 1,
           "max_allocation": 0.5,
-          "max_hold_days": 3,
+          "max_hold_days": 1,
           "confirmations": [
-            "active_volatility"
+            "rsi_oversold"
           ]
         },
-        "rationale": "Évaluer une règle de cassure sur SOLUSD avec confirmation de volatilité active afin d'observer la résistance aux faux signaux en régime de forte tendance baissière.",
+        "rationale": "Exploiter les rebonds de survente à court terme sur Ethereum dans un régime de forte volatilité tout en limitant la durée maximale de détention.",
         "goal": null,
         "parent_ids": [],
         "test": {
@@ -64407,9 +64444,9 @@
         "provenance": {
           "provider": "gemini",
           "provider_source": "gemini_generate_content",
-          "model_called_at": "2026-12-20T12:27:57.735211+00:00",
-          "report_generated_at": "2026-12-20T17:58:05.995823+00:00",
-          "used_cache": true,
+          "model_called_at": "2026-12-20T18:31:08.374427+00:00",
+          "report_generated_at": "2026-12-20T18:31:08.374427+00:00",
+          "used_cache": false,
           "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
           "kind": "strategy_design"
         },
@@ -65367,12 +65404,12 @@
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-20T17:58:06.276220+00:00",
+    "collected_at": "2026-12-20T18:31:12.403762+00:00",
     "last_bar": "2026-12-19",
     "workflow": {
-      "run_id": "50659907599",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/50659907599",
-      "event": "push",
+      "run_id": "50663506000",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/50663506000",
+      "event": "schedule",
       "state": "publication préparée"
     },
     "alpha": {
@@ -65381,7 +65418,7 @@
     },
     "error": null
   },
-  "generated_at": "2026-12-20T17:58:06.089103+00:00",
+  "generated_at": "2026-12-20T18:31:11.993354+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",
