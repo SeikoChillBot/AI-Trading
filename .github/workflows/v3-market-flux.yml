@@ -51,24 +51,28 @@ jobs:
           git checkout -B main origin/main
           python -m unittest discover -s tests -p test_v3_market_flux.py -q
           node --check docs/v3/flux.js
-      - name: Validate recovery slot under publication lock
+      - name: Observe latest closed UTC interval
         id: slot
         env:
           RECOVERY_SLOT: ${{ inputs.recovery_slot || '' }}
         run: |
+          set -e
+          if [ -z "$RECOVERY_SLOT" ]; then
+            python -m seiko_v3.market_flux
+            echo "valid=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           python - <<'PY'
           import os, time
-          now = int(time.time())
-          slot = os.environ.get("RECOVERY_SLOT", "")
-          valid = not slot or (slot == str(now // 1800 * 1800) and now % 1800 < 1740)
+          from pathlib import Path
+          from research.v3_market_recovery import collect_recovery
+          from seiko_v3.market_flux import run
+          valid = collect_recovery(Path.cwd(), os.environ["RECOVERY_SLOT"], time.time, run)
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print(f"valid={str(valid).lower()}", file=out)
           if not valid:
               print("Requested recovery slot elapsed; no market requests.")
           PY
-      - name: Observe latest closed UTC interval
-        if: steps.slot.outputs.valid == 'true'
-        run: python -m seiko_v3.market_flux
       - name: Save independent observation only
         if: steps.slot.outputs.valid == 'true'
         run: |

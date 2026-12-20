@@ -1,7 +1,7 @@
 import json
 import unittest
 from unittest.mock import Mock
-from research.v3_market_recovery import attempt
+from research.v3_market_recovery import attempt, collect_recovery
 
 END = 1800000
 
@@ -13,7 +13,7 @@ class RecoveryTests(unittest.TestCase):
     def setUp(self):
         self.now = Mock(return_value=END+420)
         self.archive = None
-        self.pointer = {"schema": 1, "scope":"market_observation_only",
+        self.pointer = {"schema": 1, "source":"Kraken Spot", "scope":"market_observation_only",
                         "window_start": stamp(END-3600), "window_end": stamp(END-1800)}
         self.runs = Mock(return_value=[{"created_at":stamp(END-1800),"status":"completed","event":"schedule"}])
         self.dispatch = Mock()
@@ -65,3 +65,13 @@ class RecoveryTests(unittest.TestCase):
         with self.assertRaises(OSError):
             self.call()
         self.dispatch.assert_not_called()
+
+    def test_collection_late_runner_and_pinned_now(self):
+        collector = Mock()
+        clock = Mock(return_value=END+1801)
+        self.assertFalse(collect_recovery("/root", str(END), clock, collector))
+        collector.assert_not_called()
+        # Collector still receives exact validated time even if next read crosses into next slot.
+        clock.side_effect = [END+500, END+1801]
+        self.assertTrue(collect_recovery("/root", str(END), clock, collector))
+        collector.assert_called_once_with("/root", END+500, finished=clock)

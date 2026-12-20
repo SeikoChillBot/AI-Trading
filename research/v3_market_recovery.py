@@ -26,7 +26,7 @@ def attempt(clock, read, list_runs, dispatch):
     pointer = json.loads(read("docs/v3/flux-data.json"))
     previous_end = timestamp(pointer["window_end"])
     if (pointer["schema"] != 1 or pointer["scope"] != "market_observation_only"
-            or previous_end >= end or previous_end % PERIOD != 0
+            or pointer["source"] != "Kraken Spot" or previous_end >= end or previous_end % PERIOD != 0
             or timestamp(pointer["window_start"]) != previous_end-PERIOD):
         return "pointer_not_strictly_older"
     runs = list_runs()
@@ -44,6 +44,16 @@ def attempt(clock, read, list_runs, dispatch):
         return "recovery_window_elapsed"
     dispatch(end)
     return "dispatched"
+
+def collect_recovery(root, requested_slot, clock, collect):
+    """Pin one timestamp for validation and market collector slot selection."""
+    now = clock()
+    end = int(now) // PERIOD * PERIOD
+    if requested_slot != str(end) or now >= end + PERIOD - 60:
+        return False
+    collect(root, now, finished=clock)
+    return True
+
 
 def git(*args):
     return subprocess.check_output(["git", *args], text=True, timeout=30)
