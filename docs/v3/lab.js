@@ -342,6 +342,91 @@ function labActivity(data, flux, now=Date.now()) {
     ["Recherche",research],
   ];
 }
+const homeDay = value => {
+  if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
+  const ms=Date.parse(value);
+  return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===value ? value : null;
+};
+const homeDate = day => new Intl.DateTimeFormat("fr-FR",{day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(day));
+function homeBrief(data, flux={}, capital={}, equity={}, now=Date.now()) {
+  const simulated = report => report?.paper_only===true&&report.real_orders===false;
+  const lastDay=new Date(now-86400000).toISOString().slice(0,10);
+  const day=homeDay(data.as_of), health=record(data.health), science=record(data.science);
+  const robots=list(data.robots);
+  const snapshot=simulated(data)&&day&&day<=lastDay&&robots.length>0&&robots.every(r=>
+    ["observing","provisional","paper_validated","archived"].includes(r?.status));
+  const validated=snapshot?robots.filter(r=>r.status==="paper_validated").length:null;
+  const results=snapshot?robots.map(r=>list(r.history).at(-1)):[];
+  const comparable=!!results.length&&results.every(r=>r?.as_of===day&&finite(r.net_pct));
+  const counts=comparable?[results.filter(r=>r.net_pct>0).length,
+    results.filter(r=>r.net_pct===0).length,results.filter(r=>r.net_pct<0).length]:null;
+  const quality=snapshot&&health.state==="collected"&&health.last_bar===day&&day===lastDay;
+  const headline=validated===null?"Résultats de la simulation non confirmés.":
+    validated===0?"Aucun robot n’a encore passé les critères de rentabilité du labo.":
+    validated+" sur "+robots.length+" ont passé les critères en simulation, pas en réel.";
+  const context=snapshot?`Bilan au ${homeDate(day)} : ${robots.length} stratégies crypto testées avec de l’argent fictif.`+
+    (counts?` Depuis leur lancement, ${counts[0]} en hausse, ${counts[1]} à l’équilibre, ${counts[2]} en baisse après frais.`:"")+
+    (quality?"":" Le rapport n’est pas confirmé à jour."):"Le dernier bilan exploitable n’est pas disponible.";
+  const next="La suite : regarder les résultats sur des semaines complètes, puis vérifier sur la durée que les stratégies battent l’achat sans revente et l’argent laissé de côté, même avec des frais doublés.";
+
+  const start=activityInstant(flux.window_start),end=activityInstant(flux.window_end);
+  const windowOK=flux.schema===1&&flux.source==="Kraken Spot"&&flux.scope==="market_observation_only"&&
+    start!==null&&end!==null&&end-start===1800000&&end<=now;
+  const assets=windowOK?["BTC","ETH","SOL"].map(k=>record(flux.assets?.[k])):[];
+  const full=windowOK&&assets.every(a=>a.volume?.status==="observed"&&a.prints?.status==="observed"&&activityInstant(a.prints.coverage_to)===end);
+  const seen=windowOK&&assets.some(a=>a.volume?.status==="observed"||["observed","partial"].includes(a.prints?.status));
+  const market=!windowOK?"Dernier relevé non disponible.":(full?"Relevé complet.":seen?"Relevé incomplet.":"Couverture non confirmée.")+
+    " Dernière demi-heure close à "+time(flux.window_end)+"."+(now-end>45*60000?" Ce relevé est ancien.":"");
+
+  const capitalDay=homeDay(capital.as_of);
+  const capitalRobots=list(capital.robots);
+  const capitalOK=simulated(capital)&&capitalDay&&capitalDay<=lastDay&&capitalRobots.length>0;
+  let budget="Dernier bilan des budgets fictifs indisponible.";
+  if(capitalOK){
+    const days=new Set(list(capital.observations).map(x=>homeDay(x?.day)));
+    const fullWeek=week=>{
+      const finish=homeDay(week?.end);
+      if(!finish||finish>capitalDay||new Date(finish).getUTCDay()!==0)return false;
+      const amounts=["20","50","100","1000"];
+      for(let i=0;i<8;i++){
+        if(!days.has(new Date(Date.parse(finish)-i*86400000).toISOString().slice(0,10)))return false;
+      }
+      return capitalRobots.every(r=>list(r.weeks).some(w=>w?.end===finish&&amounts.every(a=>
+        Object.hasOwn(record(w.returns?.[a]),"net")&&(w.returns[a].net===null||finite(w.returns[a].net)))));
+    };
+    const weeks=list(capitalRobots[0].weeks).filter(fullWeek).map(w=>w.end).sort();
+    budget=`Dernier suivi au ${homeDate(capitalDay)}. `+
+      (weeks.length?`Dernière semaine complète publiée : jusqu’au ${homeDate(weeks.at(-1))}.`:
+       "Pas encore de bilan sur une semaine complète.");
+  }
+  const research=simulated(data)&&simulated(science)&&science.state?
+    (science.used_cache===true?"Le dernier rapport réutilise une analyse de Gemini, sans nouvelle réponse.":
+     science.state==="no_new_compatible_hypotheses"?"Pas de nouvelle idée compatible dans le dernier rapport.":
+     science.state==="gemini_hypotheses_available"?"Des idées de Gemini sont disponibles pour des essais, pas des stratégies validées.":
+     "La recherche continue ; une piste historique ne prouve pas un gain futur.") :
+    "Le dernier point de recherche n’est pas disponible.";
+  const bourse=simulated(equity)&&equity.status==="source_not_configured"?
+    "Les essais sur actions et fonds cotés sont préparés. Ils n’ont pas démarré faute de données configurées.":
+    simulated(equity)&&homeDay(equity.last_session)&&equity.last_session<=lastDay?
+      `Dernière séance publiée : ${homeDate(equity.last_session)}. Simulations séparées de la crypto.`:
+      "État des simulations boursières non confirmé.";
+  return {headline,context,next,cards:[
+    ["Petits budgets",budget,"./capital.html","Comparer les budgets fictifs"],
+    ["Gros échanges crypto",market,"./flux.html","Voir les relevés"],
+    ["Recherche",research,"#recherche","Voir les idées et essais"],
+    ["Bourse",bourse,"./bourse/","Voir l’état de la bourse"]
+  ]};
+}
+function renderHome(data,flux,capital,equity) {
+  const b=homeBrief(data,flux,capital,equity);
+  replace("home-verdict",el("p",b.headline,"home-lead"),el("p",b.context,"home-context"),el("p",b.next,"home-next"));
+  replace("home-progress",...b.cards.map(([title,copy,href,label])=>{
+    const node=el("section",null,"home-card"),a=el("a",label);
+    a.href=href;
+    node.append(el("h3",title),el("p",copy),a);
+    return node;
+  }));
+}
 function operationsView(data){
   const market=record(data.market??data.data), health=record(data.health);
   const workflows=data.workflows??data.workflow??(health.workflow?[{...health.workflow,name:"Publication V3"}]:null);
@@ -414,6 +499,7 @@ function reportRequestOptions() {
 function applyLoadFailure(error) {
   $("updated").textContent="Non renseignée";
   replace("lab-activity",empty("État du labo indisponible : le rapport V3 n’a pas pu être affiché."));
+  if($("home-verdict"))replace("home-verdict",empty("Le dernier bilan n’est pas disponible."));
   const notice=$("notice");
   notice.hidden=false;
   notice.textContent=error instanceof SyntaxError ? "Le dernier rapport V3 est illisible." :
@@ -427,10 +513,13 @@ function applyLoadFailure(error) {
     const data=await response.json();
     const optional=async path=>{try{const r=await fetch(path,reportRequestOptions());if(!r.ok)return {};const x=await r.json();return x.paper_only===true&&x.real_orders===false?x:{};}catch{return {};}};
     const optionalFlux=async()=>{try{const r=await fetch("./flux-data.json",reportRequestOptions());return r.ok?record(await r.json()):{};}catch{return {};}};
-    const flux=optionalFlux();
+    const flux=optionalFlux(), capital=optional("./capital.json"), equity=optional("./bourse/status.json");
     const [replay,legacy]=await Promise.all([optional("./replay.json"),optional("./legacy-summary.json")]);
     render(data,replay,legacy);
-    replace("lab-activity",fields(labActivity(data,await flux)));
+    renderHome(data);
+    const [stream,budget,bourse]=await Promise.all([flux,capital,equity]);
+    replace("lab-activity",fields(labActivity(data,stream)));
+    renderHome(data,stream,budget,bourse);
   } catch(error) {
     applyLoadFailure(error);
   }

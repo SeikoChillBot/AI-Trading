@@ -116,3 +116,19 @@ body{background:radial-gradient(ellipse at 30% 0%,#152822 0,var(--bg) 42%)}
 
 .lab-sections{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1rem}
 @media (max-width:640px){.lab-sections{grid-template-columns:minmax(0,1fr)}}
+
+/* Plain-language overview; the technical panels remain available below. */
+.home-brief{background:linear-gradient(135deg,#152921,var(--panel) 60%);border-color:#3b6250;padding:clamp(.9rem,2.4vw,1.5rem)}
+.home-lead{font-size:clamp(1.13rem,2.6vw,1.55rem);font-weight:750;margin:.65rem 0 .25rem;line-height:1.28}
+.home-context,.home-next{color:var(--muted);max-width:76ch;font-size:.94rem}
+.home-next{margin-top:.55rem}
+.home-progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.85rem}
+.home-card{min-width:0;background:var(--panel2);border:1px solid var(--border);border-radius:.5rem;padding:.65rem .75rem;line-height:1.4}
+.home-card h3{margin:0 0 .22rem;font-size:.94rem}
+.home-card p,.home-changes ul{font-size:.84rem;color:var(--muted)}
+.home-card a{display:inline-block;margin-top:.32rem;font-size:.81rem}
+.home-changes{margin-top:.85rem;border-top:1px solid var(--border);padding-top:.6rem}
+.home-changes summary{cursor:pointer;color:var(--mint);font-size:.9rem;font-weight:650}
+.home-changes ul{padding-left:1.15rem;margin:.5rem 0 0}
+.home-changes li+li{margin-top:.36rem}
+@media(max-width:540px){.home-progress{grid-template-columns:minmax(0,1fr)}}
