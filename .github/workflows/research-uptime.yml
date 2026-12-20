@@ -15,20 +15,37 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/research-uptime.yml'
+      - 'research/v3_market_recovery.py'
+  pull_request:
+    paths:
+      - '.github/workflows/research-uptime.yml'
+      - 'research/v3_market_recovery.py'
+      - 'tests/test_v3_market_recovery.py'
 
 permissions:
   contents: read
-  actions: write
 
 concurrency:
   group: ait-research-uptime
   cancel-in-progress: false
 
 jobs:
+  check-recovery:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m unittest discover -s tests -p test_v3_market_recovery.py -v
   research-uptime:
+    permissions:
+      contents: read
+      actions: write
     # V3 intentionally skips the archived Paper engine; keep ChillBot's heartbeat.
     # Failed legacy runs still must not fan out. The existing guard handles stale runs only.
-    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || (github.event.workflow_run.conclusion == 'skipped' && vars.SEIKO_LEGACY_RESUME != '1') }}
+    if: ${{ github.event_name != 'pull_request' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || (github.event.workflow_run.conclusion == 'skipped' && vars.SEIKO_LEGACY_RESUME != '1')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -45,3 +62,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python -m research.research_dispatch_guard
+      - name: Recover only a missing V3 market slot
+        if: >-
+          ${{ !cancelled() && github.event_name == 'workflow_run' &&
+          github.event.workflow_run.head_repository.full_name == github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python -m research.v3_market_recovery
