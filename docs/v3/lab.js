@@ -432,7 +432,7 @@ function homeBrief(data, flux={}, capital={}, equity={}, now=Date.now()) {
     `Le dernier bilan couvre ${days[0]} ${days[0]===1?"jour":"jours"} de simulation pour chaque méthode. Un solde qui monte peut simplement suivre le marché : la position n’a pas forcément été revendue.`:
     "Une hausse sur quelques jours ne démontre pas qu’une méthode fonctionne sur la durée.";
   return {headline,context,next,liveHeadline,liveContext,proof,cards:[
-    ["Petits budgets",budget,"./capital.html","Comparer les budgets fictifs"],
+    ["Petits budgets",budget,"./capital.html?period=forward","Voir le bilan par budget"],
     ["Gros échanges crypto",market,"./flux.html","Voir les relevés"],
     ["Recherche",research,"#recherche","Voir les idées et essais"],
     ["Bourse",bourse,"./bourse/","Voir l’état de la bourse"]

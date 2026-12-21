@@ -44,6 +44,8 @@ details p{margin:10px 0 0}
 </div>
 <section aria-live="polite">
 <p id="info">Lecture des résultats…</p>
+<p id="weekly" hidden></p>
+<h2 id="cumulative" hidden>Depuis le début du suivi</h2>
 <div class="cards" id="numbers"></div>
 <div class="toolbar"><h2 id="heading">Résultats</h2>
 <select id="asset" aria-label="Filtrer par actif"><option value="">Tous les actifs</option><option>BTC</option><option>ETH</option><option>SOL</option></select></div>
@@ -66,7 +68,9 @@ const pct=x=>x==null?'—':(x>0?'+':'')+fmt(x)+' %';
 const usd=x=>fmt(x)+' $';
 const day=d=>d.split('-').reverse().join('/');
 const families={momentum:'Élan',trend:'Tendance',mean_reversion:'Retour à la moyenne',rsi_reversal:'Retournement RSI',ema_trend:'Tendance EMA',volatility_gate:'Filtre de volatilité',dual_confirmation:'Double confirmation',breakout:'Cassure',rotation:'Rotation',ensemble:'Combinaison'};
-let data,cap=20,live=false;
+const query=new URLSearchParams(location.search);
+const requestedWeek=query.get('week');
+let data,cap=20,live=query.get('period')==='forward';
 function node(parent,tag,value,cls){
  const el=document.createElement(tag);if(value!=null)el.textContent=value;
  if(cls)el.className=cls;parent.append(el);return el;
@@ -89,7 +93,7 @@ function card(robot,m){
  row(dl,'Frais payés',fmt(m.fees,4)+' $');row(dl,'Ordres / allers-retours',m.orders+' / '+m.trades);
  row(dl,'Achats / ventes refusés',m.blocked_buy+' / '+m.blocked_sell);
  if(live){
-  const weeks=robot.weeks.map(w=>w.returns[cap]),valid=weeks.filter(w=>w.net!=null);
+  const weeks=robot.weeks.map(w=>w.returns?.[cap]),valid=weeks.filter(w=>Number.isFinite(w?.net));
   const win=valid.filter(w=>w.net>0).length;
   if(!weeks.length){node(box,'p','Aucune semaine complète.');return;}
   const more=node(box,'details');
@@ -97,10 +101,36 @@ function card(robot,m){
   const flat=valid.filter(w=>w.net===0).length;
   node(more,'p',flat+' stable(s) · '+(valid.length-win-flat)+' négative(s) · '+(weeks.length-valid.length)+' indisponible(s)');
   for(const w of [...robot.weeks].reverse()){
-   const x=w.returns[cap];
-   node(more,'p',day(w.end)+' · Net '+pct(x.net)+' · Hold '+pct(x.hold)+' · ×2 '+pct(x.stress)+' · '+x.orders+' ordre(s)');
+   const x=w.returns?.[cap]||{};
+   node(more,'p',day(w.end)+' · Net '+pct(x.net)+' · Hold '+pct(x.hold)+' · ×2 '+pct(x.stress)+' · '+(x.orders??'—')+' ordre(s)');
   }
  }
+}
+function weeklyRecap(payload, budget, robots, asset){
+ const utc=86400000;
+ const iso=ms=>new Date(ms).toISOString().slice(0,10);
+ const parse=d=>{const ms=Date.parse(d);return Number.isFinite(ms)&&iso(ms)===d?ms:NaN;};
+ const closed=parse(payload.as_of);
+ if(!Number.isFinite(closed))return 'Aucun bilan hebdomadaire disponible.';
+ const sunday=requestedWeek===null?closed-new Date(closed).getUTCDay()*utc:parse(requestedWeek);
+ if(!Number.isFinite(sunday)||sunday>closed||new Date(sunday).getUTCDay()!==0)return 'La semaine demandée n’est pas disponible.';
+ const end=iso(sunday), start=iso(sunday-6*utc);
+ const seen=new Set((payload.observations||[]).map(x=>x.day));
+ const range='Semaine du '+day(start)+' au '+day(end)+' (UTC) · '+budget+' $ fictifs par robot'+(asset?' · '+asset:'')+'. ';
+ if(!Array.from({length:8},(_,i)=>iso(sunday-i*utc)).every(d=>seen.has(d)))return range+'Pas encore de bilan complet.';
+ const entries=robots.map(r=>{
+  const rows=(r.weeks||[]).filter(w=>w.end===end);
+  return rows.length===1?rows[0].returns?.[budget]:null;
+ });
+ if(!entries.length||new Set(robots.map(r=>r.id)).size!==robots.length||
+    !entries.every(x=>x&&(x.net===null||Number.isFinite(x.net))&&Number.isSafeInteger(x.orders)&&x.orders>=0))
+  return range+'Bilan incomplet.';
+ const orders=entries.reduce((sum,x)=>sum+x.orders,0);
+ const up=entries.filter(x=>x.net>0).length, flat=entries.filter(x=>x.net===0).length;
+ const down=entries.filter(x=>x.net<0).length, unknown=entries.filter(x=>x.net===null).length;
+ const orderText=orders===0?'Aucun nouvel ordre simulé':orders===1?'1 nouvel ordre simulé':orders+' nouveaux ordres simulés';
+ return range+orderText+'. Robots en hausse : '+up+' · Stables : '+flat+' · En baisse : '+down+
+  (unknown?' · Sans résultat mesurable : '+unknown:'')+'. Les variations incluent les positions encore ouvertes.';
 }
 function render(){
  byId('train').setAttribute('aria-pressed',String(!live));byId('forward').setAttribute('aria-pressed',String(live));
@@ -108,7 +138,10 @@ function render(){
  byId('numbers').replaceChildren();byId('rows').replaceChildren();
  const asset=byId('asset').value;
  const robots=data.robots.filter(r=>!asset||r.spec.assets.includes(asset));
- byId('heading').textContent=live?'Suivi indépendant':'Historique exploratoire';
+ byId('heading').textContent=live?'Détail par robot':'Historique exploratoire';
+ const weekly=byId('weekly');
+ weekly.hidden=!live;weekly.textContent=live?weeklyRecap(data,cap,robots,asset):'';
+ byId('cumulative').hidden=!live||!data.as_of;
  byId('info').textContent=live?(data.start?'Départ : '+day(data.start)+' UTC. '+(data.as_of?'Dernière clôture : '+day(data.as_of)+'.':''):'Activation en attente.'):'Du '+day(data.policy.train[0])+' au '+day(data.policy.train[1])+'. Données d’entraînement, pas une preuve de rentabilité.';
  byId('note').textContent='Ordre fixe, sans palmarès. La comparaison porte sur la même période.';
  if(live&&!data.as_of){

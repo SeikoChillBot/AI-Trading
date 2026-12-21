@@ -189,3 +189,39 @@ test("the verdict does not wait for replay and survives optional and dashboard f
     assert.equal(notice.hidden,error);
   }
 });
+
+const capitalHTML=fs.readFileSync(path.join(__dirname,"../docs/v3/capital.html"),"utf8");
+const capitalScript=capitalHTML.split('<script>')[1].split('</script>')[0];
+function capitalView(search,payload){
+  const source=capitalScript.slice(0,capitalScript.indexOf("fetch('capital.json'"));
+  return vm.runInNewContext(source+"\n({live, summary:(n,asset='')=>weeklyRecap(payload,n,payload.robots.filter(r=>!asset||r.spec.assets.includes(asset)),asset)})",{
+    location:{search},URLSearchParams,payload
+  });
+}
+const dates=Array.from({length:15},(_,i)=>({day:"2026-12-"+(13+i)}));
+function rollover(){
+  const p={as_of:"2026-12-27",observations:dates,robots:[{id:"sol",spec:{assets:["SOL"]},weeks:[
+    {end:"2026-12-20",returns:{20:{net:0,orders:0}}},
+    {end:"2026-12-27",returns:{20:{net:null,orders:1}}}
+  ]}]};
+  return p;
+}
+test("capital deep link preserves requested week on rollover and history default",()=>{
+  const p=rollover();
+  assert.equal(capitalView("",p).live,false);
+  const old=capitalView("?period=forward&week=2026-12-20",p);
+  assert.equal(old.live,true);
+  assert.match(old.summary(20),/14\/12\/2026 au 20\/12\/2026.*Aucun nouvel ordre.*Stables : 1/);
+  assert.match(capitalView("?period=forward",p).summary(20,"SOL"),/21\/12\/2026 au 27\/12\/2026.*SOL.*1 nouvel ordre.*Sans résultat mesurable : 1/);
+  for(const date of ["2026-12-19","2026-12-32","2027-01-03","bad",""])
+    assert.match(capitalView("?period=forward&week="+date,p).summary(20),/semaine demandée n’est pas disponible/);
+});
+test("capital recap never converts missing week, missing anchor, or missing orders to zero",()=>{
+  const p=rollover();
+  const url="?period=forward&week=2026-12-20";
+  assert.match(capitalView(url,p).summary(50),/Bilan incomplet/);
+  p.robots[0].weeks[0].returns[20].orders=null;
+  assert.match(capitalView(url,p).summary(20),/Bilan incomplet/);
+  p.observations=p.observations.slice(1);
+  assert.match(capitalView(url,p).summary(20),/Pas encore de bilan complet/);
+});
