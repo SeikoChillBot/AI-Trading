@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T15:36:12.522581+00:00",
+  "generated_at": "2026-12-21T18:24:10.740612+00:00",
   "research_date_utc": "2026-12-21",
-  "review_slot": "2026-12-21T12:00Z",
-  "model_last_called_at": "2026-12-21T14:42:36.872318+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-21T18:00Z",
+  "model_last_called_at": "2026-12-21T18:24:10.740612+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-21T14:42:36.872318+00:00",
+  "last_attempt_at": "2026-12-21T18:24:10.740612+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse quantitative du laboratoire Seiko (au 11 décembre 2026). Les régimes de marché affichent une forte volatilité annualisée (BTC 86.54%, ETH 79.13%, SOL 92.26%) combinée à une tendance baissière marquée sur 30 jours (BTC -36.41%, ETH -29.41%, SOL -30.39%) et un sentiment de peur extrême (Fear & Greed à 5). Les robots de la gamme historique affichent majoritairement des rendements nets négatifs et d'importants drawdowns, accentués par les frottements de frais. Aucune stratégie ne prouve une robustesse universelle et les tests prospectifs V3 confirment des difficultés récurrentes face au benchmark Hold et Cash, sans jamais garantir de performance future.",
+  "summary": "Analyse critique des robots Seiko et des performances historiques (BTC, ETH, SOL). Les données révèlent une prédominance de régimes baissiers et une forte sensibilité aux frais de transaction, la majorité des robots affichant des rendements nets négatifs et des drawdowns prononcés. Les historiques répétés sur les mêmes holdouts soulignent le risque de surajustement, nécessitant une validation prospective rigoureuse sur des données non touchées.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -107,13 +107,13 @@
   "strategy_designs": [
     {
       "asset": "BTCUSD",
-      "logic": "ema_trend",
+      "logic": "volatility_gate",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Exploiter la tendance EMA à court terme sur BTC avec un filtre de volatilité pour limiter l'exposition en période de forte instabilité.",
+      "rationale": "Filtrer les entrées en période de haute volatilité pour réduire les faux signaux et limiter l'impact des frais de rotation sur BTCUSD.",
       "confirmations": [
-        "active_volatility"
+        "quiet_volatility"
       ]
     },
     {
@@ -122,7 +122,7 @@
       "lookback_days": 10,
       "threshold_pct": 0.5,
       "max_hold_days": 1,
-      "rationale": "Tester une logique de retournement RSI rapide sur ETH en condition de survente, avec un horizon de détention très court pour réduire le coût des rotations.",
+      "rationale": "Tester la réactivité d'un retournement RSI à court terme pour capturer de micro-rebonds sur ETHUSD tout en maintenant un contrôle strict du risque.",
       "confirmations": [
         "rsi_oversold"
       ]
