@@ -396,9 +396,15 @@ function homeBrief(data, flux={}, capital={}, equity={}, now=Date.now()) {
         Object.hasOwn(record(w.returns?.[a]),"net")&&(w.returns[a].net===null||finite(w.returns[a].net)))));
     };
     const weeks=list(capitalRobots[0].weeks).filter(fullWeek).map(w=>w.end).sort();
+    const latestWeek=weeks.at(-1);
+    const noOrders=latestWeek&&capitalRobots.every(r=>{
+      const w=list(r.weeks).find(entry=>entry?.end===latestWeek);
+      return ["20","50","100","1000"].every(a=>w?.returns?.[a]?.orders===0);
+    });
     budget=`Dernier suivi au ${homeDate(capitalDay)}. `+
-      (weeks.length?`Dernière semaine complète publiée : jusqu’au ${homeDate(weeks.at(-1))}.`:
-       "Pas encore de bilan sur une semaine complète.");
+      (latestWeek?`Dernière semaine complète publiée : jusqu’au ${homeDate(latestWeek)}.`+
+        (noOrders?" Aucun nouvel ordre simulé cette semaine.":""):
+        "Pas encore de bilan sur une semaine complète.");
   }
   const research=simulated(data)&&simulated(science)&&science.state?
     (science.used_cache===true?"Le dernier rapport réutilise une analyse de Gemini, sans nouvelle réponse.":
@@ -476,11 +482,14 @@ function operationsView(data){
     time(d.as_of??d.at),status(d.type??d.action),d.robot_id??"—",typeof d.reason==="string"?initial(d.reason):"—"
   ]),"Aucune décision enregistrée."),...(decisions.length>100?[el("p","Les 100 décisions les plus récentes sont affichées. Le rapport contient le journal complet.","subnote")]:[]));
 }
-function render(data, replay={}, legacy={}) {
-  if(data.schema!==1 || data.paper_only!==true || data.real_orders!==false ||
+function validateReport(data) {
+  if(data?.schema!==1 || data.paper_only!==true || data.real_orders!==false ||
       !Array.isArray(data.robots) || !Array.isArray(data.generations) || !Array.isArray(data.decisions)){
     throw new Error("Le rapport ne respecte pas le format V3 de simulation.");
   }
+}
+function render(data, replay={}, legacy={}) {
+  validateReport(data);
   $("updated").textContent=publishedTime(data.generated_at);
   replace("lab-activity",fields(labActivity(data,{})));
   countCards(data.robots,data.generations);chart(data.robots,record(replay.replays));ranking(data.robots,data.paper_start_usd_per_robot);promising(data,legacy);generationsView(data.generations,data.robots);presentation(data,legacy);
@@ -529,22 +538,32 @@ function applyLoadFailure(error) {
     error?.message || "Le dernier rapport V3 n’a pas pu être lu.";
 }
 (async () => {
+  let data;
   try {
     const response=await fetch("./status.json",reportRequestOptions());
     if(!response.ok)throw new Error("Dernier rapport V3 indisponible (HTTP "+response.status+").");
-    const data=await response.json();
-    const optional=async path=>{try{const r=await fetch(path,reportRequestOptions());if(!r.ok)return {};const x=await r.json();return x.paper_only===true&&x.real_orders===false?x:{};}catch{return {};}};
-    const optionalFlux=async()=>{try{const r=await fetch("./flux-data.json",reportRequestOptions());return r.ok?record(await r.json()):{};}catch{return {};}};
-    const flux=optionalFlux(), capital=optional("./capital.json"), equity=optional("./bourse/status.json");
-    const [replay,legacy]=await Promise.all([optional("./replay.json"),optional("./legacy-summary.json")]);
-    render(data,replay,legacy);
+    data=await response.json();
+    validateReport(data);
     renderHome(data);
-    const [stream,budget,bourse]=await Promise.all([flux,capital,equity]);
-    replace("lab-activity",fields(labActivity(data,stream)));
-    renderHome(data,stream,budget,bourse);
   } catch(error) {
     applyLoadFailure(error);
+    return;
   }
+  const optional=async path=>{try{const r=await fetch(path,reportRequestOptions());if(!r.ok)return {};const x=await r.json();return x.paper_only===true&&x.real_orders===false?x:{};}catch{return {};}};
+  const optionalFlux=async()=>{try{const r=await fetch("./flux-data.json",reportRequestOptions());return r.ok?record(await r.json()):{};}catch{return {};}};
+  const flux=optionalFlux(), capital=optional("./capital.json"), equity=optional("./bourse/status.json");
+  const dashboard=Promise.all([optional("./replay.json"),optional("./legacy-summary.json")]).then(([replay,legacy])=>{
+    render(data,replay,legacy);
+  }).catch(()=>{
+    const notice=$("notice");
+    notice.hidden=false;
+    notice.textContent="Le tableau détaillé n’a pas pu être affiché. Le récapitulatif reste disponible.";
+  });
+  const extras=Promise.all([flux,capital,equity]);
+  await Promise.allSettled([
+    extras.then(([stream,budget,bourse])=>renderHome(data,stream,budget,bourse)),
+    Promise.all([dashboard,extras]).then(([, [stream]])=>replace("lab-activity",fields(labActivity(data,stream))))
+  ]);
 })();
 
 function money(n){return finite(n)?fr.format(n)+" $ fictifs":"—";}

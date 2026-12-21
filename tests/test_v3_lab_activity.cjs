@@ -6,7 +6,7 @@ const path=require("node:path");
 const test=require("node:test");
 const vm=require("node:vm");
 const code=fs.readFileSync(path.join(__dirname,"../docs/v3/lab.js"),"utf8");
-const init=code.indexOf("(async () => {\n  try {\n    const response=await fetch");
+const init=code.indexOf("(async () => {",code.indexOf("function applyLoadFailure("));
 assert.notEqual(init,-1);
 const labActivity=vm.runInNewContext(code.slice(0,init)+"\nlabActivity",{
   window:{addEventListener(){}},location:{hash:"#main"}
@@ -149,10 +149,43 @@ test("small-capital summary requires a complete published week, all days and all
     observations:Array.from({length:8},(_,i)=>({day:new Date(Date.parse(record.end)-i*day).toISOString().slice(0,10)}))};
   const summary=()=>card(homeBrief(homeStatus(),{},ledger,{},t),"Petits budgets");
   assert.match(summary(),/Dernière semaine complète publiée.*20 décembre/);
+  assert.doesNotMatch(summary(),/Aucun nouvel ordre/);
+  for(const robot of ledger.robots) for(const key of amounts) robot.weeks[0].returns[key].orders=0;
+  assert.match(summary(),/Aucun nouvel ordre simulé cette semaine/);
+  ledger.robots[1].weeks[0].returns["20"].orders=null;
+  assert.doesNotMatch(summary(),/Aucun nouvel ordre/);
+  ledger.robots[1].weeks[0].returns["20"].orders=1;
+  assert.doesNotMatch(summary(),/Aucun nouvel ordre/);
   assert.match(card(homeBrief(homeStatus(),{},ledger,{},now),"Petits budgets"),/indisponible/);
   delete ledger.robots[1].weeks[0].returns["20"].net;
   assert.match(summary(),/Pas encore de bilan/);
   ledger.robots[1].weeks[0].returns["20"].net=0;
   ledger.observations.pop();
   assert.match(summary(),/Pas encore de bilan/);
+});
+
+test("the verdict does not wait for replay and survives optional and dashboard failures",async()=>{
+  const validation=code.slice(code.indexOf("function validateReport("),code.indexOf("function render(data,"));
+  const boot=code.slice(init,code.indexOf("\n\nfunction money",init));
+  const valid={schema:1,paper_only:true,real_orders:false,robots:[],generations:[],decisions:[]};
+  const response=data=>({ok:true,json:async()=>data});
+  for(const [main,error] of [[valid,false],[{...valid,real_orders:true},true],[null,true]]){
+    let finish;
+    const replay=new Promise(resolve=>{finish=resolve;});
+    const log=[],notice={hidden:true};
+    const run=vm.runInNewContext(validation+boot,{
+      fetch:p=>p.endsWith("/replay.json")?replay:p==="./status.json"?response(main):Promise.reject(Error("offline")),
+      reportRequestOptions:()=>({}),
+      renderHome:(d,...extras)=>{assert.equal(d,main);log.push(extras.length?"enriched":"verdict");},
+      render:()=>{log.push("dashboard");throw Error("dashboard failure");},
+      applyLoadFailure:()=>log.push("fatal"),record:x=>x,$:()=>notice,
+      replace:()=>log.push("activity"),fields:x=>x,labActivity:()=>({})
+    });
+    try {
+      await new Promise(resolve=>setImmediate(resolve));
+      assert.deepEqual(log,error?["fatal"]:["verdict","enriched"]);
+    } finally { finish(response({}));await run; }
+    assert.deepEqual(log,error?["fatal"]:["verdict","enriched","dashboard","activity"]);
+    assert.equal(notice.hidden,error);
+  }
 });
