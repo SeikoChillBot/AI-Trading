@@ -30,6 +30,13 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets des simulations crypto et bourse américaines sont fictifs et exprimés en dollars américains (USD). Les études distinctes en euros sont explicitement signalées. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-22-flux-latency">
+      <p class="eyebrow"><time datetime="2026-12-22T23:30:00Z">22 décembre 2026 · 23h30 UTC</time> · Mesure de disponibilité à 30 minutes</p>
+      <h2 id="entry-2026-12-22-flux-latency">48 observations complètes, mais deux arrivent après cinq minutes</h2>
+      <p>Sur les 48 créneaux compris entre le 21 décembre à 23h00 UTC et le 22 décembre à 23h00 UTC, les volumes et le comptage des grosses transactions sont complets pour BTC, ETH et SOL. Les horodatages de début et fin de collecte sont cohérents. Audit des archives figées à <a href="https://github.com/SeikoChillBot/AI-Trading/tree/49a06573bf35f063ff7e99c4923d3b7b27a639ee/state/v3_flux">49a0657</a>, sans nouvelle collecte historique.</p>
+      <p>36 sur 48 (75 %) sont observés au plus tard trois minutes après leur clôture, 46 (95,83 %) en cinq minutes, 47 en dix minutes, et 48 avant la clôture du créneau suivant. Délai médian 2 min 39 s ; cas le plus lent 10 min 43 s. 47 fichiers sont marqués collecte de secours et un n'a pas cette marque : l'échantillon ne permet pas de comparer équitablement les modes.</p>
+      <p><strong>Décision : ne pas encore activer de robot intrajournalier.</strong> Le suivi peut décrire des mouvements de volume, mais il n'assure pas une décision exactement à la clôture ni systématiquement dans les cinq minutes. La réception réelle par le robot, les cotations exécutables, les droits d'usage et le coût complet restent à établir. Cette journée est un contrôle technique, pas un backtest, ni une preuve de performance ou de rentabilité. Les robots existants restent inchangés.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-22-pilot-coverage">
       <p class="eyebrow"><time datetime="2026-12-22T14:30:00Z">22 décembre 2026 · 14h30 UTC</time> · Faisabilité du suivi à 30 minutes</p>
       <h2 id="entry-2026-12-22-pilot-coverage">99,36 % des créneaux archivés, mais pas encore une semaine continue garantie</h2>
