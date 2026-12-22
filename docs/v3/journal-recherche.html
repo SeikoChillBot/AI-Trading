@@ -30,6 +30,26 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets ci-dessous sont fictifs et exprimés en dollars américains (USD), pas en euros. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-22-cost-sensitivity">
+      <p class="eyebrow"><time datetime="2026-12-22T05:00:00Z">22 décembre 2026 · 05h00 UTC</time> · Sensibilité aux coûts</p>
+      <h2 id="entry-2026-12-22-cost-sensitivity">Des frais plus faibles aident, sans résoudre les pertes</h2>
+      <p><strong>Décision : ne pas modifier le modèle de frais du labo ni promouvoir cette rotation.</strong> Une réduction hypothétique des coûts améliore les résultats en période favorable, mais ne rend pas la stratégie robuste sur l'autre période.</p>
+      <p>Le barème public <a href="https://www.kraken.com/pro/fees">Kraken Pro</a> affiche, au premier palier spot, 0,8 % pour un ordre prenant de la liquidité (taker) et 0,4 % pour un ordre en apportant (maker). Le modèle prudent conserve 0,9 % par opération (0,1 point de friction estimée en plus du taker) et 1,8 % en résistance. À titre d'information, le <a href="https://bitvavo.com/en/fees?locale=nl">barème EUR Bitvavo</a> indique 0,25 % taker et 0,15 % maker ; ses <a href="https://bitvavo.com/fr/terms">conditions</a> encadrent notamment les usages de comparaison et de stockage des données API. Aucune donnée Bitvavo utilisée, aucun compte ni comparaison d'exécution entre plateformes, aucune recommandation.</p>
+      <p>Essai sur les mêmes prix historiques Kraken en USD, avec le moteur natif et ses tailles minimales d’ordre : seul le coût modélisé change, à 0,35 % par opération et 0,70 % en résistance. Ce scénario est hypothétique, pas une simulation de Bitvavo. La même rotation quotidienne BTC/ETH/SOL est conservée (momentum 20 jours, seuil 4 %, allocation 50 % plafonnée à un tiers par actif, durée maximale 14 jours), sur deux fenêtres historiques de 120 jours avant la limite d’entraînement.</p>
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Rendement net de la rotation et sensibilité aux frais">
+        <table>
+          <caption>Rendements nets cumulés pour 100 $ fictifs</caption>
+          <thead><tr><th scope="col">Période</th><th scope="col">Coût actuel</th><th scope="col">Actuel ×2</th><th scope="col">Coût réduit hypothétique</th><th scope="col">Hypothétique ×2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">15 janv. – 14 mai 2026</th><td>−10,16397 %</td><td>−10,47864 %</td><td>−10,41512 %</td><td>−10,36019 %</td></tr>
+            <tr><th scope="row">15 mai – 11 sept. 2026</th><td>+2,85082 %</td><td>−2,84544 %</td><td>+6,53256 %</td><td>+4,17143 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Sur mai–septembre, le coût hypothétique rend trois mois complets sur trois positifs au lieu de deux, mais seulement six semaines sur seize ; les dix transactions clôturées restent inchangées. Le Hold à frais hypothétiques donne +4,80609 % (+4,07500 % en résistance) ; le recul maximal de la rotation reste de 3,75169 % (4,18179 % en résistance). Sur janvier–mai, aucun des trois mois complets n'est bénéficiaire, les neuf clôtures (huit en résistance) ne suffisent pas et le recul dépasse 10 %. Hold : −28,99933 % (−29,49464 % en résistance) ; Cash : 0 %.</p>
+      <p>Pour 20 $, la perte de janvier–mai diminue de −8,46687 % à −4,85143 % (−6,85542 % aux frais hypothétiques doublés), mais sept achats restent bloqués et le témoin Hold est inexécutable. Sur mai–septembre, 20 $ et 50 $ atteignent respectivement +6,53219 % et +6,53244 % (en résistance +4,17099 % et +4,17133 %). À 50 $, les pertes de la première période suivent la même tendance qu'à 100 $.</p>
+      <p class="subnote">Diagnostic de sensibilité, mêmes données historiques, aucune retouche du signal ni validation hors échantillon indépendante. L'échec sur janvier–mai, le recul supérieur à 10 % et l'insuffisance des transactions de la période favorable interdisent la promotion. Modèle déployé, robots et historiques inchangés ; aucun ordre réel ni rendement promis.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-22-intraday-momentum">
       <p class="eyebrow"><time datetime="2026-12-22T04:40:00Z">22 décembre 2026 · 04h40 UTC</time> · Diagnostic historique intrajournalier</p>
       <h2 id="entry-2026-12-22-intraday-momentum">Une décision toutes les 30 minutes ne suffit pas</h2>
