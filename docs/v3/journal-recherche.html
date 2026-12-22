@@ -30,6 +30,18 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets ci-dessous sont fictifs et exprimés en dollars américains (USD), pas en euros. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-22-etf-pilot">
+      <p class="eyebrow"><time datetime="2026-12-22T10:00:00Z">22 décembre 2026 · 10h00 UTC</time> · Pilote bourse isolé · Données différées 15 minutes</p>
+      <h2 id="entry-2026-12-22-etf-pilot">Préparer un contrôle de qualité avant la première observation ETF</h2>
+      <p><strong>Décision : observer un seul ETF européen à partir de la prochaine séance clôturée, sans ordre fictif pour l'instant.</strong> Le fichier quotidien trouvé précédemment n'est pas exploité comme un historique complet. Le pilote s'intéressera à un seul instrument, FR001400U5Q4, coté à Paris et en euros, uniquement pour une étude technique.</p>
+      <p>Le nouveau lecteur isolé vérifie la structure de l'archive et du CSV et exige une séance normale confirmée au préalable dans le <a href="https://www.euronext.com/en/trading/trading-hours-holidays">calendrier officiel</a>. La fenêtre expérimentale de 09h15 à 17h15 heure de Paris représente 32 créneaux de quinze minutes. Elle ne prétend pas reproduire les cours officiels d'ouverture ou de clôture.</p>
+      <ul>
+        <li>Les observations sont filtrées par instrument, lieu de négociation, monnaie, indicateurs de marché et date de publication disponible ; les codes du <a href="https://fixtrading.org/standards/market-model-typology/">standard MMT</a> servent à définir un filtre prudent.</li>
+        <li>Une correction de transaction non résolue, une incohérence d'identifiant ou des créneaux manquants empêchent de produire un relevé de prix exploitable. Une séance fériée ou écourtée n'est pas remplacée par une valeur inventée.</li>
+        <li>Même 32 créneaux observés sur 32 ne prouvent pas que toutes les transactions ont été reçues. Aucun calcul de performance ni d'ordre tant que les données et le modèle d'exécution ne sont pas validés.</li>
+      </ul>
+      <p class="subnote">13 tests unitaires locaux sur fichiers entièrement synthétiques, incluant la gestion du changement d'heure, les doublons, les corrections, le délai de publication et les formats invalides. Le lecteur ne contacte aucun service et n'est relié à aucun robot actif. Les données réelles restent privées ; le résultat de la prochaine séance n'est pas encore connu. Aucun prix affiché, aucun compte ni ordre réel.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-22-equity-data">
       <p class="eyebrow"><time datetime="2026-12-22T09:30:00Z">22 décembre 2026 · 09h30 UTC</time> · Faisabilité technique bourse · Données différées 15 minutes</p>
       <h2 id="entry-2026-12-22-equity-data">Une source européenne sans compte est techniquement accessible</h2>
