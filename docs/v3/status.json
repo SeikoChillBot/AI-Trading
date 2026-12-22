@@ -65343,13 +65343,57 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-22T10:52:35.045001+00:00",
+    "generated_at": "2026-12-22T13:38:56.259422+00:00",
     "provider": "gemini",
-    "state": "no_new_compatible_hypotheses",
+    "state": "gemini_hypotheses_available",
     "availability_reason": null,
-    "model_called_at": "2026-12-22T06:31:56.831348+00:00",
-    "used_cache": true,
-    "hypotheses": [],
+    "model_called_at": "2026-12-22T13:38:43.416109+00:00",
+    "used_cache": false,
+    "hypotheses": [
+      {
+        "id": "hyp-efbffbeb2b276f3834e2",
+        "source": "gemini_structured",
+        "spec": {
+          "family": "breakout",
+          "assets": [
+            "SOL"
+          ],
+          "lookback": 20,
+          "threshold": 0.02,
+          "rebalance_days": 1,
+          "max_allocation": 0.5,
+          "max_hold_days": 3,
+          "confirmations": [
+            "active_volatility"
+          ]
+        },
+        "rationale": "Inspiré des performances historiques observées sur SOL dans le banc d'entraînement, ce design combine un filtre de breakout avec une volatilité active pour tester la résistance des mouvements directionnels à court terme après frais.",
+        "goal": null,
+        "parent_ids": [],
+        "test": {
+          "controls": [
+            "hold",
+            "cash"
+          ],
+          "cost_multiplier_stress": 2,
+          "historical_window": "chronological_holdout_not_proof",
+          "forward_window": "freeze_before_new_closed_observations",
+          "do_not_promote": true
+        },
+        "provenance": {
+          "provider": "gemini",
+          "provider_source": "gemini_generate_content",
+          "model_called_at": "2026-12-22T13:38:43.416109+00:00",
+          "report_generated_at": "2026-12-22T13:38:43.416109+00:00",
+          "used_cache": false,
+          "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
+          "kind": "strategy_design"
+        },
+        "status": "proposed_not_tested",
+        "paper_only": true,
+        "real_orders": false
+      }
+    ],
     "findings": [
       {
         "robot_id": "v3-d1eb3b02ad3165c71fd1",
@@ -66274,27 +66318,16 @@
         "causal_claim": false
       }
     ],
-    "rejections": [
-      {
-        "kind": "strategy_design",
-        "index": 0,
-        "reason": "already_seen"
-      },
-      {
-        "kind": "strategy_design",
-        "index": 1,
-        "reason": "already_seen"
-      }
-    ]
+    "rejections": []
   },
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-22T10:52:35.271927+00:00",
+    "collected_at": "2026-12-22T13:38:56.511453+00:00",
     "last_bar": "2026-12-21",
     "workflow": {
-      "run_id": "51038816808",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/51038816808",
+      "run_id": "51071590021",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/51071590021",
       "event": "workflow_dispatch",
       "state": "publication préparée"
     },
@@ -66304,7 +66337,7 @@
     },
     "error": null
   },
-  "generated_at": "2026-12-22T10:52:35.045001+00:00",
+  "generated_at": "2026-12-22T13:38:56.259422+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",
