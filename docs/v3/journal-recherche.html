@@ -28,8 +28,30 @@
       <h1>Journal de recherche</h1>
       <p class="intro">Les essais sont conservés ici, même lorsqu’ils échouent. Un résultat sur des données anciennes n’est pas une preuve de performance future.</p>
     </div></div>
-    <p class="notice">Aucun ordre réel. Les budgets ci-dessous sont fictifs et exprimés en dollars américains (USD), pas en euros. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
+    <p class="notice">Aucun ordre réel. Les budgets des simulations crypto et bourse américaines sont fictifs et exprimés en dollars américains (USD). Les études distinctes en euros sont explicitement signalées. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-22-eur-sizing">
+      <p class="eyebrow"><time datetime="2026-12-22T10:30:00Z">22 décembre 2026 · 10h30 UTC</time> · Étude synthétique en euros · Frais et parts entières</p>
+      <h2 id="entry-2026-12-22-eur-sizing">Avec 20 €, les frais fixes peuvent empêcher un simple achat</h2>
+      <p><strong>Décision : préparer le futur pilote bourse en tenant compte des parts entières et des coûts avant de tester un signal.</strong> Aucun robot n'est activé. Cette étude distincte est exprimée en euros fictifs, sans conversion des simulations crypto en dollars. Une part imaginaire vaut 6 €, et chaque achat, frais compris, est limité à 35 % ou 20 % du capital total. Pas de levier ni augmentation du risque pour contourner les minima.</p>
+      <p>Les deux modèles de frais sont illustratifs : 1 € fixe par transaction (exemple de <a href="https://support.traderepublic.com/fr-fr/784-Is-there-commission-for-order-execution">tarification hors plans programmés</a>) ou 0,5 % proportionnel (plafond des commissions de transaction du PEA en ligne, confirmé par l'<a href="https://www.amf-france.org/sites/institutionnel/files/private/2026-04/loe-65_1.pdf#page=3">observatoire AMF d'avril 2026</a>). Une friction hypothétique de 0,1 % par côté s'ajoute dans les deux cas, avec arrondi du coût au centime supérieur. Les coûts doublés constituent uniquement un test de résistance mathématique, pas une tarification réelle.</p>
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Mouvement minimal pour couvrir les frais">
+        <table>
+          <caption>Hausse minimale du prix fictif de la part pour récupérer le débit de l'achat après revente, coûts normaux / doublés. Les parts indiquées correspondent aux deux scenarios respectivement.</caption>
+          <thead><tr><th scope="col">Capital</th><th scope="col">Plafond engagé</th><th scope="col">1 € fixe : parts ; hausse</th><th scope="col">0,5 % proportionnel : parts ; hausse</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">20 €</th><td>35 %</td><td>0 / 0 ; impossible</td><td>1 / 1 ; +1,33 % / +2,67 %</td></tr>
+            <tr><th scope="row">20 €</th><td>20 %</td><td>0 / 0 ; impossible</td><td>0 / 0 ; impossible</td></tr>
+            <tr><th scope="row">50 €</th><td>35 %</td><td>2 / 2 ; +17,00 % / +34,00 %</td><td>2 / 2 ; +1,33 % / +2,50 %</td></tr>
+            <tr><th scope="row">50 €</th><td>20 %</td><td>1 / 1 ; +33,67 % / +67,50 %</td><td>1 / 1 ; +1,33 % / +2,67 %</td></tr>
+            <tr><th scope="row">100 €</th><td>35 %</td><td>5 / 5 ; +7,00 % / +13,83 %</td><td>5 / 5 ; +1,33 % / +2,50 %</td></tr>
+            <tr><th scope="row">100 €</th><td>20 %</td><td>3 / 2 ; +11,50 % / +34,00 %</td><td>3 / 3 ; +1,33 % / +2,50 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Exemple à 100 € et 35 % : à prix inchangé, un aller-retour à cinq parts perd 2,06 € avec les frais fixes, contre 0,36 € avec les frais proportionnels hypothétiques. À 20 € et 35 %, un seul achat de part avec frais proportionnels débite 6,04 € ; il reste 13,96 € en espèces. Les coûts fixes ne tiennent pas dans le budget de 7 €. Vérifier les coûts avant les signaux est donc essentiel ; multiplier les transactions ne résout pas ce problème.</p>
+      <p class="subnote">24 cas calculés au centime, avec vérification de la quantité maximale admissible, du premier prix de revente non déficitaire et de la résistance aux coûts. Aucun cours observé, rendement historique ou prospective n'est calculé. Fiscalité, garde, minima spécifiques, précision réelle des cotations et frais propres aux produits exclus ; ces hypothèses ne constituent ni un tarif complet ni un choix de courtier, et ne prouvent aucun rendement. Aucune modification du moteur bourse existant et aucun ordre réel.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-22-etf-pilot">
       <p class="eyebrow"><time datetime="2026-12-22T10:00:00Z">22 décembre 2026 · 10h00 UTC</time> · Pilote bourse isolé · Données différées 15 minutes</p>
       <h2 id="entry-2026-12-22-etf-pilot">Préparer un contrôle de qualité avant la première observation ETF</h2>
