@@ -30,6 +30,24 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets ci-dessous sont fictifs et exprimés en dollars américains (USD), pas en euros. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-22-pretrade-guard">
+      <p class="eyebrow"><time datetime="2026-12-22T08:00:00Z">22 décembre 2026 · 08h00 UTC</time> · Prototype isolé de sécurité</p>
+      <h2 id="entry-2026-12-22-pretrade-guard">Vérifier le risque avant d'engager le capital</h2>
+      <p><strong>Décision : préparer un garde-fou expérimental, sans modifier les robots suivis.</strong> Avant tout achat fictif, calculer ce qui resterait si toutes les positions chutaient immédiatement de 30 %, frais compris. Réduire le budget proposé si nécessaire et refuser l'achat si le minimum de vente ne serait plus atteint. Le recul simulé ne doit pas dépasser 10 % du plus-haut du compte dans ce scénario. Le prix de choc est une hypothèse fixe, pas une prévision.</p>
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Montant maximum du premier achat fictif sous choc">
+        <table>
+          <caption>Exemple synthétique : prix BTC de 100 000 $, proposition initiale 50 % du capital, compte au plus-haut</caption>
+          <thead><tr><th scope="col">Budget fictif</th><th scope="col">Achat et frais normaux</th><th scope="col">Achat et frais doublés</th><th scope="col">Solde après choc, au minimum dans ce test</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">20 $</th><td>6,40 $</td><td>6,16 $</td><td>18,00 $</td></tr>
+            <tr><th scope="row">50 $</th><td>16,00 $</td><td>15,40 $</td><td>45,00 $</td></tr>
+            <tr><th scope="row">100 $</th><td>32,00 $</td><td>30,79 $</td><td>90,00 $</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Les neuf tests unitaires locaux sont réussis : 18 combinaisons de premier achat (3 budgets × 3 actifs × 2 frais) respectent le budget proposé, le minimum de vente après choc et le seuil du scénario ; six essais de second achat montrent qu'il faut tenir compte des positions déjà ouvertes. L'achat est refusé si son montant est trop faible ou si une position existante ne peut pas être vendue dans ce scénario. Après une perte de 1 $ sur un compte dont le plus-haut est 20 $, le budget d'achat BTC devient insuffisant dans cet exemple.</p>
+      <p class="subnote">Prototype sans accès marché ni connexion au moteur actif, code réutilisable dans un futur challenger. Frais 0,9 % et 1,8 % par opération, prix artificiels BTC 100 000 $, ETH 3 000 $, SOL 100 $. Les montants sont des prévisualisations calculées avec le modèle Lots, pas des ordres et pas un conseil d'achat. Une chute supérieure, un prix d'exécution différent, un manque d'acheteurs ou des frais différents peuvent entraîner une perte plus importante. Aucune conclusion de rentabilité hebdomadaire/mensuelle ni comparaison Hold/Cash ; cela exige un futur essai séparé avec nouvelle identité, sans toucher à la validation réservée. Aucun ordre réel.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-22-risk-stop">
       <p class="eyebrow"><time datetime="2026-12-22T07:30:00Z">22 décembre 2026 · 07h30 UTC</time> · Test de sécurité synthétique</p>
       <h2 id="entry-2026-12-22-risk-stop">Arrêter un robot à 10 % ne garantit pas de limiter la perte à 10 %</h2>
