@@ -37,7 +37,7 @@ details p{margin:10px 0 0}
 <header><a href="./">← Seiko Lab V3</a><span>CRYPTO / ARGENT FICTIF</span></header>
 <main>
 <h1>Petits capitaux</h1>
-<p>Que reste-t-il après frais quand certains achats sont trop petits ? Chaque robot dispose de son propre capital en dollars. Les scénarios ne s’additionnent pas.</p>
+<p>Que reste-t-il après frais quand certains achats sont trop petits ? Chaque robot est une alternative avec son propre capital fictif en dollars USD, pas en euros. Les scénarios ne s’additionnent pas. Les petits budgets sont 20, 50 et 100 $ ; 1 000 $ sert uniquement de comparaison.</p>
 <div class="toolbar">
 <nav aria-label="Période"><button id="train" aria-pressed="true">Historique · TRAIN</button><button id="forward" aria-pressed="false">Suivi prospectif</button></nav>
 <div class="controls" id="caps" role="group" aria-label="Capital initial"></div>
@@ -45,6 +45,7 @@ details p{margin:10px 0 0}
 <section aria-live="polite">
 <p id="info">Lecture des résultats…</p>
 <p id="weekly" hidden></p>
+<p id="monthly" hidden></p>
 <h2 id="cumulative" hidden>Depuis le début du suivi</h2>
 <div class="cards" id="numbers"></div>
 <div class="toolbar"><h2 id="heading">Résultats</h2>
@@ -57,7 +58,7 @@ details p{margin:10px 0 0}
 <p>Scénarios indépendants, positions acheteuses sans levier. Signal de la veille, achat ou vente simulés à l’ouverture UTC suivante. Valorisation indicative à la clôture, frais de sortie estimés inclus. Les frais payés ne comptent que les achats et ventes exécutés.</p>
 <p>Modèle par côté : 0,80 % de <a href="https://www.kraken.com/pro/fees">frais de référence</a> + 0,05 % de glissement + 0,05 % de demi-spread supposés. Stress : 1,80 % par côté. Ce ne sont pas des cotations exécutables.</p>
 <p><a href="https://api.kraken.com/0/public/AssetPairs?pair=XBTUSD,ETHUSD,SOLUSD">Seuils Kraken</a> figés au 12 décembre 2026, non vérifiés aux dates historiques : 0,00006 BTC, 0,002 ETH ou 0,05 SOL et 0,50 $ minimum par ordre. Quantité arrondie vers le bas à huit décimales. Une tentative refusée ne paie aucun frais et peut se répéter. Une vente bloquée conserve la position.</p>
-<p>Hold : acheter au départ et conserver, mêmes actifs, même capital et mêmes contraintes. Cash : ne rien acheter (0 %). Un tiret indique une valeur indisponible. Les semaines complètes vont du lundi au dimanche UTC, y compris les semaines sans transaction. Aucun classement, aucune promotion ni garantie de profit.</p>
+<p>Hold : acheter au départ et conserver, mêmes actifs, même capital et mêmes contraintes. Cash : ne rien acheter (0 %). Un tiret indique une valeur indisponible. Les semaines complètes vont du lundi au dimanche UTC ; les mois complets du premier au dernier jour du mois UTC, y compris les périodes sans transaction. Le rendement mensuel compare le capital en fin de mois à celui de la veille du début du mois : il inclut les gains et pertes déjà accumulés. Les mois partiels ou sans point de départ observé ne sont pas comptés. Aucun classement, aucune promotion ni garantie de profit.</p>
 </details>
 <footer>La cohorte est figée pour cette expérience. Elle n’altère ni les robots V3 ni leur historique.</footer>
 <script>
@@ -70,7 +71,8 @@ const day=d=>d.split('-').reverse().join('/');
 const families={momentum:'Élan',trend:'Tendance',mean_reversion:'Retour à la moyenne',rsi_reversal:'Retournement RSI',ema_trend:'Tendance EMA',volatility_gate:'Filtre de volatilité',dual_confirmation:'Double confirmation',breakout:'Cassure',rotation:'Rotation',ensemble:'Combinaison'};
 const query=new URLSearchParams(location.search);
 const requestedWeek=query.get('week');
-let data,cap=20,live=query.get('period')==='forward';
+let data,live=query.get('period')==='forward';
+let cap=live?100:20;
 function node(parent,tag,value,cls){
  const el=document.createElement(tag);if(value!=null)el.textContent=value;
  if(cls)el.className=cls;parent.append(el);return el;
@@ -87,25 +89,75 @@ function card(robot,m){
  node(box,'div',robot.id,'sub');node(box,'strong',usd(m.equity));
  if(m.locked)node(box,'div','Valeur indicative : sortie sous le minimum.','alert');
  const dl=node(box,'dl');
- row(dl,'Net après frais',pct(m.net),m.locked?null:m.net);
+ row(dl,live?'Net cumulé après frais':'Net après frais',pct(m.net),m.locked?null:m.net);
+ if(live)row(dl,'Gain / perte depuis le départ',m.locked||!Number.isFinite(m.equity)?'—':(m.equity>cap?'+':'')+usd(m.equity-cap),m.locked?null:m.net);
  row(dl,'Hold / Cash',pct(m.hold)+' / 0 %');row(dl,'Frais doublés',pct(m.stress));
- row(dl,'Baisse maximale',fmt(m.drawdown)+' %');
+ row(dl,live?'Pire recul depuis le départ':'Baisse maximale',Number.isFinite(m.drawdown)?fmt(m.drawdown)+' %':'—');
  row(dl,'Frais payés',fmt(m.fees,4)+' $');row(dl,'Ordres / allers-retours',m.orders+' / '+m.trades);
  row(dl,'Achats / ventes refusés',m.blocked_buy+' / '+m.blocked_sell);
  if(live){
-  const weeks=robot.weeks.map(w=>w.returns?.[cap]),valid=weeks.filter(w=>Number.isFinite(w?.net));
-  const win=valid.filter(w=>w.net>0).length;
-  if(!weeks.length){node(box,'p','Aucune semaine complète.');return;}
-  const more=node(box,'details');
-  node(more,'summary',win+' positive(s) sur '+valid.length+' semaine(s) mesurable(s)');
-  const flat=valid.filter(w=>w.net===0).length;
-  node(more,'p',flat+' stable(s) · '+(valid.length-win-flat)+' négative(s) · '+(weeks.length-valid.length)+' indisponible(s)');
-  for(const w of [...robot.weeks].reverse()){
-   const x=w.returns?.[cap]||{};
-   node(more,'p',day(w.end)+' · Net '+pct(x.net)+' · Hold '+pct(x.hold)+' · ×2 '+pct(x.stress)+' · '+(x.orders??'—')+' ordre(s)');
-  }
+  periodDetails(box,robot.weeks||[],'semaine');
+  periodDetails(box,(robot.months||[]).filter(w=>completeMonth(data,w.end)),'mois');
  }
 }
+function periodDetails(box,periods,label){
+ const records=periods.map(w=>w.returns?.[cap]);
+ const valid=records.filter(w=>Number.isFinite(w?.net));
+ const win=valid.filter(w=>w.net>0).length;
+ const flat=valid.filter(w=>w.net===0).length;
+ if(!periods.length){node(box,'p',label==='mois'?'Aucun mois complet mesuré.':'Aucune semaine complète.');return;}
+ const more=node(box,'details');
+ const title=label==='mois'?'Mois : '+win+' bénéficiaire(s) sur '+valid.length+' mesurable(s)':win+' positive(s) sur '+valid.length+' semaine(s) mesurable(s)';
+ node(more,'summary',title);
+ node(more,'p',flat+' stable(s) · '+(valid.length-win-flat)+' négative(s) · '+(periods.length-valid.length)+' indisponible(s)');
+ for(const w of [...periods].reverse()){
+  const x=w.returns?.[cap]||{};
+  node(more,'p',day(w.end)+' · Net '+pct(x.net)+' · Hold '+pct(x.hold)+' · ×2 '+pct(x.stress)+' · '+(x.orders??'—')+' ordre(s)');
+ }
+}
+const UTC_DAY=86400000;
+const toISO=ms=>new Date(ms).toISOString().slice(0,10);
+function utcDate(d){
+ const ms=typeof d==='string'?Date.parse(d):NaN;
+ return Number.isFinite(ms)&&toISO(ms)===d?ms:NaN;
+}
+function completeMonth(payload,end){
+ const close=utcDate(end),last=utcDate(payload.as_of),start=utcDate(payload.start);
+ if(!Number.isFinite(close)||!Number.isFinite(last)||!Number.isFinite(start)||close>last)return false;
+ const d=new Date(close),monthStart=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1);
+ if(new Date(close+UTC_DAY).getUTCDate()!==1||monthStart<start)return false;
+ const dates=new Set((payload.observations||[]).map(x=>x.day));
+ // The opening boundary may be the initial 0% baseline if the cohort began
+ // on the first; otherwise the prior month's last close must be observed.
+ for(let t=monthStart===start?monthStart:monthStart-UTC_DAY;t<=close;t+=UTC_DAY)
+  if(!dates.has(toISO(t)))return false;
+ return true;
+}
+function monthlyRecap(payload,budget,robots,asset){
+ const start=utcDate(payload.start),closed=utcDate(payload.as_of);
+ if(!Number.isFinite(start)||!Number.isFinite(closed))return 'Aucun bilan mensuel disponible.';
+ const d=new Date(start),first=d.getUTCDate()===1?start:Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1);
+ const firstDate=new Date(first),firstEnd=Date.UTC(firstDate.getUTCFullYear(),firstDate.getUTCMonth()+1,0);
+ if(closed<firstEnd)return 'Aucun mois complet mesuré. Premier mois entier prévu : du '+day(toISO(first))+' au '+day(toISO(firstEnd))+' (UTC), si toutes les clôtures sont observées.';
+ const last=new Date(closed),end=toISO(new Date(closed+UTC_DAY).getUTCDate()===1?closed:Date.UTC(last.getUTCFullYear(),last.getUTCMonth(),0));
+ const period=new Date(utcDate(end)),monthStart=toISO(Date.UTC(period.getUTCFullYear(),period.getUTCMonth(),1));
+ const range='Mois du '+day(monthStart)+' au '+day(end)+' (UTC) · '+budget+' $ fictifs par robot'+(asset?' · '+asset:'')+'. ';
+ if(!completeMonth(payload,end))return range+'Bilan mensuel incomplet (clôtures manquantes).';
+ const entries=robots.map(r=>{
+  const records=(r.months||[]).filter(w=>w.end===end);
+  return records.length===1?records[0].returns?.[budget]:null;
+ });
+ if(!entries.length||new Set(robots.map(r=>r.id)).size!==robots.length||
+    !entries.every(x=>x&&(x.net===null||Number.isFinite(x.net))&&Number.isSafeInteger(x.orders)&&x.orders>=0))
+  return range+'Bilan mensuel indisponible (point de départ ou résultat non enregistré).';
+ const orders=entries.reduce((sum,x)=>sum+x.orders,0);
+ const up=entries.filter(x=>x.net>0).length,flat=entries.filter(x=>x.net===0).length;
+ const down=entries.filter(x=>x.net<0).length,unknown=entries.filter(x=>x.net===null).length;
+ const orderText=orders===0?'Aucun nouvel ordre simulé':orders===1?'1 nouvel ordre simulé':orders+' nouveaux ordres simulés';
+ return range+orderText+'. Robots en hausse : '+up+' · Stables : '+flat+' · En baisse : '+down+
+  (unknown?' · Sans résultat mesurable : '+unknown:'')+'. Les variations incluent les positions encore ouvertes.';
+}
+
 function weeklyRecap(payload, budget, robots, asset){
  const utc=86400000;
  const iso=ms=>new Date(ms).toISOString().slice(0,10);
@@ -141,12 +193,13 @@ function render(){
  byId('heading').textContent=live?'Détail par robot':'Historique exploratoire';
  const weekly=byId('weekly');
  weekly.hidden=!live;weekly.textContent=live?weeklyRecap(data,cap,robots,asset):'';
+ const monthly=byId('monthly');monthly.hidden=!live;monthly.textContent=live?monthlyRecap(data,cap,robots,asset):'';
  byId('cumulative').hidden=!live||!data.as_of;
  byId('info').textContent=live?(data.start?'Départ : '+day(data.start)+' UTC. '+(data.as_of?'Dernière clôture : '+day(data.as_of)+'.':''):'Activation en attente.'):'Du '+day(data.policy.train[0])+' au '+day(data.policy.train[1])+'. Données d’entraînement, pas une preuve de rentabilité.';
- byId('note').textContent='Ordre fixe, sans palmarès. La comparaison porte sur la même période.';
+ byId('note').textContent=live?'Chaque robot réinvestit son capital fictif. Le gain cumulé et le pire recul depuis le départ complètent les bilans de semaines et de mois entiers. Ordre fixe, sans palmarès.':'Ordre fixe, sans palmarès. La comparaison porte sur la même période.';
  if(live&&!data.as_of){
   byId('note').textContent='Aucun résultat prospectif pour ces capitaux.';
-  node(byId('rows'),'div','Les semaines ne sont comptées qu’après sept clôtures consécutives du lundi au dimanche UTC.','empty');return;
+  node(byId('rows'),'div','Les semaines et les mois ne sont comptés qu’après les clôtures UTC d’une période entière observée.','empty');return;
  }
  const metrics=robots.map(r=>(live?r.latest:r.train)[cap]);
  const rejected=m=>m.blocked_buy+m.blocked_sell;
