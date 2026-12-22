@@ -30,6 +30,26 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets ci-dessous sont fictifs et exprimés en dollars américains (USD), pas en euros. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-22-breakout-older">
+      <p class="eyebrow"><time datetime="2026-12-22T07:00:00Z">22 décembre 2026 · 07h00 UTC</time> · Premier essai sur 2022–2023</p>
+      <h2 id="entry-2026-12-22-breakout-older">Le franchissement de canal ne résiste pas aux deux périodes</h2>
+      <p><strong>Décision : ne pas retenir ce candidat.</strong> Une seule règle a été définie avant l'essai sur les deux fenêtres historiques de 184 jours. Toutes les simulations ont déclenché l'arrêt de risque, et les frais doublés effacent les petits gains éventuels.</p>
+      <p>Règle testée : BTC, ETH, SOL ; décision quotidienne sur clôtures passées, entrée si la dernière clôture dépasse le maximum des 20 précédentes de 2 %, conservation au-dessus de leur moyenne et pendant au maximum 30 jours. Moteur existant, deux positions au maximum, allocation par actif plafonnée à un tiers et réduite selon le risque. Aucun réglage après observation des résultats. Inspiré des recherches sur les <a href="https://doi.org/10.1007/s10479-019-03357-1">règles techniques</a>, sans prétendre reproduire leurs performances.</p>
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Rendement net de l'essai multi-actif">
+        <table>
+          <caption>Rendements nets cumulés (frais normaux 0,9 % et doublés 1,8 % par opération)</caption>
+          <thead><tr><th scope="col">Budget fictif</th><th scope="col">Juil. – déc. 2022</th><th scope="col">2022, frais ×2</th><th scope="col">Juil. – déc. 2023</th><th scope="col">2023, frais ×2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">20 $</th><td>+0,70603 %</td><td>−1,37773 %</td><td>+0,63906 %</td><td>−0,54273 %</td></tr>
+            <tr><th scope="row">50 $</th><td>−0,37865 %</td><td>−2,53143 %</td><td>+0,63918 %</td><td>−0,54263 %</td></tr>
+            <tr><th scope="row">100 $</th><td>−0,37860 %</td><td>−2,53137 %</td><td>+0,63922 %</td><td>−0,54261 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Pour 100 $, 2022 compte cinq transactions clôturées, quatre semaines positives sur 25 et deux mois positifs sur six ; frais 2,35 $, recul maximal 12,26 %. Aux frais doublés : 4,62 $ de frais, recul 12,92 % et un mois positif sur six. En 2023, quatre transactions clôturées, trois semaines positives sur 26 et un mois positif sur six ; frais 2,55 $, recul maximal 10,36 %. Aux frais doublés : 5,03 $ de frais, recul 10,36 %. Les mesures de semaines et mois positives sont identiques aux trois budgets. À 20 $, deux tentatives d'achat sont bloquées en 2022, aucune en 2023.</p>
+      <p>Le témoin acheter et conserver les trois actifs à parts égales (Hold) à 100 $ donne −26,64 % en 2022 et +160,53 % en 2023, avec des reculs de 51,28 % et 25,57 % ; aux frais doublés −27,95 % et +155,88 %. Ne rien acheter (Cash) reste à 0 %. L'arrêt à 10 % est un seuil de déclenchement, pas une garantie de perte maximale : entre deux observations le recul peut dépasser le seuil.</p>
+      <p class="subnote">Données privées Kraken 2022–2023 dont les empreintes ont été revérifiées ; échauffement séparé de janvier à juin chaque année, fenêtres du 1er juillet au 31 décembre. 12 trajectoires de stratégie, plus témoins. Aucun bloc ne satisfait les critères combinés de rendement, 12 clôtures, Hold/Cash, frais doublés et recul maximal. Aucun robot déployé, aucun changement des règles ni de l'historique et aucun ordre réel.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-22-older-history">
       <p class="eyebrow"><time datetime="2026-12-22T06:30:00Z">22 décembre 2026 · 06h30 UTC</time> · Nouveau corpus de recherche</p>
       <h2 id="entry-2026-12-22-older-history">Deux années supplémentaires pour éprouver les hypothèses</h2>
