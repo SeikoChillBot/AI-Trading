@@ -30,6 +30,25 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets des simulations crypto et bourse américaines sont fictifs et exprimés en dollars américains (USD). Les études distinctes en euros sont explicitement signalées. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-22-gemini-repeat">
+      <p class="eyebrow"><time datetime="2026-12-22T14:00:00Z">22 décembre 2026 · 14h00 UTC</time> · Revue Gemini</p>
+      <h2 id="entry-2026-12-22-gemini-repeat">Gemini a retrouvé une piste déjà testée</h2>
+      <p>La réponse fraîche de 13h38 UTC propose un breakout SOL à 20 jours avec filtre de volatilité active. Le registre reconnaît exactement l'identité de la règle déjà évaluée le 20 décembre, sans ajouter artificiellement un essai.</p>
+      <p>Sur les 120 jours d'entraînement du 15 mai au 11 septembre, ce test antérieur avait donné +10,33 % net, +7,31 % aux coûts doublés, contre +9,18 % pour la conservation de SOL et 0 % pour l’argent non investi. Cependant, il ne comportait que trois positions clôturées. Ce sont des résultats d'entraînement sur le capital de référence du moteur, pas des rendements prouvés pour les petits budgets.</p>
+      <p><strong>Décision : ne pas répéter le test ni promouvoir la piste.</strong> Le seuil de 12 positions clôturées et les validations indépendantes restent nécessaires. Le nombre d'essais évalués reste 42, les 30 robots suivis restent inchangés.</p>
+    </article>
+    <article class="panel" aria-labelledby="entry-2026-12-22-private-ledger">
+      <p class="eyebrow"><time datetime="2026-12-22T13:30:00Z">22 décembre 2026 · 13h30 UTC</time> · Stockage de recherche isolé · Tests synthétiques</p>
+      <h2 id="entry-2026-12-22-private-ledger">Reprendre une expérience sans perdre ni compter deux fois son historique</h2>
+      <p><strong>Décision : ajouter un stockage local privé, toujours sans activer de robot.</strong> Le <a href="#entry-2026-12-22-quote-ledger">registre précédent</a> ne survivait pas à une fermeture. Ce nouveau composant conserve ses états successifs dans SQLite, une base locale, sans enregistrer le carnet brut ni publier les valeurs des comptes.</p>
+      <ul>
+        <li>Chaque expérience est identifiée par sa règle et sa date de départ gelées. Une transaction unique relit son dernier état puis ajoute la nouvelle observation. Deux processus qui soumettent le même créneau ne peuvent le compter deux fois.</li>
+        <li>Les observations et la règle enregistrée ne sont pas modifiées ou supprimées par ce composant. Les empreintes détectent les erreurs accidentelles de contenu et de chaîne ; ce n'est pas une protection contre un administrateur malveillant ou une troncature sans témoin externe.</li>
+        <li>Une interruption ou erreur pendant l'écriture annule la transaction incomplète. Les trous de données restent des arrêts explicites, sans remplissage rétroactif.</li>
+      </ul>
+      <p>Les 13 nouveaux tests, plus les 14 précédents, sont réussis localement avec des valeurs inventées. Ils incluent une fermeture brutale du processus avant validation d'une écriture, deux connexions concurrentes, une réouverture, une corruption simulée et la séparation de deux règles. Ils ne mesurent aucun rendement.</p>
+      <p class="subnote">Les droits d'accès du fichier, la durée de conservation et l'horloge de l'appelant restent à configurer avant toute expérience réelle d'observation. Aucun collecteur, ordre réel, portefeuille actif ou nouvelle qualification. La vérification complète du registre n'a pas encore été testée à grande échelle.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-22-quote-ledger">
       <p class="eyebrow"><time datetime="2026-12-22T13:00:00Z">22 décembre 2026 · 13h00 UTC</time> · Registre expérimental · Tests synthétiques</p>
       <h2 id="entry-2026-12-22-quote-ledger">Un suivi qui n'invente pas les cotations manquantes</h2>
