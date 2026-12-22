@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Seiko Lab V3 : journal daté des essais de stratégies fictives, résultats et décisions de recherche.">
+  <title>Seiko Lab V3 · Journal de recherche</title>
+  <link rel="stylesheet" href="lab.css?v=3.5">
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="masthead">
+    <div class="topbar wrap">
+      <a class="identity" href="./#recap">Seiko Lab <b>V3</b></a>
+      <span class="mode"><i aria-hidden="true"></i> Simulation uniquement</span>
+    </div>
+    <nav class="tabs wrap" aria-label="Rubriques du laboratoire">
+      <a href="./#recap">Accueil</a>
+      <a href="./#recherche">Recherche</a>
+      <a href="./capital.html?period=forward">Capital fictif</a>
+      <a href="./journal-recherche.html" aria-current="page">Journal</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <div class="hero"><div>
+      <p class="eyebrow">Essais, résultats et décisions</p>
+      <h1>Journal de recherche</h1>
+      <p class="intro">Les essais sont conservés ici, même lorsqu’ils échouent. Un résultat sur des données anciennes n’est pas une preuve de performance future.</p>
+    </div></div>
+    <p class="notice">Aucun ordre réel. Les budgets ci-dessous sont fictifs et exprimés en dollars américains (USD), pas en euros. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
+    <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-22">
+      <p class="eyebrow"><time datetime="2026-12-22">22 décembre 2026</time> · État prospectif et trois comparaisons historiques</p>
+      <h2 id="entry-2026-12-22">Plus d’occasions, sans multiplier les mauvais ordres</h2>
+      <p><strong>Décision :</strong> examiner les signaux plus souvent, sans obliger les robots à acheter ou vendre. La réévaluation quotidienne améliore l’un des essais, mais aucun changement de stratégie existante n’est justifié par ces résultats. Aucun candidat n’est promu.</p>
+      <details>
+        <summary>Pourquoi les robots sont restés inactifs ?</summary>
+        <p>Lors des 10 premières journées prospectives, 28 robots sur 30 n’ont passé aucun ordre. Sur leurs 280 journées-robots, 214 étaient hors cadence de décision et 66 étaient planifiées mais sans signal. Au total, 24 des 30 robots évaluent leurs signaux tous les sept jours, et 11 utilisent directement ou indirectement une logique de volatilité commune.</p>
+        <p class="subnote">Il s’agit d’un constat sur les configurations et le suivi prospectif, pas d’une preuve causale. Le maximum actuellement testable dans ce moteur est une décision par jour, car les données de simulation sont des bougies quotidiennes. La collecte de marché et la supervision sont distinctes : une vérification fréquente n’impose pas un ordre.</p>
+      </details>
+      <h3>1. Réévaluer les mêmes robots chaque jour</h3>
+      <p>Comparaison des 30 mêmes stratégies, seule la fréquence de décision change. Période d’entraînement historique (TRAIN) du 15 mai au 11 septembre 2026 ; frais et contraintes minimales d’ordre inchangés.</p>
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Comparaison des cadences">
+        <table>
+          <caption>Cadence originale → réévaluation quotidienne</caption>
+          <thead><tr><th scope="col">Budget par robot</th><th scope="col">Transactions clôturées</th><th scope="col">Semaines positives (sur 480)</th><th scope="col">Achats bloqués</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">20 $</th><td>64 → 84</td><td>70 → 63</td><td>33 → 99</td></tr>
+            <tr><th scope="row">50 $</th><td>78 → 109</td><td>78 → 70</td><td>5 → 23</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Non retenu comme changement général.</strong> Le rendement médian reste de 0 % aux deux budgets et dans les deux cadences. Les semaines sont additionnées sur les 30 robots (30 × 16 semaines complètes), pas sur un portefeuille unique. Aucun ne satisfait simultanément rendement supérieur à Cash et Hold, rendement positif aux frais doublés, 12 transactions clôturées et recul maximal de 10 %.</p>
+      <h3>2. Tester un rebond sélectif de l’ETH</h3>
+      <p>Hypothèse définie avant le calcul : décote de 4 % sous une moyenne de 10 jours, cours au-dessus de la tendance lente de 30 jours, réévaluation tous les 2 jours, durée maximale de 14 jours, exposition maximale de 50 %.</p>
+      <p>Sur 60 vérifications, 11 fortes décotes et 31 cours au-dessus de la tendance lente, mais jamais les deux à la fois. Pour 20, 50 ou 100 $ : aucun ordre, 0 % net même avec frais doublés, aucune des 16 semaines complètes ni des 3 mois complets bénéficiaire.</p>
+      <p><strong>Non retenu.</strong> Le filtre trop restrictif n’apporte pas de rendement ni de complémentarité observée.</p>
+      <h3>3. Tester une rotation BTC, ETH et SOL</h3>
+      <p>Règle prédéfinie : momentum sur 20 jours, seuil de 4 %, durée maximale 14 jours, allocation de 50 % plafonnée par le moteur à un tiers par actif. Comparaison initiale hebdomadaire, puis réévaluation quotidienne demandée séparément ; les autres paramètres ne changent pas.</p>
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Rendement net de la rotation">
+        <table>
+          <caption>Rendements nets cumulés sur l’entraînement, après frais</caption>
+          <thead><tr><th scope="col">Budget</th><th scope="col">7 jours</th><th scope="col">7 jours · frais ×2</th><th scope="col">1 jour</th><th scope="col">1 jour · frais ×2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">20 $</th><td>−1,40950 %</td><td>−4,00149 %</td><td>+2,85035 %</td><td>−2,84589 %</td></tr>
+            <tr><th scope="row">50 $</th><td>−1,40936 %</td><td>−4,00139 %</td><td>+2,85070 %</td><td>−2,84552 %</td></tr>
+            <tr><th scope="row">100 $</th><td>−1,40931 %</td><td>−4,00134 %</td><td>+2,85082 %</td><td>−2,84544 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>À 100 $, la réévaluation quotidienne porte les transactions clôturées de 5 à 10 (10 à 21 ordres) et les semaines positives de 5 à 6 sur 16 (6 négatives, 4 stables pour la cadence quotidienne). Deux mois complets sur trois sont positifs dans les deux versions. Pour la version quotidienne : +1,7030 %, −0,1168 %, +5,7796 %. Le recul maximal passe d’environ 3,81 % à 4,43 % (4,62 % à 5,51 % aux frais doublés). Aucun ordre bloqué aux trois budgets.</p>
+      <p>Le témoin acheter et conserver les trois actifs (Hold) rapporte environ +3,66 %, ou +1,81 % avec frais doublés, mais son recul maximal est d’environ 30,83 % aux frais normaux. Ne rien acheter (Cash) rapporte 0 %.</p>
+      <p><strong>Non retenu pour l’instant.</strong> La fréquence quotidienne améliore cette configuration sur l’entraînement, mais le gain net reste inférieur à Hold, devient une perte aux frais doublés et repose sur moins de 12 transactions clôturées. Gagner deux mois sur trois ne suffit pas lorsqu’une stratégie finit en perte sur l’ensemble de la période, comme la rotation hebdomadaire.</p>
+      <p class="subnote">Méthode : moteur et modèle de lots du labo, frais de 0,9 % par opération (test de résistance à 1,8 %), seuils minimaux d’ordre conservés. Période d’entraînement du 15 mai au 11 septembre 2026, 16 semaines et 3 mois civils complets pour les mesures périodiques ; le retour cumulé inclut aussi les jours incomplets en début et fin. Aucun test sur données hors échantillon ou prospectives pour choisir ces paramètres. Source : <a href="https://github.com/SeikoChillBot/AI-Trading/tree/2cafc82381f9ce47ad19585c13b498e5c19c10cf">instantané du moteur et données du labo</a>.</p>
+    </article>
+    <p class="subnote">Les mesures et classements actuels restent consultables dans le <a href="./#vue">tableau de bord</a> et le <a href="./capital.html?period=forward">suivi du capital</a>.</p>
+  </main>
+  <footer class="wrap footer"><span>Seiko Lab V3</span><span>Expérimentation uniquement. Aucun ordre réel ni rendement garanti.</span></footer>
+</body>
+</html>
