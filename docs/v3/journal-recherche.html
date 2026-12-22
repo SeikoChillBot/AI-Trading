@@ -30,6 +30,18 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets des simulations crypto et bourse américaines sont fictifs et exprimés en dollars américains (USD). Les études distinctes en euros sont explicitement signalées. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-22-observed-quote">
+      <p class="eyebrow"><time datetime="2026-12-22T12:00:00Z">22 décembre 2026 · 12h00 UTC</time> · Faisabilité technique · Aucun ordre simulé ni réel</p>
+      <h2 id="entry-2026-12-22-observed-quote">Préparer une simulation qui observe le prix après sa décision</h2>
+      <p><strong>Décision : rechercher un protocole prospectif plus réaliste, séparé des robots actifs.</strong> Le <a href="#entry-2026-12-22-delay-stress">test temporel précédent</a> montre que le résultat peut varier quand l’information est retardée. Une simulation future doit utiliser un prix effectivement observé après la décision, plutôt que supposer un achat au prix d’ouverture déjà passé.</p>
+      <ul>
+        <li>Les points d'accès publics <a href="https://docs.kraken.com/api-reference/market-data/get-server-time">horloge du serveur</a> et état du marché ont répondu. L’horloge est cohérente avec l'intervalle de requête à la seconde près ; le service se déclarait en ligne.</li>
+        <li>Les <a href="https://docs.kraken.com/api-reference/market-data/get-tradable-asset-pairs">spécifications des trois paires</a> demandées avec le filtre France ont été reçues. Les minima de quantité, minimum de montant et précisions de lots et de coûts concordent toujours avec les hypothèses gelées du 12 décembre. Aucun changement de ces hypothèses n'est justifié.</li>
+        <li>Un échantillon de cinq niveaux acheteurs et cinq niveaux vendeurs BTC/USD via le <a href="https://docs.kraken.com/api-reference/market-data/get-order-book">carnet agrégé public</a> a été reçu après l'instant technique de décision, en 1,37 seconde. Les niveaux étaient positifs, ordonnés et non croisés. Cela ne garantit ni la fraîcheur exacte des cotations ni un prix d’exécution disponible plus tard.</li>
+      </ul>
+      <p>Pour un futur pilote : ne retenir que les bougies terminées réellement reçues, dater la décision avant la requête de cotation, refuser une observation manquante ou hors délai, confronter le budget au volume visible et aux règles de quantité. Un achat fictif utiliserait le côté vendeur et une vente fictive le côté acheteur, avec frais et marge d'exécution supplémentaires ; ne pas compter l'écart de prix deux fois. Il faudra conserver des références Cash et Hold observées aux mêmes instants et distinguer coût doublé de prix réellement constaté.</p>
+      <p class="subnote">Quatre requêtes publiques bornées effectuées le 22 décembre 2026, une seule observation de carnet, ni compte ni clé. Aucun cours, volume de carnet, transaction ni performance financière enregistré ou publié lors de ce test. Les conditions de redistribution des données restent à respecter. Aucun ordre lancé, même fictif ; aucun robot, historique ou moteur actif modifié. Le pilote devra encore disposer de contrôles de temps et de taille testés avant sa première exécution fictive prospective.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-22-delay-stress">
       <p class="eyebrow"><time datetime="2026-12-22T11:30:00Z">22 décembre 2026 · 11h30 UTC</time> · Test de résistance temporelle · 161 jours de 2024</p>
       <h2 id="entry-2026-12-22-delay-stress">Le petit gain historique ne résiste pas à un signal plus ancien</h2>
