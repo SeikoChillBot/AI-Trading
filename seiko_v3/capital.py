@@ -174,6 +174,8 @@ def advance(ledger, bars, today):
         raise ValueError("missing observation; no synthetic catch-up")
 
     monday = day - 6 * DAY
+    month_start = day.replace(day=1)
+    month_closed = (day + DAY).month != day.month
     for robot in state["robots"]:
         if entries and outcomes(robot["spec"], market, start.isoformat(), last) != robot["latest"]:
             raise ValueError("previous paper result changed")
@@ -187,6 +189,18 @@ def advance(ledger, bars, today):
                 returns = {c: week(base[c] if base else None, v) for c, v in now.items()}
                 robot["weeks"].append({"end": day.isoformat(), "returns": returns})
             robot["sunday"] = now
+        if month_closed:
+            # Record only prospectively observed month boundaries. A partial first
+            # month is a baseline for the next month, never a monthly result.
+            # Older ledgers may lack this new snapshot: do not reconstruct it.
+            base = robot.get("month_end")
+            previous_end = (month_start - DAY).isoformat()
+            if month_start >= start and (month_start == start or (
+                    base and base["end"] == previous_end)):
+                returns = {c: week(base["metrics"][c] if month_start != start else None, v)
+                           for c, v in now.items()}
+                robot.setdefault("months", []).append({"end": day.isoformat(), "returns": returns})
+            robot["month_end"] = {"end": day.isoformat(), "metrics": now}
     state["as_of"] = day.isoformat()
     entries.append({"day": state["as_of"], "bars": digest(bars),
                     "results": digest([r["latest"] for r in state["robots"]])})

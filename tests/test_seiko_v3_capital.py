@@ -114,6 +114,59 @@ class ObservationsTest(unittest.TestCase):
         self.assertGreater(week["returns"]["20"]["hold"], 0)
         self.assertFalse(self.ledger["observations"])
 
+    def test_complete_month_only_and_unchanged_weekly_ledger(self):
+        ledger = self.ledger
+        first_month_end = date(2026, 12, 31)
+        last_month_end = date(2027, 1, 31)  # also a Sunday
+        for i in range(1, (last_month_end - self.today).days + 2):
+            today = self.today + i * c.DAY
+            bars = bars_until(today - c.DAY)
+            before = ledger
+            ledger = c.advance(ledger, bars, today)
+            self.assertEqual(ledger, c.advance(ledger, bars, today))
+            old, new = before["robots"][0], ledger["robots"][0]
+            self.assertEqual(new["weeks"][:len(old["weeks"])], old["weeks"])
+            self.assertEqual(ledger["observations"][:len(before["observations"])], before["observations"])
+            if today <= first_month_end:
+                self.assertNotIn("month_end", new)
+            if today == first_month_end + c.DAY:
+                self.assertEqual(new["month_end"], {"end": "2026-12-31", "metrics": new["latest"]})
+                self.assertFalse(new.get("months"))
+                december = deepcopy(new["month_end"]["metrics"])
+            if today <= last_month_end:
+                self.assertFalse(new.get("months"))
+        final = ledger["robots"][0]
+        self.assertEqual(final["month_end"]["end"], "2027-01-31")
+        self.assertEqual(final["weeks"][-1]["end"], "2027-01-31")
+        self.assertEqual(len(final["months"]), 1)
+        self.assertEqual(final["months"][0]["end"], "2027-01-31")
+        for budget, result in final["months"][0]["returns"].items():
+            self.assertEqual(result, c.week(december[budget], final["latest"][budget]))
+            self.assertEqual(result["orders"], final["latest"][budget]["orders"] - december[budget]["orders"])
+        # An upgrade missing the last month boundary never invents it, even
+        # if the past bars are still present. Publication proceeds normally.
+        upgrade = deepcopy(before)
+        del upgrade["robots"][0]["month_end"]
+        upgraded = c.advance(upgrade, bars, today)
+        self.assertFalse(upgraded["robots"][0].get("months"))
+        self.assertEqual(upgraded["robots"][0]["month_end"], final["month_end"])
+        self.assertEqual(upgraded["observations"], ledger["observations"])
+        self.assertEqual(upgraded["robots"][0]["weeks"], final["weeks"])
+
+    def test_initial_month_start_is_zero_baseline(self):
+        # Start on a month boundary, without the prior month's observation.
+        today = date(2027, 1, 31)
+        start = today.replace(day=1)
+        ledger = c.advance(self.seed, bars_until(start - 2*c.DAY), start - c.DAY)
+        self.assertEqual(ledger["start"], "2027-01-01")
+        for offset in range((today - start).days + 2):
+            when = start + offset*c.DAY
+            ledger = c.advance(ledger, bars_until(when - c.DAY), when)
+        result = ledger["robots"][0]
+        self.assertEqual(result["months"][0]["end"], "2027-01-31")
+        for budget, v in result["latest"].items():
+            self.assertEqual(result["months"][0]["returns"][budget], c.week(None, v))
+
     def test_week_returns_and_unavailable_boundaries(self):
         old = dict(net=10, hold=20, stress=0, orders=3, locked=False)
         new = dict(net=21, hold=8, stress=-5, orders=5, locked=False)

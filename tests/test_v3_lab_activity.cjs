@@ -194,7 +194,7 @@ const capitalHTML=fs.readFileSync(path.join(__dirname,"../docs/v3/capital.html")
 const capitalScript=capitalHTML.split('<script>')[1].split('</script>')[0];
 function capitalView(search,payload){
   const source=capitalScript.slice(0,capitalScript.indexOf("fetch('capital.json'"));
-  return vm.runInNewContext(source+"\n({live, summary:(n,asset='')=>weeklyRecap(payload,n,payload.robots.filter(r=>!asset||r.spec.assets.includes(asset)),asset)})",{
+  return vm.runInNewContext(source+"\n({live, cap, summary:(n,asset='')=>weeklyRecap(payload,n,payload.robots.filter(r=>!asset||r.spec.assets.includes(asset)),asset), monthly:(n,asset='')=>monthlyRecap(payload,n,payload.robots.filter(r=>!asset||r.spec.assets.includes(asset)),asset), completeMonth:end=>completeMonth(payload,end)})",{
     location:{search},URLSearchParams,payload
   });
 }
@@ -209,8 +209,10 @@ function rollover(){
 test("capital deep link preserves requested week on rollover and history default",()=>{
   const p=rollover();
   assert.equal(capitalView("",p).live,false);
+  assert.equal(capitalView("",p).cap,20);
   const old=capitalView("?period=forward&week=2026-12-20",p);
   assert.equal(old.live,true);
+  assert.equal(old.cap,100);
   assert.match(old.summary(20),/14\/12\/2026 au 20\/12\/2026.*Aucun nouvel ordre.*Stables : 1/);
   assert.match(capitalView("?period=forward",p).summary(20,"SOL"),/21\/12\/2026 au 27\/12\/2026.*SOL.*1 nouvel ordre.*Sans résultat mesurable : 1/);
   for(const date of ["2026-12-19","2026-12-32","2027-01-03","bad",""])
@@ -224,4 +226,45 @@ test("capital recap never converts missing week, missing anchor, or missing orde
   assert.match(capitalView(url,p).summary(20),/Bilan incomplet/);
   p.observations=p.observations.slice(1);
   assert.match(capitalView(url,p).summary(20),/Pas encore de bilan complet/);
+});
+
+
+function monthLedger(){
+  const start="2026-12-13",as_of="2027-02-01",day=86400000;
+  const observations=Array.from({length:1+(Date.parse(as_of)-Date.parse(start))/day},(_,i)=>({day:new Date(Date.parse(start)+i*day).toISOString().slice(0,10)}));
+  return {start,as_of,observations,robots:[
+    {id:"sol",spec:{assets:["SOL"]},months:[{end:"2027-01-31",returns:{20:{net:1.5,orders:2}}}]},
+    {id:"eth",spec:{assets:["ETH"]},months:[{end:"2027-01-31",returns:{20:{net:0,orders:0}}}]},
+    {id:"btc",spec:{assets:["BTC"]},months:[{end:"2027-01-31",returns:{20:{net:null,orders:1}}}]},
+  ]};
+}
+test("calendar months exclude partial first month, and no fabricated months are rendered",()=>{
+  const p=monthLedger();
+  p.as_of="2026-12-21";
+  const view=capitalView("?period=forward",p);
+  assert.match(view.monthly(20),/Aucun mois complet mesuré.*01\/01\/2027 au 31\/01\/2027/);
+  assert.equal(view.completeMonth("2026-12-31"),false);
+  p.as_of="2027-01-30";
+  assert.match(view.monthly(20),/Aucun mois complet mesuré/);
+  p.as_of="2027-01-31";
+  assert.equal(view.completeMonth("2027-01-31"),true);
+  assert.match(view.monthly(20),/01\/01\/2027 au 31\/01\/2027.*3 nouveaux ordres.*hausse : 1.*Stables : 1.*Sans résultat mesurable : 1/);
+  p.as_of="2027-02-01";
+  assert.match(view.monthly(20,"SOL"),/SOL.*2 nouveaux ordres.*hausse : 1.*Stables : 0/);
+});
+test("monthly recap distinguishes missing month snapshots, gaps, duplicate rows and unknown returns",()=>{
+  const p=monthLedger(),view=capitalView("?period=forward",p);
+  assert.match(view.monthly(50),/indisponible/);
+  p.robots[1].months.push(structuredClone(p.robots[1].months[0]));
+  assert.match(view.monthly(20),/indisponible/);
+  p.robots[1].months.pop();
+  p.robots[1].months[0].returns[20].orders=null;
+  assert.match(view.monthly(20),/indisponible/);
+  p.robots[1].months[0].returns[20].orders=0;
+  p.observations=p.observations.filter(x=>x.day!=="2026-12-31");
+  assert.match(view.monthly(20),/clôtures manquantes/);
+  p.start="2027-01-01";
+  assert.match(view.monthly(20),/3 nouveaux ordres/);
+  p.observations=p.observations.filter(x=>x.day!=="2027-01-15");
+  assert.match(view.monthly(20),/clôtures manquantes/);
 });
