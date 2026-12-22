@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T15:55:37.815323+00:00",
+  "generated_at": "2026-12-22T18:45:37.726310+00:00",
   "research_date_utc": "2026-12-22",
-  "review_slot": "2026-12-22T12:00Z",
-  "model_last_called_at": "2026-12-22T13:38:43.416109+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-22T18:00Z",
+  "model_last_called_at": "2026-12-22T18:45:37.726310+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-22T13:38:43.416109+00:00",
+  "last_attempt_at": "2026-12-22T18:45:37.726310+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques et multi-actifs du laboratoire Seiko au 11 décembre 2026 montre un régime global de forte volatilité et de tendance baissière marquée sur BTC, ETH et SOL (variations sur 30 jours comprises entre -29% et -36%). Les robots basés sur le momentum, le breakout ou les configurations RSI affichent des rendements nets historiques négatifs importants et des drawdowns élevés, accentués par les frottements de frais. Le témoin Hold reste également négatif sur l'ensemble des actifs cryptographiques examinés. Les données de recherche de l'Optimizer et les entraînements V3 confirment la sensibilité aux frais et la rareté des configurations réellement robustes face à une stratégie d'achat-conservation simple ou de détention en cash.",
+  "summary": "L'analyse des robots cryptographiques et des séries historiques (BTCUSD, ETHUSD, SOLUSD) montre des régimes de marché fortement orientés à la baisse sur 30 jours (changements négatifs de -29% à -36%) avec une volatilité annualisée élevée (79% à 92%) et un sentiment extrêmement bas (Fear & Greed index à 5). La plupart des robots actifs affichent des pertes nettes importantes et des drawdowns prononcés, accentués par les frais de transaction. Les performances hors échantillon (OOS) confirment la difficulté à surperformer le simple achat-conservation (Hold) de manière robuste. Aucune stratégie ne prouve une rentabilité future garantie.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -106,12 +106,24 @@
   "desk_notes": [],
   "strategy_designs": [
     {
-      "asset": "SOLUSD",
-      "logic": "breakout",
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
       "lookback_days": 20,
-      "threshold_pct": 2.0,
+      "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Inspiré des performances historiques observées sur SOL dans le banc d'entraînement, ce design combine un filtre de breakout avec une volatilité active pour tester la résistance des mouvements directionnels à court terme après frais.",
+      "rationale": "Tester un filtre de survente avec une volatilité modérée pour limiter les faux signaux de retournement sur Ethereum.",
+      "confirmations": [
+        "quiet_volatility",
+        "rsi_oversold"
+      ]
+    },
+    {
+      "asset": "BTCUSD",
+      "logic": "volatility_gate",
+      "lookback_days": 40,
+      "threshold_pct": 2.0,
+      "max_hold_days": 7,
+      "rationale": "Évaluer une barrière de volatilité pour s'abstenir de trader lors des mouvements erratiques de Bitcoin.",
       "confirmations": [
         "active_volatility"
       ]
