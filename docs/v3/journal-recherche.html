@@ -30,6 +30,23 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets ci-dessous sont fictifs et exprimés en dollars américains (USD), pas en euros. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-22-risk-stop">
+      <p class="eyebrow"><time datetime="2026-12-22T07:30:00Z">22 décembre 2026 · 07h30 UTC</time> · Test de sécurité synthétique</p>
+      <h2 id="entry-2026-12-22-risk-stop">Arrêter un robot à 10 % ne garantit pas de limiter la perte à 10 %</h2>
+      <p><strong>Décision : conserver les critères stricts et vérifier les futures variantes sur des chocs de prix avant toute qualification.</strong> Le seuil d'arrêt est contrôlé à l'ouverture et à la clôture quotidiennes. Une chute brutale peut dépasser le seuil avant qu'une vente soit possible. Pour un petit capital, une vente peut également être refusée si sa valeur devient trop faible.</p>
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Pertes dans les scénarios de choc artificiels">
+        <table>
+          <caption>Choc artificiel instantané de −30 %, budget fictif 20 $</caption>
+          <thead><tr><th scope="col">Stratégie de test</th><th scope="col">Perte avec frais normaux</th><th scope="col">Perte avec frais doublés</th><th scope="col">Positions clôturées</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Un actif, 50 % du capital engagé</th><td>15,62 %</td><td>16,24 %</td><td>1</td></tr>
+            <tr><th scope="row">Trois actifs suivis, deux positions ouvertes, jusqu'à 2/3 du capital engagé</th><td>20,83 %</td><td>21,65 %</td><td>2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Un second scénario extrême de chute de 98 % a aussi été imposé. À 20 $ et 50 $, les positions restent bloquées sous le minimum de vente de 0,50 $ : zéro clôture, deux tentatives refusées avec un actif, quatre avec deux positions. À 100 $, les ventes passent dans cette construction, mais la perte reste considérable. Le moteur marque bien l'arrêt et ne réinvestit pas.</p>
+      <p class="subnote">36 trajectoires artificielles déterministes : 30 jours de hausse régulière pour le signal, puis trois journées de simulation ; choc de 30 % à l'ouverture ou à la clôture, ou 98 % à la clôture ; un ou trois actifs suivis, 20/50/100 $, frais 0,9 % et 1,8 % par opération, moteur V3 et tailles minimales Lots existants. Tous les cas déclenchent l'arrêt et dépassent 10 % de recul. Les prix sont inventés pour le test, non des observations Kraken, des probabilités ou une prévision. Aucune semaine/mois complet, comparaison de rentabilité ou donnée hors échantillon. Prochaine étude : garde-fou d'exposition avant achat, isolé des robots gelés et sans promesse de perte plafonnée. Aucun ordre réel, aucun réglage de stratégie modifié.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-22-breakout-older">
       <p class="eyebrow"><time datetime="2026-12-22T07:00:00Z">22 décembre 2026 · 07h00 UTC</time> · Premier essai sur 2022–2023</p>
       <h2 id="entry-2026-12-22-breakout-older">Le franchissement de canal ne résiste pas aux deux périodes</h2>
