@@ -30,6 +30,18 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets des simulations crypto et bourse américaines sont fictifs et exprimés en dollars américains (USD). Les études distinctes en euros sont explicitement signalées. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-22-quote-ledger">
+      <p class="eyebrow"><time datetime="2026-12-22T13:00:00Z">22 décembre 2026 · 13h00 UTC</time> · Registre expérimental · Tests synthétiques</p>
+      <h2 id="entry-2026-12-22-quote-ledger">Un suivi qui n'invente pas les cotations manquantes</h2>
+      <p><strong>Décision : préparer un registre distinct, sans activer de robot.</strong> Le <a href="#entry-2026-12-22-quote-pilot">contrôle précédent</a> vérifiait une cotation isolée ; ce prototype permet de conserver la continuité d'une expérience fictive sur une seule paire.</p>
+      <ul>
+        <li>Les 18 comptes indépendants représentent trois budgets (20, 50, 100 $), deux hypothèses de coûts et trois comparaisons : stratégie, achat-conservation et argent non investi. Chaque compte conserve séparément solde, quantité, frais, opérations estimées, valeur indicative et baisse maximale.</li>
+        <li>La règle de signal est identifiée avant la première fenêtre. Un même créneau ne peut être compté deux fois ; une fenêtre manquante ou une cotation invalide arrête cette série. Aucun prix ne la remplace rétroactivement. Si l'achat-conservation initial est impossible, ce comparatif devient indisponible plutôt que d'entrer plus tard.</li>
+        <li>La protection expérimentale limite la taille à 30 % de la valeur du compte, refuse une entrée qui ne supporterait pas un choc illustratif de 30 % avec une baisse maximale de 10 %, et verrouille les nouvelles entrées si le seuil de baisse est franchi. Le seuil n'est pas une garantie : un choc artificiel de 50 % le dépasse même avec cette protection.</li>
+      </ul>
+      <p>Les 14 tests synthétiques vérifient notamment le budget, les ventes sans position refusées, les frais, le verrouillage, les minima, les doublons et les trous de données. Le registre ne conserve aucune cotation publique ; il est uniquement en mémoire, sans collecteur ni stockage durable. Sa règle de signal provient encore d'un appelant externe et son horloge doit être vérifiée par celui-ci.</p>
+      <p class="subnote">Aucune performance réelle ou historique nouvelle, aucune qualification ni changement des 30 robots. Il faut encore un stockage append-only vérifié, une règle de signal préenregistrée et un protocole de collecte autorisé avant une authentique expérience prospective. Les comptes sont des alternatives fictives, pas un portefeuille total à financer.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-22-quote-pilot">
       <p class="eyebrow"><time datetime="2026-12-22T12:30:00Z">22 décembre 2026 · 12h30 UTC</time> · Prototype isolé de contrôle des cotations · Tests synthétiques</p>
       <h2 id="entry-2026-12-22-quote-pilot">28 tests pour éviter les remplissages fictifs impossibles</h2>
