@@ -30,6 +30,23 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets ci-dessous sont fictifs et exprimés en dollars américains (USD), pas en euros. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-22-equity-data">
+      <p class="eyebrow"><time datetime="2026-12-22T09:30:00Z">22 décembre 2026 · 09h30 UTC</time> · Faisabilité technique bourse · Données différées 15 minutes</p>
+      <h2 id="entry-2026-12-22-equity-data">Une source européenne sans compte est techniquement accessible</h2>
+      <p><strong>Décision : préparer une collecte prospective séparée, sans encore activer de robot bourse.</strong> Le <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=oj%3AL_202501156">règlement européen 2025/1156, articles 23 à 25</a>, encadre l'accès aux données retardées sans inscription et dans un format automatisable. Cela ne transforme pas les archives historiques ou tous les droits de redistribution en données libres.</p>
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Vérification des sources bourse européennes">
+        <table>
+          <caption>Faisabilité des fichiers retardés, vérifiée le 22 décembre 2026</caption>
+          <thead><tr><th scope="col">Source</th><th scope="col">Test</th><th scope="col">Limite</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Euronext, Paris, ETF et fonds</th><td>Archive gratuite de la séance précédente téléchargée et intégrité ZIP vérifiée ; environ 1 Mo compressé. Les 20 champs CSV incluent horodatages, ISIN, monnaie et indicateurs.</td><td>Une seule séance ; couverture, droits de publication et traitement des événements à confirmer.</td></tr>
+            <tr><th scope="row">Cboe Europe, DXE</th><td>Un fichier minute accessible et lisible. Le fichier quotidien annoncé est d'environ 180 Mo.</td><td>Volume de transfert important ; droits de stockage et de diffusion à vérifier.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>L'<a href="https://marketdata.euronext.com/data-reporting-service/trades-file">interface de données retardées Euronext</a> permet de limiter le fichier aux ETF et fonds de Paris. Les deux instruments étudiés à titre technique sont présents en euros et associés à la séance du 21 décembre. Ce n'est pas une preuve de couverture exhaustive ni une recommandation d'achat. L'<a href="https://www.cboe.com/markets/eu/equities/transparency-data/">interface Cboe retardée</a> expose aussi les transactions, avec une <a href="https://cdn.cboe.com/resources/participant_resources/Cboe_Titanium_Europe_Aggregated_Depth_Feed_Specification.pdf">spécification distincte</a> ; les fichiers minute peuvent ne pas comporter d'en-tête.</p>
+      <p class="subnote">Les tests sont limités à la faisabilité et à la lecture privée du schéma, pas au calcul d'un cours, d'un rendement ou d'un signal. Aucun prix, identifiant de transaction ou donnée brute affichés ici. La prochaine étape est un pilote vérifiant calendrier des séances, horodatage de publication, annulations/corrections, monnaie et disponibilité avant toute comparaison fictive en euros. Les futures observations devront rester privées tant que les droits de publication des résultats ne seront pas établis. Le volet bourse américain reste intact et inactif. Aucun compte demandé, aucun ordre réel.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-22-guard-history">
       <p class="eyebrow"><time datetime="2026-12-22T09:00:00Z">22 décembre 2026 · 09h00 UTC</time> · Nouvel essai historique, hors corpus habituel</p>
       <h2 id="entry-2026-12-22-guard-history">Le garde-fou évite l'arrêt dans ce test historique, mais le rendement ne suffit pas</h2>
