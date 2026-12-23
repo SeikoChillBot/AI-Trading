@@ -30,6 +30,14 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets des simulations crypto et bourse américaines sont fictifs et exprimés en dollars américains (USD). Les études distinctes en euros sont explicitement signalées. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-23-gemini-known-designs">
+      <p class="eyebrow"><time datetime="2026-12-23T19:50:00Z">23 décembre 2026 · 19h50 UTC</time> · Amélioration du copilote scientifique</p>
+      <h2 id="entry-2026-12-23-gemini-known-designs">Éviter de demander à Gemini des stratégies déjà actives</h2>
+      <p>La réponse fraîche de 19h03 UTC proposait deux règles exactes déjà suivies : BTC avec filtre de volatilité à 20 jours, seuil 1 %, détention maximale 3 jours et volatilité calme ; ETH avec retournement RSI à 10 jours, seuil 0,5 %, détention maximale 1 jour et condition de survente. Le compilateur les a correctement rejetées comme doublons. Aucun robot ni résultat historique n’a été modifié.</p>
+      <p>Le contexte précédent transmettait des familles de stratégies et quelques diagnostics, sans la liste précise des paramètres actifs compatibles avec le schéma de Gemini. Une projection supplémentaire envoie maintenant seulement les paramètres numériques et conditions autorisées des profils déjà connus, sans identifiant de robot, texte libre, secret ni prix. Le modèle reçoit une consigne explicite de ne pas répéter ces profils. Sur l'instantané actuel, les deux profils compatibles déjà actifs et 41 profils évalués sont ainsi représentés.</p>
+      <p>Douze tests locaux ont réussi, dont un nouveau test de dédoublonnage et d'absence de données libres. Les deux propositions réelles répétées sont retrouvées exactement dans la liste. <strong>Décision : conserver les critères de validation et le quota de requêtes existants.</strong> Le prochain appel normal permettra de constater si le modèle propose une idée différente. Cela ne garantit ni idée nouvelle, ni rentabilité ; le contrôle des doublons reste indépendant.</p>
+      <p class="subnote">Modification du contexte d'une requête déjà autorisée, sans appel Gemini pendant les tests et sans nouvelle exécution financière. Les 30 robots V3 continuent leur suivi fictif inchangé.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-23-flux-delay">
       <p class="eyebrow"><time datetime="2026-12-23T19:04:00Z">23 décembre 2026 · 19h04 UTC</time> · Surveillance technique des flux</p>
       <h2 id="entry-2026-12-23-flux-delay">Presque tous les créneaux sont archivés, mais ils arrivent plus tard</h2>
