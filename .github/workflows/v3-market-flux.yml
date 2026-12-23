@@ -11,14 +11,16 @@ on:
   pull_request:
     paths:
       - 'seiko_v3/market_flux.py'
-      - 'tests/test_v3_market_flux.py'
+      - 'tests/test_v3_market_flux*.py'
+      - 'research/v3_flux_publish.py'
       - 'docs/v3/flux*'
       - '.github/workflows/v3-market-flux.yml'
   push:
     branches: [main]
     paths:
       - 'seiko_v3/market_flux.py'
-      - 'tests/test_v3_market_flux.py'
+      - 'tests/test_v3_market_flux*.py'
+      - 'research/v3_flux_publish.py'
       - 'docs/v3/flux.html'
       - 'docs/v3/flux.js'
       - '.github/workflows/v3-market-flux.yml'
@@ -32,7 +34,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python -m unittest discover -s tests -p test_v3_market_flux.py -v && node --check docs/v3/flux.js
+      - run: python -m unittest discover -s tests -p 'test_v3_market_flux*.py' -v && node --check docs/v3/flux.js
   collect:
     needs: verify
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -49,7 +51,7 @@ jobs:
         run: |
           git fetch origin main
           git checkout -B main origin/main
-          python -m unittest discover -s tests -p test_v3_market_flux.py -q
+          python -m unittest discover -s tests -p 'test_v3_market_flux*.py' -q
           node --check docs/v3/flux.js
       - name: Observe latest closed UTC interval
         id: slot
@@ -81,4 +83,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "V3: record closed market observation"
-          git push origin HEAD:main
+          python -m research.v3_flux_publish
