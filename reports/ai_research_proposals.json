@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T11:33:24.629085+00:00",
+  "generated_at": "2026-12-23T14:21:06.366100+00:00",
   "research_date_utc": "2026-12-23",
-  "review_slot": "2026-12-23T06:00Z",
-  "model_last_called_at": "2026-12-23T08:08:23.964363+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-23T12:00Z",
+  "model_last_called_at": "2026-12-23T14:21:06.366100+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-23T08:08:23.964363+00:00",
+  "last_attempt_at": "2026-12-23T14:21:06.366100+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique Seiko du 2026-12-11 : Le marché crypto subit une tendance baissière marquée (-36.4% sur BTC à 30 jours, -29.4% sur ETH, -30.4% sur SOL) combinée à une volatilité annualisée élevée (>79% à 30 jours). L'indice de peur et de cupidité (Fear & Greed) stagne à un niveau critique de 5. Les robots historiques et prospectifs de type momentum, breakout et RSI affichent des performances globalement négatives nettes de frais, échouant fréquemment face au benchmark Hold ou Cash dans les tests de stress V3 et d'entraînement. Aucune stratégie ne prouve une robustesse future face au doublement des frais de transaction. La recherche répétée sur les mêmes holdouts présente un risque élevé de surajustement (overfitting).",
+  "summary": "Analyse critique Seiko du 2026-12-11. Les données du marché crypto montrent des régimes de forte baisse sur 30 jours (BTC -36.4%, ETH -29.4%, SOL -30.4%) combinés à des volatilités annualisées élevées (BTC 86.5%, ETH 79.1%, SOL 92.3%) et un sentiment de peur extrême (Fear & Greed à 5). Les robots actifs affichent des performances historiques négatives généralisées après frais (ex: btc_momentum à -86.2%), confirmant la difficulté des stratégies directionnelles en régime de forte volatilité baissière. L'analyse des tests hors échantillon et du training bench ne valide aucune supériorité inconditionnelle par rapport au simple maintien (Hold) ou au cash, les frais et le slippage pesant lourdement sur les bilans nets.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,7 +111,7 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Tester une porte de volatilité stricte sur Bitcoin pour limiter l'exposition lors des régimes de forte volatilité baissière observés récemment.",
+      "rationale": "Tester une barrière de volatilité stricte combinée à un filtre de calme pour limiter l'exposition aux régimes de forte volatilité baissière observés sur BTC.",
       "confirmations": [
         "quiet_volatility"
       ]
@@ -119,10 +119,10 @@
     {
       "asset": "ETHUSD",
       "logic": "rsi_reversal",
-      "lookback_days": 20,
+      "lookback_days": 10,
       "threshold_pct": 0.5,
       "max_hold_days": 1,
-      "rationale": "Examiner une logique de retournement de survente à court terme sur Ethereum avec un filtre RSI strict pour évaluer la résistance aux coûts de rotation.",
+      "rationale": "Examiner une logique de retournement RSI à court terme sur ETH pour capturer des rebonds techniques en période de forte baisse sans surcharger les frais.",
       "confirmations": [
         "rsi_oversold"
       ]
