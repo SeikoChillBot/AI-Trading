@@ -201,6 +201,28 @@ class ScienceTests(unittest.TestCase):
         self.assertNotIn(hid, proposal_memory({"research_bench": [
             {**poor, "net_pct": 5, "redundant_with": []}]}))
 
+    def test_known_designs_include_active_exact_profiles_without_ids(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "status.json"
+            design = {"family": "volatility_gate", "assets": ["BTC"],
+                      "lookback": 20, "threshold": .01, "max_hold_days": 3,
+                      "rebalance_days": 1, "max_allocation": .5,
+                      "confirmations": ["quiet_volatility"]}
+            active = {**sample_robot(), "id": "secret-robot-id", "spec": design}
+            bad = {**active, "spec": {**design, "extra": "never-export-this"}}
+            test = {**bench_row(), "profile": {**design, "family": "rsi_reversal",
+                    "assets": ["ETH"], "confirmations": ["rsi_oversold"]}}
+            path.write_text(json.dumps({"paper_only": True, "real_orders": False,
+                "robots": [active, active, bad], "research_bench": [test] * 60}), encoding="utf-8")
+            known = feedback_context(path)["known_designs"]
+            self.assertEqual(len(known["active"]), 1)
+            exact = known["active"][0]
+            self.assertEqual(exact, {k: v for k, v in DESIGN.items() if k != "rationale"})
+            self.assertEqual(len(known["tested"]), 1)
+            self.assertNotIn("secret-robot-id", json.dumps(known))
+            self.assertNotIn("never-export-this", json.dumps(known))
+
+
     def test_feedback_included_in_existing_gemini_request_only(self):
         from research import ai_reflection
         reply = {"summary": "Analyse structurée, sans affirmation de gain.",

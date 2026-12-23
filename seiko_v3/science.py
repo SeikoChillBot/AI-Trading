@@ -435,6 +435,49 @@ def _bench_context(rows, latest_hypotheses=()):
             "observations": own[:8 - min(len(local), 2)] + local[:max(2, 8 - len(own))]}
 
 
+def _known_designs(robots, bench):
+    """Exact compatible genomes, independent of the eight diagnostic examples.
+
+    Only canonical, bounded compiler-compatible parameters are exported. No IDs,
+    private strings, results, or forward-performance selection enter this list.
+    """
+    reverse_families = {value: key for key, value in FAMILIES.items()}
+
+    def safe_design(raw):
+        try:
+            spec = validate_spec(raw)
+        except (ValueError, TypeError, RecursionError):
+            return None
+        if (spec["family"] not in reverse_families or len(spec["assets"]) != 1
+                or spec["lookback"] not in (10, 20, 40)
+                or spec["threshold"] not in (.005, .01, .02)
+                or spec["max_hold_days"] not in (1, 3, 7)
+                or spec["rebalance_days"] != 1 or spec["max_allocation"] != .5
+                or len(spec.get("confirmations", [])) > 2
+                or any(c not in CONFIRMATIONS for c in spec.get("confirmations", []))):
+            return None
+        return {"asset": spec["assets"][0] + "USD", "logic": reverse_families[spec["family"]],
+                "lookback_days": spec["lookback"], "threshold_pct": round(spec["threshold"] * 100, 4),
+                "max_hold_days": spec["max_hold_days"], "confirmations": spec.get("confirmations", [])}
+
+    def unique(rows):
+        out, seen = [], set()
+        for row in rows:
+            design = safe_design(row)
+            if design is not None:
+                key = json.dumps(design, sort_keys=True, separators=(",", ":"), allow_nan=False)
+                if key not in seen:
+                    seen.add(key)
+                    out.append(design)
+        return out
+
+    active = unique(_mapping(r).get("spec") for r in _array(robots)[:128])
+    tested = unique(_mapping(r).get("profile") for r in _array(bench)[-128:]
+                    if _mapping(r).get("classification") == "training_diagnostic_only")
+    return {"scope": "exact_compiler_compatible_designs_not_recommendations",
+            "active": active, "tested": tested}
+
+
 def feedback_context(path):
     """Bounded numeric/enum V3 observations for the existing Gemini request."""
     try:
@@ -493,6 +536,7 @@ def feedback_context(path):
         "diagnostic_counts": dict(sorted(counts.items())),
         "observations": observations[:8],
         "training_bench": bench,
+        "known_designs": _known_designs(root.get("robots"), root.get("research_bench")),
         "legacy_prospective_research": {
             "scope": "original_paper_protocol_not_v3_validated", "count": len(preserved),
             "positive_active": sum((x["net_pct"] or 0)>0 and (x["closed_trades"] or 0)>0 for x in preserved),
