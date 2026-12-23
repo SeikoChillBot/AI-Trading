@@ -30,6 +30,23 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets des simulations crypto et bourse américaines sont fictifs et exprimés en dollars américains (USD). Les études distinctes en euros sont explicitement signalées. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-23-btc-intraday">
+      <p class="eyebrow"><time datetime="2026-12-23T18:34:00Z">23 décembre 2026 · 18h34 UTC</time> · Nouveau test intrajournalier · USD fictifs</p>
+      <h2 id="entry-2026-12-23-btc-intraday">Vérifier toutes les 30 minutes : un premier essai réel sur données historiques</h2>
+      <p><strong>Non retenu.</strong> Une seule règle a été définie avant le calcul : BTC, achat de 35 % du capital si la hausse des dernières 24 heures atteint 4 %, sortie si cette hausse revient à 0 % ou si la détention atteint 72 heures. Réévaluation toutes les 30 minutes ou à minuit UTC, exécution à l'ouverture suivante, aucune vente à découvert. Frein de risque déclenché à 10 % de recul (sortie à l'ouverture suivante, pas une garantie de perte maximale).</p>
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Rendement net de l’essai BTC intrajournalier"><table>
+        <caption>100 $ fictifs, rendement net cumulé par trimestre indépendant</caption>
+        <thead><tr><th scope="col">Période</th><th scope="col">30 min</th><th scope="col">1 jour</th><th scope="col">30 min · frais ×2</th><th scope="col">1 jour · frais ×2</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2 janvier – 31 mars 2026</th><td>−9,81 %</td><td>−5,68 %</td><td>−10,35 %</td><td>−9,10 %</td></tr>
+          <tr><th scope="row">2 avril – 30 juin 2026</th><td>−6,73 %</td><td>−2,50 %</td><td>−10,60 %</td><td>−4,29 %</td></tr>
+        </tbody>
+      </table></div>
+      <p>Les 24 trajectoires (20, 50, 100 $, deux trimestres, deux cadences, deux niveaux de frais) finissent toutes en perte. Chacune a zéro semaine positive sur 12 et zéro mois civil complet positif sur deux ; aucun ordre d'achat bloqué. À 100 $, aux frais normaux, la cadence 30 min clôture 12 puis 7 transactions, contre 6 puis 3 à cadence quotidienne. Le recul maximal est de 10,30 % puis 6,77 % en 30 min, contre 6,52 % puis 2,50 % en quotidien. Les variantes 30 min déclenchent le frein de risque dans trois des quatre combinaisons trimestre/frais, les quotidiennes dans aucune.</p>
+      <p>Le témoin acheter et conserver BTC avec tout le capital perd −23,80 % au T1 et −14,81 % au T2 à 100 $, frais normaux inclus ; ne rien acheter (Cash) reste à 0 %. Les pertes de la stratégie étant moins fortes que Hold mais toujours inférieures à Cash, la fréquence seule ne démontre aucun avantage. Les périodes sont indépendantes, sans réinvestissement entre elles.</p>
+      <p><strong>Décision :</strong> le contrôle intrajournalier est techniquement possible, mais cette règle réactive est rejetée. Conserver le registre V3 intact ; ne pas multiplier les ordres pour obtenir davantage de transactions. Les coûts modélisés sont 0,9 % par opération (stress 1,8 %), seuils d'ordre BTC conservés.</p>
+      <p class="subnote">Source : <a href="https://support.kraken.com/articles/360047124832-downloadable-historical-ohlcvt-open-high-low-close-volume-trades-data">archives officielles Kraken OHLCVT</a>, fichiers BTCUSD 15 minutes regroupés en 30 minutes (T1 : 4 319/4 320 bougies, T2 : 4 368/4 368). Une lacune non interpolée, échauffement de 24 h par fenêtre. Simulateur de recherche distinct, six tests synthétiques réussis ; pas de décision avant clôture, pas de prix intrabar supposé. Frais fixes modélisés par taux, pas de cotations d'exécution ou rendement garanti. <a href="https://github.com/SeikoChillBot/AI-Trading/blob/main/research_tools/intraday_btc_pilot.py">Code reproductible</a> ; aucun prix brut redistribué, aucune sélection sur le suivi prospectif, aucun ordre réel.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-23-historical-robustness">
       <p class="eyebrow"><time datetime="2026-12-23T18:05:00Z">23 décembre 2026 · 18h05 UTC</time> · Diagnostic des validations historiques · Simulation</p>
       <h2 id="entry-2026-12-23-historical-robustness">Pourquoi aucun des 30 robots ne passe la validation historique</h2>
