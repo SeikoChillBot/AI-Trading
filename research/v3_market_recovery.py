@@ -58,12 +58,29 @@ def collect_recovery(root, requested_slot, clock, collect):
 def git(*args):
     return subprocess.check_output(["git", *args], text=True, timeout=30)
 
+def trusted_trigger(name, ref, repo, event, now):
+    """Only the existing main-branch schedule or a fresh same-repo heartbeat."""
+    if ref != "refs/heads/main" or not repo or not isinstance(event, dict):
+        return False
+    if name == "schedule":
+        return event.get("schedule") == "43 * * * *"
+    if name != "workflow_run":
+        return False
+    try:
+        heartbeat = event["workflow_run"]
+        return (heartbeat["head_repository"]["full_name"] == repo
+                and heartbeat["head_branch"] == "main"
+                and 0 <= now - timestamp(heartbeat["updated_at"]) < 900)
+    except (TypeError, ValueError, KeyError, AttributeError):
+        return False
+
 def main():
     try:
         with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as handle:
-            heartbeat = json.load(handle)["workflow_run"]
-        if not 0 <= time.time() - timestamp(heartbeat["updated_at"]) < 900:
-            print("V3 market recovery skipped: stale heartbeat")
+            event = json.load(handle)
+        if not trusted_trigger(os.environ.get("GITHUB_EVENT_NAME"), os.environ.get("GITHUB_REF"),
+                               os.environ.get("GITHUB_REPOSITORY"), event, time.time()):
+            print("V3 market recovery skipped: untrusted or stale trigger")
             return
         # Fetch after acquiring the existing watchdog concurrency lock.
         git("fetch", "--no-tags", "origin", "main")
