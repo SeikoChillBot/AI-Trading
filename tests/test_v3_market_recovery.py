@@ -1,7 +1,7 @@
 import json
 import unittest
 from unittest.mock import Mock
-from research.v3_market_recovery import attempt, collect_recovery
+from research.v3_market_recovery import attempt, collect_recovery, trusted_trigger
 
 END = 1800000
 
@@ -75,3 +75,31 @@ class RecoveryTests(unittest.TestCase):
         clock.side_effect = [END+500, END+1801]
         self.assertTrue(collect_recovery("/root", str(END), clock, collector))
         collector.assert_called_once_with("/root", END+500, finished=clock)
+
+class TriggerTests(unittest.TestCase):
+    def setUp(self):
+        self.repo = "owner/repo"
+        self.ref = "refs/heads/main"
+        self.schedule = {"schedule": "43 * * * *"}
+        self.event = {"workflow_run": {"head_repository": {"full_name": self.repo},
+                                      "head_branch": "main", "updated_at": stamp(END)}}
+
+    def test_existing_schedule_is_allowed_only_on_main(self):
+        self.assertTrue(trusted_trigger("schedule", self.ref, self.repo, self.schedule, END+700))
+        self.assertFalse(trusted_trigger("schedule", "refs/heads/other", self.repo, self.schedule, END+700))
+        self.assertFalse(trusted_trigger("schedule", self.ref, self.repo, {"schedule":"13 * * * *"}, END+700))
+        self.assertFalse(trusted_trigger("schedule", self.ref, self.repo, {}, END+700))
+
+    def test_heartbeat_origin_branch_and_freshness(self):
+        self.assertTrue(trusted_trigger("workflow_run", self.ref, self.repo, self.event, END+10))
+        self.assertFalse(trusted_trigger("workflow_run", self.ref, self.repo, self.event, END+900))
+        self.assertFalse(trusted_trigger("workflow_run", self.ref, self.repo, self.event, END-1))
+        self.assertFalse(trusted_trigger("workflow_run", self.ref, "other/repo", self.event, END+10))
+        self.event["workflow_run"]["head_branch"] = "other"
+        self.assertFalse(trusted_trigger("workflow_run", self.ref, self.repo, self.event, END+10))
+
+    def test_no_manual_push_pr_or_malformed_event(self):
+        for name in ("workflow_dispatch", "push", "pull_request"):
+            self.assertFalse(trusted_trigger(name, self.ref, self.repo, self.schedule, END+700))
+        self.assertFalse(trusted_trigger("workflow_run", self.ref, self.repo, {"workflow_run":None}, END+10))
+        self.assertFalse(trusted_trigger("workflow_run", self.ref, self.repo, [], END+10))
