@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-22T21:30:39.619820+00:00",
-  "research_date_utc": "2026-12-22",
-  "review_slot": "2026-12-22T18:00Z",
-  "model_last_called_at": "2026-12-22T18:45:37.726310+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-23T00:23:12.787145+00:00",
+  "research_date_utc": "2026-12-23",
+  "review_slot": "2026-12-23T00:00Z",
+  "model_last_called_at": "2026-12-23T00:23:12.787145+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-22T18:45:37.726310+00:00",
+  "last_attempt_at": "2026-12-23T00:23:12.787145+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques et des séries historiques (BTCUSD, ETHUSD, SOLUSD) montre des régimes de marché fortement orientés à la baisse sur 30 jours (changements négatifs de -29% à -36%) avec une volatilité annualisée élevée (79% à 92%) et un sentiment extrêmement bas (Fear & Greed index à 5). La plupart des robots actifs affichent des pertes nettes importantes et des drawdowns prononcés, accentués par les frais de transaction. Les performances hors échantillon (OOS) confirment la difficulté à surperformer le simple achat-conservation (Hold) de manière robuste. Aucune stratégie ne prouve une rentabilité future garantie.",
+  "summary": "Analyse critique des données du laboratoire Seiko : les robots de la gamme historique affichent des pertes nettes généralisées (entre -30.9% et -87.1% sur BTC, ETH et SOL), subissant de plein fouet les frais de transaction dans un régime de forte volatilité baissière (Fear & Greed index à 5). La comparaison avec les stratégies de détention pure (Hold) montre que la majorité des approches actives échouent à battre le marché de référence ou s'avèrent inférieures au maintien en espèces. Les tests futurs en environnement prospectif devront confirmer si une réduction de la fréquence des transactions permet d'atténuer la sensibilité aux frais sans surajustement.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -106,24 +106,24 @@
   "desk_notes": [],
   "strategy_designs": [
     {
-      "asset": "ETHUSD",
+      "asset": "BTCUSD",
       "logic": "rsi_reversal",
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Tester un filtre de survente avec une volatilité modérée pour limiter les faux signaux de retournement sur Ethereum.",
+      "rationale": "Recherche d'un signal de retournement sur RSI combiné à une volatilité modérée pour réduire la fréquence des faux signaux constatée dans les tests d'entraînement.",
       "confirmations": [
         "quiet_volatility",
         "rsi_oversold"
       ]
     },
     {
-      "asset": "BTCUSD",
+      "asset": "ETHUSD",
       "logic": "volatility_gate",
       "lookback_days": 40,
       "threshold_pct": 2.0,
       "max_hold_days": 7,
-      "rationale": "Évaluer une barrière de volatilité pour s'abstenir de trader lors des mouvements erratiques de Bitcoin.",
+      "rationale": "Filtre de volatilité pour s'abstenir de trader lors des régimes de décrochage fort, visant à limiter l'érosion du capital par les frais de transaction.",
       "confirmations": [
         "active_volatility"
       ]
