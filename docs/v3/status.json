@@ -65837,13 +65837,50 @@
           "active_volatility"
         ]
       }
+    },
+    {
+      "hypothesis_id": "hyp-e5c7595ac7a3be10183c",
+      "source": "gemini_structured",
+      "family": "rsi_reversal",
+      "assets": [
+        "ETH"
+      ],
+      "recorded_at": "2026-12-23",
+      "evaluated_on": "2026-12-23",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": -7.06026981,
+      "double_fee_net_pct": -10.86506282,
+      "hold_net_pct": 8.25317867,
+      "cash_net_pct": 0.0,
+      "closed_trades": 15,
+      "filled_orders": 30,
+      "drawdown_pct": 7.72801182,
+      "redundant_with": [],
+      "profile": {
+        "family": "rsi_reversal",
+        "assets": [
+          "ETH"
+        ],
+        "lookback": 20,
+        "threshold": 0.005,
+        "rebalance_days": 1,
+        "max_allocation": 0.5,
+        "max_hold_days": 1,
+        "confirmations": [
+          "rsi_oversold"
+        ]
+      }
     }
   ],
   "research_queue_counts": {
-    "recorded": 49,
+    "recorded": 50,
     "launched": 3,
-    "pending": 46,
-    "evaluated": 46
+    "pending": 47,
+    "evaluated": 47
   },
   "counts": {
     "observing": 30,
@@ -65864,13 +65901,57 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-23T05:18:36.106868+00:00",
+    "generated_at": "2026-12-23T08:08:33.910341+00:00",
     "provider": "gemini",
-    "state": "no_new_compatible_hypotheses",
+    "state": "gemini_hypotheses_available",
     "availability_reason": null,
-    "model_called_at": "2026-12-23T00:23:12.787145+00:00",
-    "used_cache": true,
-    "hypotheses": [],
+    "model_called_at": "2026-12-23T08:08:23.964363+00:00",
+    "used_cache": false,
+    "hypotheses": [
+      {
+        "id": "hyp-e5c7595ac7a3be10183c",
+        "source": "gemini_structured",
+        "spec": {
+          "family": "rsi_reversal",
+          "assets": [
+            "ETH"
+          ],
+          "lookback": 20,
+          "threshold": 0.005,
+          "rebalance_days": 1,
+          "max_allocation": 0.5,
+          "max_hold_days": 1,
+          "confirmations": [
+            "rsi_oversold"
+          ]
+        },
+        "rationale": "Examiner une logique de retournement de survente à court terme sur Ethereum avec un filtre RSI strict pour évaluer la résistance aux coûts de rotation.",
+        "goal": null,
+        "parent_ids": [],
+        "test": {
+          "controls": [
+            "hold",
+            "cash"
+          ],
+          "cost_multiplier_stress": 2,
+          "historical_window": "chronological_holdout_not_proof",
+          "forward_window": "freeze_before_new_closed_observations",
+          "do_not_promote": true
+        },
+        "provenance": {
+          "provider": "gemini",
+          "provider_source": "gemini_generate_content",
+          "model_called_at": "2026-12-23T08:08:23.964363+00:00",
+          "report_generated_at": "2026-12-23T08:08:23.964363+00:00",
+          "used_cache": false,
+          "translation": "declarative_parameters_compiled_to_v3_not_gemini_execution",
+          "kind": "strategy_design"
+        },
+        "status": "proposed_not_tested",
+        "paper_only": true,
+        "real_orders": false
+      }
+    ],
     "findings": [
       {
         "robot_id": "v3-d1eb3b02ad3165c71fd1",
@@ -66834,22 +66915,17 @@
         "kind": "strategy_design",
         "index": 0,
         "reason": "already_seen"
-      },
-      {
-        "kind": "strategy_design",
-        "index": 1,
-        "reason": "already_seen"
       }
     ]
   },
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-23T05:18:36.272548+00:00",
+    "collected_at": "2026-12-23T08:08:34.303103+00:00",
     "last_bar": "2026-12-22",
     "workflow": {
-      "run_id": "51254837788",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/51254837788",
+      "run_id": "51283031653",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/51283031653",
       "event": "workflow_dispatch",
       "state": "publication préparée"
     },
@@ -66859,7 +66935,7 @@
     },
     "error": null
   },
-  "generated_at": "2026-12-23T05:18:36.106868+00:00",
+  "generated_at": "2026-12-23T08:08:33.910341+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",
