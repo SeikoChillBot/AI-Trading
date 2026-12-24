@@ -66335,86 +66335,13 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-24T20:10:49.796504+00:00",
+    "generated_at": "2026-12-24T20:37:19.619132+00:00",
     "provider": "gemini",
-    "state": "local_fallback",
+    "state": "no_new_compatible_hypotheses",
     "availability_reason": null,
     "model_called_at": "2026-12-24T20:10:47.589109+00:00",
-    "used_cache": false,
-    "hypotheses": [
-      {
-        "id": "hyp-6994119e991156fa3038",
-        "source": "local_fallback",
-        "spec": {
-          "family": "rsi_reversal",
-          "assets": [
-            "SOL"
-          ],
-          "lookback": 22,
-          "threshold": 0.01,
-          "rebalance_days": 10,
-          "max_allocation": 0.25,
-          "max_hold_days": 30
-        },
-        "rationale": "Comparer au parent sur une nouvelle fenêtre, avec seule la fréquence de revue modifiée.",
-        "goal": "cost_resilience",
-        "parent_ids": [
-          "v3-d4fae3805b4679887391"
-        ],
-        "test": {
-          "controls": [
-            "hold",
-            "cash"
-          ],
-          "cost_multiplier_stress": 2,
-          "historical_window": "chronological_holdout_not_proof",
-          "forward_window": "freeze_before_new_closed_observations",
-          "do_not_promote": true
-        },
-        "provenance": {
-          "provider": null,
-          "used_cache": false
-        },
-        "status": "proposed_not_tested",
-        "paper_only": true,
-        "real_orders": false
-      },
-      {
-        "id": "hyp-29dbc00ca8f6c989af9c",
-        "source": "local_fallback",
-        "spec": {
-          "family": "trend",
-          "assets": [
-            "ETH"
-          ],
-          "lookback": 40,
-          "threshold": 0.01,
-          "rebalance_days": 7,
-          "max_allocation": 0.5,
-          "max_hold_days": 21
-        },
-        "rationale": "Tester si une fréquence de revue plus faible conserve le résultat après frais doublés.",
-        "goal": "cost_resilience",
-        "parent_ids": [],
-        "test": {
-          "controls": [
-            "hold",
-            "cash"
-          ],
-          "cost_multiplier_stress": 2,
-          "historical_window": "chronological_holdout_not_proof",
-          "forward_window": "freeze_before_new_closed_observations",
-          "do_not_promote": true
-        },
-        "provenance": {
-          "provider": null,
-          "used_cache": false
-        },
-        "status": "proposed_not_tested",
-        "paper_only": true,
-        "real_orders": false
-      }
-    ],
+    "used_cache": true,
+    "hypotheses": [],
     "findings": [
       {
         "robot_id": "v3-d1eb3b02ad3165c71fd1",
@@ -67360,12 +67287,12 @@
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-24T20:10:50.079471+00:00",
+    "collected_at": "2026-12-24T20:37:19.784608+00:00",
     "last_bar": "2026-12-23",
     "workflow": {
-      "run_id": "51658992995",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/51658992995",
-      "event": "workflow_dispatch",
+      "run_id": "51662809459",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/51662809459",
+      "event": "push",
       "state": "publication préparée"
     },
     "alpha": {
@@ -67374,7 +67301,7 @@
     },
     "error": null
   },
-  "generated_at": "2026-12-24T20:10:49.796504+00:00",
+  "generated_at": "2026-12-24T20:37:19.619132+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",
