@@ -198,8 +198,31 @@ class ScienceTests(unittest.TestCase):
         second = research_cycle(p, s, now=NOW, previous_ids=proposal_memory(state))
         self.assertEqual(second["rejections"][0]["reason"], "already_seen")
         self.assertEqual(proposal_memory({"research_bench": [{**poor, "net_pct": 5}]}), {hid})
-        self.assertNotIn(hid, proposal_memory({"research_bench": [
+        self.assertIn(hid, proposal_memory({"research_bench": [
             {**poor, "net_pct": 5, "redundant_with": []}]}))
+
+    def test_recorded_positive_pending_and_consumed_ideas_are_not_new(self):
+        from copy import deepcopy
+        from seiko_v3.lifecycle import _new_state, _enqueue_research, _proposals
+        state = _new_state()
+        first = research_cycle({}, {}, now=NOW)
+        _enqueue_research(state, first, "2026-12-11")
+        queued = {h["id"] for h in state["research_queue"]}
+        self.assertTrue(queued)
+        known = next(iter(queued))
+        state["research_bench"] = [{**bench_row(), "hypothesis_id": known,
+                                    "net_pct": 5, "redundant_with": []}]
+        state["consumed_hypotheses"] = ["previously-consumed"]
+        before = deepcopy(state)
+        old_pool = list(_proposals(state, [], "explore"))
+        memory = proposal_memory(state)
+        self.assertEqual(memory, queued | {"previously-consumed"})
+        second = research_cycle({}, {}, now=NOW, previous_ids=memory)
+        self.assertEqual(second["state"], "no_new_compatible_hypotheses")
+        self.assertEqual(second["hypotheses"], [])
+        self.assertEqual(state, before)
+        self.assertEqual(list(_proposals(state, [], "explore")), old_pool)
+        self.assertTrue(any(row[3] == known for row in old_pool))
 
     def test_known_designs_include_active_exact_profiles_without_ids(self):
         with tempfile.TemporaryDirectory() as tmp:

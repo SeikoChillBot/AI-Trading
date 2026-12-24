@@ -285,10 +285,14 @@ def _fallback(findings, robots):
 
 
 def proposal_memory(state):
-    """Suppress re-proposal of exact previously diagnosed poor/redundant profiles."""
+    """Do not present an exact recorded hypothesis as a new idea again.
+
+    This is proposal deduplication only: positive, negative and unassessed ideas
+    remain in the append-only queue and retain their original selection rules.
+    """
     ids = set(state.get("consumed_hypotheses", ()))
-    ids.update(row["hypothesis_id"] for row in state.get("research_bench", ())
-               if row["net_pct"] <= 0 or row["redundant_with"])
+    ids.update(row["id"] for row in state.get("research_queue", ()))
+    ids.update(row["hypothesis_id"] for row in state.get("research_bench", ()))
     return ids
 
 
