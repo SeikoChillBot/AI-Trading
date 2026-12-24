@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-23T22:42:00.581339+00:00",
-  "research_date_utc": "2026-12-23",
-  "review_slot": "2026-12-23T18:00Z",
-  "model_last_called_at": "2026-12-23T19:03:54.586640+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-24T00:27:04.706878+00:00",
+  "research_date_utc": "2026-12-24",
+  "review_slot": "2026-12-24T00:00Z",
+  "model_last_called_at": "2026-12-24T00:27:04.706878+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-23T19:03:54.586640+00:00",
+  "last_attempt_at": "2026-12-24T00:27:04.706878+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique Seiko du 11 décembre 2026 : Le marché des crypto-monnaies subit un régime de forte baisse et de volatilité élevée (volatilité annualisée 30j supérieure à 75 % sur BTC, ETH et SOL). Les robots de trading systématique (momentum, retour à la moyenne, breakout, RSI) affichent des pertes nettes massives et des drawdowns profonds, souvent aggravés par les frais de rotation et la sensibilité aux coûts. Les témoins Hold montrent également des reculs importants, confirmant la dureté du régime baissier actuel. Les tests historiques répétés souffrent d'un biais d'optimisation et ne garantissent en rien la rentabilité future. Les nouvelles propositions de stratégies et les tâches de recherche doivent rester strictement exploratoires et subordonnées à une validation prospective rigoureuse.",
+  "summary": "Analyse critique des données Seiko du 2026-12-11 : Le marché crypto subit une tendance baissière marquée sur 30 jours (BTC -36.41%, ETH -29.41%, SOL -30.39%) avec une volatilité annualisée élevée (86% à 92%) et un sentiment de peur extrême (Fear & Greed à 5). L'examen des 36 robots et des historiques OOS montre que les stratégies actives (momentum, reversion, breakout, scalp) affichent des pertes nettes importantes et des drawdowns excessifs (souvent >80%), peinant à surmonter les frais et sous-performant le témoin Hold dans la majorité des folds. Aucun signal prospectif n'établit de rentabilité future garantie. Les tests de robustesse indiquent une sensibilité critique aux coûts de transaction et l'absence d'avantage systématique par rapport à la simple détention (Hold) ou au cash sur les fenêtres prospectives V3.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,30 +104,7 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [
-    {
-      "asset": "BTCUSD",
-      "logic": "volatility_gate",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Restreindre l'exposition aux périodes où la volatilité annualisée est modérée, afin d'éviter les faux signaux en régime de forte instabilité.",
-      "confirmations": [
-        "quiet_volatility"
-      ]
-    },
-    {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 10,
-      "threshold_pct": 0.5,
-      "max_hold_days": 1,
-      "rationale": "Identifier des conditions de survente à court terme pour tenter des prises de position de brève durée sur ETHUSD, tout en mesurant strictement l'impact des frais.",
-      "confirmations": [
-        "rsi_oversold"
-      ]
-    }
-  ],
+  "strategy_designs": [],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
