@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T11:55:16.429469+00:00",
+  "generated_at": "2026-12-25T14:00:40.999042+00:00",
   "research_date_utc": "2026-12-25",
-  "review_slot": "2026-12-25T06:00Z",
-  "model_last_called_at": "2026-12-25T06:14:23.437056+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-25T12:00Z",
+  "model_last_called_at": "2026-12-25T14:00:40.999042+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-25T06:14:23.437056+00:00",
+  "last_attempt_at": "2026-12-25T14:00:40.999042+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des données du laboratoire Seiko au 11 décembre 2026. Les robots cryptographiques testés (momentum, reversion, breakout, RSI, etc.) affichent des rendements nets négatifs substantiels sur les 6299 observations historiques, avec des drawdowns importants (souvent supérieurs à 80 %) et des performances inférieures à un simple achat-conservation (Hold). Les tests prospectifs sur fenêtres 1j/7j/30j confirment une forte sensibilité aux coûts de transaction et une vulnérabilité persistante aux régimes de forte volatilité baissière (ralentissement général des marchés observé avec le Fear & Greed à 5). Aucune stratégie n'a démontré de robustesse universelle après frais doubles, confirmant qu'aucun réglage prospectif ne garantit un gain futur.",
+  "summary": "Analyse critique des robots et des historiques Seiko (11 décembre 2026). Les données prospectives et les retours historiques montrent une majorité de pertes nettes et de drawdowns importants sur les actifs crypto (BTC, ETH, SOL) dans le cadre des stratégies automatisées testées (momentum, réversion, breakout). Les robots 'hold' témoins confirment des baisses structurelles sur la période récente (-39 % à -45 % net). Les scores de robustesse et les tests de sensibilité aux frais indiquent que la plupart des règles échouent à battre durablement l'actif sous-jacent ou le comptant après déduction des coûts, sans qu'aucun gain futur ne puisse être garanti.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,19 +104,7 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [
-    {
-      "asset": "BTCUSD",
-      "logic": "volatility_gate",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Test d'une barrière de volatilité restreignant les entrées aux phases de volatilité annualisée inférieure à 50 % sur 20 périodes, combinée à un seuil de momentum modéré pour limiter l'exposition excessive dans les régimes de forte baisse.",
-      "confirmations": [
-        "quiet_volatility"
-      ]
-    }
-  ],
+  "strategy_designs": [],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
