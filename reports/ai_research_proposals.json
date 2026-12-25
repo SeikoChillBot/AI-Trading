@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T16:51:37.851686+00:00",
+  "generated_at": "2026-12-25T19:45:45.712351+00:00",
   "research_date_utc": "2026-12-25",
-  "review_slot": "2026-12-25T12:00Z",
-  "model_last_called_at": "2026-12-25T14:00:40.999042+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-25T18:00Z",
+  "model_last_called_at": "2026-12-25T19:45:45.712351+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-25T14:00:40.999042+00:00",
+  "last_attempt_at": "2026-12-25T19:45:45.712351+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des robots et des historiques Seiko (11 décembre 2026). Les données prospectives et les retours historiques montrent une majorité de pertes nettes et de drawdowns importants sur les actifs crypto (BTC, ETH, SOL) dans le cadre des stratégies automatisées testées (momentum, réversion, breakout). Les robots 'hold' témoins confirment des baisses structurelles sur la période récente (-39 % à -45 % net). Les scores de robustesse et les tests de sensibilité aux frais indiquent que la plupart des règles échouent à battre durablement l'actif sous-jacent ou le comptant après déduction des coûts, sans qu'aucun gain futur ne puisse être garanti.",
+  "summary": "Analyse critique des données Seiko du 11 décembre 2026 : Le marché crypto subit une tendance baissière marquée sur 30 jours (BTCUSD -36.41 %, ETHUSD -29.41 %, SOLUSD -30.39 %) associée à une volatilité annualisée élevée (supérieure à 79 % sur tous les actifs) et un indice Fear & Greed en zone de peur extrême (5). Les robots de la gamme crypto affichent globalement des performances nettes négatives et des drawdowns prononcés (souvent supérieurs à 80 %), l'examen historique montrant l'échec récurrent des règles face aux frais et aux critères de robustesse. Aucune stratégie n'établit une supériorité future garantie face au simple maintien (Hold).",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,7 +104,30 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [],
+  "strategy_designs": [
+    {
+      "asset": "BTCUSD",
+      "logic": "volatility_gate",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Combinaison d'une porte de volatilité et du filtre quiet_volatility pour restreindre les prises de position aux régimes de volatilité annualisée inférieure à 50%.",
+      "confirmations": [
+        "quiet_volatility"
+      ]
+    },
+    {
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
+      "threshold_pct": 0.5,
+      "max_hold_days": 1,
+      "rationale": "Stratégie de réversion à court terme ciblant des conditions de survente (RSI) sur une fenêtre courte de 10 jours avec un maintien maximal d'une journée.",
+      "confirmations": [
+        "rsi_oversold"
+      ]
+    }
+  ],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,

@@ -66716,12 +66716,12 @@
     "schema": 1,
     "paper_only": true,
     "real_orders": false,
-    "generated_at": "2026-12-25T16:51:37.974817+00:00",
+    "generated_at": "2026-12-25T19:45:49.090419+00:00",
     "provider": "gemini",
     "state": "no_new_compatible_hypotheses",
     "availability_reason": null,
-    "model_called_at": "2026-12-25T14:00:40.999042+00:00",
-    "used_cache": true,
+    "model_called_at": "2026-12-25T19:45:45.712351+00:00",
+    "used_cache": false,
     "hypotheses": [],
     "findings": [
       {
@@ -67677,16 +67677,27 @@
         "causal_claim": false
       }
     ],
-    "rejections": []
+    "rejections": [
+      {
+        "kind": "strategy_design",
+        "index": 0,
+        "reason": "already_seen"
+      },
+      {
+        "kind": "strategy_design",
+        "index": 1,
+        "reason": "already_seen"
+      }
+    ]
   },
   "health": {
     "state": "collected",
     "source": "Kraken, bougies journalières UTC clôturées",
-    "collected_at": "2026-12-25T16:51:38.233352+00:00",
+    "collected_at": "2026-12-25T19:45:49.283872+00:00",
     "last_bar": "2026-12-24",
     "workflow": {
-      "run_id": "51817380691",
-      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/51817380691",
+      "run_id": "51838503041",
+      "url": "https://github.com/SeikoChillBot/AI-Trading/actions/runs/51838503041",
       "event": "workflow_dispatch",
       "state": "publication préparée"
     },
@@ -67696,7 +67707,7 @@
     },
     "error": null
   },
-  "generated_at": "2026-12-25T16:51:37.974817+00:00",
+  "generated_at": "2026-12-25T19:45:49.090419+00:00",
   "legacy_groups": [
     {
       "label": "Robots historiques · V1 / V2",
