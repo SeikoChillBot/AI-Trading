@@ -30,6 +30,22 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets des simulations crypto et bourse américaines sont fictifs et exprimés en dollars américains (USD). Les études distinctes en euros sont explicitement signalées. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-25-extreme-volume">
+      <p class="eyebrow"><time datetime="2026-12-25T13:18:00Z">25 décembre 2026 · 13h18 UTC</time> · Étude exploratoire des pics de volume</p>
+      <h2 id="entry-2026-12-25-extreme-volume">Tester une réaction aux pics au lieu de seulement les observer</h2>
+      <p>Hypothèses fixées avant consultation des performances : sur BTC, ETH et SOL au comptant, première bougie d'une série dont le volume notionnel atteint quatre fois la médiane des 336 bougies antérieures. Acheter si la bougie est haussière (poursuite) ou si elle est baissière (rebond), deux règles distinctes, sans vente à découvert. Entrée à l'ouverture de la deuxième bougie suivante pour tenir compte du délai de collecte ; sortie après 1 h ou 4 h, sans positions qui se chevauchent sur un même actif et une même règle. Exposition de 35 % du cash fictif, frais modélisés 0,9 % à l'achat et à la vente, stress 1,8 % de chaque côté, comme l'essai précédent.</p>
+      <p>720 bougies de 30 min terminées par actif, 10–25 décembre, sans lacune ; sept jours d'échauffement, environ huit jours exploitables. 15 séries de pics BTC, 26 ETH, 16 SOL. Les quelques observations sans sortie encore observable sont censurées et ne comptent pas comme trades clôturés. Pas d'ordre minimum, arrondi ni glissement spécifique simulés : diagnostic de rendements clôturés, pas un moteur d'exécution ou une validation.</p>
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Comparaison des réactions aux pics"><table>
+        <caption>Rendements nets cumulés pour 100 $ fictifs, frais normaux / doublés</caption>
+        <thead><tr><th scope="col">Actif</th><th scope="col">Poursuite 1 h</th><th scope="col">Poursuite 4 h</th><th scope="col">Rebond 1 h</th><th scope="col">Rebond 4 h</th></tr></thead>
+        <tbody><tr><th scope="row">BTC</th><td>−4,51 % / −10,26 %</td><td>−4,20 % / −8,84 %</td><td>−2,68 % / −5,65 %</td><td>−1,60 % / −4,01 %</td></tr>
+        <tr><th scope="row">ETH</th><td>−5,84 % / −12,59 %</td><td>−4,39 % / −9,02 %</td><td>−7,59 % / −15,27 %</td><td>−4,47 % / −10,78 %</td></tr>
+        <tr><th scope="row">SOL</th><td>−6,17 % / −11,80 %</td><td>−5,58 % / −11,26 %</td><td>−3,56 % / −7,08 %</td><td>−2,01 % / −5,01 %</td></tr></tbody>
+      </table></div>
+      <p>Les 24 variantes sont négatives et inférieures à Cash (0 %). Sans aucun frais, 11 des 12 trajectoires seraient positives, mais ce diagnostic ne démontre pas une marge exploitable. Les stratégies sont très sensibles aux coûts et le nombre de clôtures est faible (4 à 14 par variante). Sur le pic BTC signalé ce matin, la poursuite avec entrée décalée a perdu de la valeur durant l'heure suivante ; ce pic n'était pas le premier de sa série, donc la règle prédéfinie ne l'aurait pas rejoué.</p>
+      <p><strong>Décision : ne pas activer ces stratégies.</strong> Étudier ensuite des signaux directionnels (pression acheteurs/vendeurs agressifs) et une durée de placement plus longue, pré-définies sur un autre échantillon et sans réduire artificiellement les frais. Le cas du jour est descriptif, non une validation. Quatre tests synthétiques réussis (causalité et regroupement, délai et frais, lacune, sens). Aucun ordre réel, aucun nouveau robot actif, aucune cotation brute publiée.</p>
+      <p class="subnote">Source : <a href="https://docs.kraken.com/exchange/guides/general/historical-data">API publique OHLC Kraken</a>, bougies terminées, volume notionnel VWAP × quantité. Étude exploratoire et non conseil de placement.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-24-proposal-memory">
       <p class="eyebrow"><time datetime="2026-12-24T20:33:00Z">24 décembre 2026 · 20h33 UTC</time> · Fiabilité du copilote scientifique</p>
       <h2 id="entry-2026-12-24-proposal-memory">Distinguer une ancienne piste prometteuse d’une nouvelle hypothèse</h2>
