@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T16:16:26.599916+00:00",
+  "generated_at": "2026-12-26T18:54:56.472024+00:00",
   "research_date_utc": "2026-12-26",
-  "review_slot": "2026-12-26T12:00Z",
-  "model_last_called_at": "2026-12-26T13:16:23.085329+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-26T18:00Z",
+  "model_last_called_at": "2026-12-26T18:54:56.472024+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-26T13:16:23.085329+00:00",
+  "last_attempt_at": "2026-12-26T18:54:56.472024+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique Seiko du 2026-12-11 : les observations du marché crypto affichent des régimes baissiers prononcés sur BTC, ETH et SOL combinés à des volatilités annualisées élevées (entre 79 % et 92 %). L'examen des historiques et des tests prospectifs confirme la fragilité des robots face aux frais de transaction et aux drawdowns importants. Aucune preuve de rentabilité future n'est validée, les performances historiques souffrant d'une sensibilité marquée aux coûts (tests de double frais non concluants) et d'un excès de surajustement sur les fenêtres d'entraînement. Les stratégies de type RSI et retour à la moyenne subissent des pertes nettes significatives. Les robots de détention (hold) servent de témoins immuables et soulignent la difficulté des approches actives à surperformer durablement sans creuser les pertes.",
+  "summary": "Analyse critique Seiko du 2026-12-11 : les observations sur BTCUSD, ETHUSD et SOLUSD confirment un régime de forte volatilité baissière (volatilité annualisée entre 79% et 92%, replis mensuels de -30% à -36%). Les robots historiques (momentum, reversion, breakout, RSI) affichent des performances nettes négatives substantielles et des drawdowns élevés, dépassant souvent 80%. Les comparaisons avec les tests hors échantillon (OOS) et les diagnostics V3 (training_bench) montrent de façon récurrente des pertes nettes et une sensibilité accrue aux frais de transaction, confirmant qu'aucune stratégie de rotation active testée ne surpasse durablement le témoin Hold dans toutes les conditions sans risque de surajustement.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,20 +111,9 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Teste une barrière de volatilité calme pour filtrer les faux signaux de breakout dans un régime de marché fortement volatil, avec un horizon de détention court.",
+      "rationale": "Évaluation d'un filtre de volatilité conditionné à une volatilité annualisée inférieure à 50% sur 20 périodes pour limiter l'exposition lors des régimes de forte baisse observés sur BTC.",
       "confirmations": [
         "quiet_volatility"
-      ]
-    },
-    {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 10,
-      "threshold_pct": 0.5,
-      "max_hold_days": 1,
-      "rationale": "Exploite des retournements RSI à court terme conditionnés par un état de survente pour évaluer la réactivité sur ETH après des mouvements de baisse rapprochés.",
-      "confirmations": [
-        "rsi_oversold"
       ]
     }
   ],
