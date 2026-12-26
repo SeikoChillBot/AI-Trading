@@ -21,7 +21,7 @@ class Response:
 
 def run_age(minutes, event="schedule", status="completed"):
     created=(NOW - timedelta(minutes=minutes)).isoformat()
-    return {"event":event, "status":status, "created_at":created,
+    return {"event":event, "status":status, "created_at":created, "head_branch":"main",
             "name":guard.RESEARCH_NAME,"path":".github/workflows/research.yml"}
 
 
@@ -48,6 +48,7 @@ class GuardTests(unittest.TestCase):
         def get(url,**kw):
             self.assertTrue(url.endswith("/actions/workflows/research.yml/runs"))
             self.assertNotIn("dummy-test-secret",str(kw.get("params")))
+            self.assertEqual(kw["params"]["branch"], "main")
             return Response({"workflow_runs":[run_age(290),run_age(400)]})
         def post(url,**kw):
             calls.append((url,kw))
@@ -112,6 +113,16 @@ class GuardTests(unittest.TestCase):
         self.assertFalse(guard.should_dispatch(NOW,[active,failed]))
         successful={**run_age(1,event="workflow_dispatch"),"conclusion":"success"}
         self.assertFalse(guard.should_dispatch(NOW,[successful,failed]))
+
+    def test_non_main_unknown_and_old_active_runs_fail_closed(self):
+        for row in (
+            {**run_age(280), "head_branch": "feature"},
+            {**run_age(280), "event": "pull_request"},
+            run_age(280, status="in_progress"),
+            run_age(-10),
+            None,
+        ):
+            self.assertFalse(guard.should_dispatch(NOW, [run_age(400), row]))
 
     def test_api_errors_never_dispatch_or_fail_paper(self):
         posts=[]
