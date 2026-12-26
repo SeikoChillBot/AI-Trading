@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-25T22:48:18.382763+00:00",
-  "research_date_utc": "2026-12-25",
-  "review_slot": "2026-12-25T18:00Z",
-  "model_last_called_at": "2026-12-25T19:45:45.712351+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-26T00:08:17.204474+00:00",
+  "research_date_utc": "2026-12-26",
+  "review_slot": "2026-12-26T00:00Z",
+  "model_last_called_at": "2026-12-26T00:08:17.204474+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-25T19:45:45.712351+00:00",
+  "last_attempt_at": "2026-12-26T00:08:17.204474+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des données Seiko du 11 décembre 2026 : Le marché crypto subit une tendance baissière marquée sur 30 jours (BTCUSD -36.41 %, ETHUSD -29.41 %, SOLUSD -30.39 %) associée à une volatilité annualisée élevée (supérieure à 79 % sur tous les actifs) et un indice Fear & Greed en zone de peur extrême (5). Les robots de la gamme crypto affichent globalement des performances nettes négatives et des drawdowns prononcés (souvent supérieurs à 80 %), l'examen historique montrant l'échec récurrent des règles face aux frais et aux critères de robustesse. Aucune stratégie n'établit une supériorité future garantie face au simple maintien (Hold).",
+  "summary": "L'analyse des robots de laboratoire Seiko sur les cryptomonnaies (BTCUSD, ETHUSD, SOLUSD) montre des rendements nets historiques et OOS négatifs, ainsi que des drawdowns prononcés sur les fenêtres examinées. Les robots de type 'hold' enregistrent également des baisses substantielles, illustrant un régime de marché globalement baissier et volatil. Les tests sur données historiques et prospectives soulignent la sensibilité aux frais de transaction et la difficulté pour les règles systématiques (momentum, retour à la moyenne, breakout) de surperformer durablement le simple achat-conservation après déduction des coûts, sans que cela constitue une preuve causale définitive ou une promesse de rendement futur.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,7 +111,7 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Combinaison d'une porte de volatilité et du filtre quiet_volatility pour restreindre les prises de position aux régimes de volatilité annualisée inférieure à 50%.",
+      "rationale": "Filtrer les entrées sur BTCUSD lorsque la volatilité annualisée dépasse 50% sur les 20 périodes précédentes, en combinant un seuil de momentum pour limiter l'exposition en régime de forte instabilité.",
       "confirmations": [
         "quiet_volatility"
       ]
@@ -122,7 +122,7 @@
       "lookback_days": 10,
       "threshold_pct": 0.5,
       "max_hold_days": 1,
-      "rationale": "Stratégie de réversion à court terme ciblant des conditions de survente (RSI) sur une fenêtre courte de 10 jours avec un maintien maximal d'une journée.",
+      "rationale": "Exploiter des rebonds à court terme sur ETHUSD lors de conditions de survente identifiées par le RSI, avec une détention courte pour minimiser l'impact des frais.",
       "confirmations": [
         "rsi_oversold"
       ]
