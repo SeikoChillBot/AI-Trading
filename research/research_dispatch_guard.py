@@ -45,9 +45,10 @@ def should_dispatch(now: datetime, rows: object) -> bool:
     """Inspect only the dedicated research workflow history, not Pages builds."""
     if not isinstance(rows, list) or not rows:
         return False
-    candidates = [row for row in rows if isinstance(row, dict)]
+    candidates = rows
     # No complete, timestamped, workflow-specific evidence => fail closed.
-    if not candidates or not all(is_research(row) and parse_utc(row.get("created_at"))
+    if not candidates or not all(is_research(row) and row.get("head_branch") == "main"
+                                 and parse_utc(row.get("created_at"))
                                  for row in candidates):
         return False
     # The API query targets the research workflow only. A full result page of
@@ -60,6 +61,12 @@ def should_dispatch(now: datetime, rows: object) -> bool:
             return False
     research = [row for row in candidates if is_research(row)
                 and row.get("event") in ("schedule", "workflow_dispatch", "push")]
+    # An existing in-flight main run, even older than the freshness window,
+    # must not be duplicated. An unknown event type cannot authorize a dispatch.
+    if len(research) != len(candidates) or any(row.get("status") != "completed" for row in research):
+        return False
+    if any((now - parse_utc(row["created_at"])).total_seconds() < -60 for row in research):
+        return False
     recent=[]
     for row in research:
         created = parse_utc(row.get("created_at"))
@@ -97,7 +104,7 @@ def check_and_dispatch(now: Optional[datetime] = None, token: Optional[str] = No
     }
     try:
         reply = get(RUNS_API, headers=headers,
-                    params={"per_page": 100}, timeout=15)
+                    params={"per_page": 100, "branch": "main"}, timeout=15)
         reply.raise_for_status()
         data = reply.json()
         if not isinstance(data, dict) or not isinstance(data.get("workflow_runs"), list):

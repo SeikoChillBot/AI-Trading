@@ -9,6 +9,7 @@ on:
     paths:
       - '.github/workflows/research.yml'
       - 'research/research_dispatch_guard.py'
+      - 'research/v3_research_publish.py'
       - 'research/autonomous_optimizer.py'
       - 'research/strategy_evolution.py'
       - 'research/strategy_architect.py'
@@ -231,6 +232,7 @@ jobs:
       - name: Verify V3 gates
         run: |
           python -m unittest discover -s tests -p 'test_seiko_v3*.py' -v
+          python -m unittest discover -s tests -p 'test_v3_research_publish.py' -v
           node --check docs/v3/lab.js
       - name: Freeze legacy, collect complete market data and prepare research evidence
         id: prepare
@@ -264,12 +266,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add state/seiko_v3 docs/v3
+          git add state/seiko_v3 docs/v3/status.json docs/v3/archive.json docs/v3/replay.json docs/v3/legacy-summary.json
+          if [ -f docs/v3/capital.json ]; then git add docs/v3/capital.json; fi
           git add reports/challenger_walkforward.json reports/challenger_candles.json reports/ai_research.md reports/ai_research_status.json reports/ai_research_proposals.json
           if [ -f docs/legacy.html ]; then git add docs/legacy.html docs/index.html; fi
           if ! git diff --cached --quiet; then
             git commit -m "V3: publish paper observations and scientific research"
-            git push origin HEAD:main
+            python -m research.v3_research_publish
           fi
       - name: Surface collection or simulation failure after preserving status
         if: steps.prepare.outcome != 'success' || steps.paper.outcome != 'success'
