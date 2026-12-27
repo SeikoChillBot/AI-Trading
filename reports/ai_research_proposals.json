@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T23:43:03.546625+00:00",
-  "research_date_utc": "2026-12-26",
-  "review_slot": "2026-12-26T18:00Z",
-  "model_last_called_at": "2026-12-26T18:54:56.472024+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-27T02:31:28.175086+00:00",
+  "research_date_utc": "2026-12-27",
+  "review_slot": "2026-12-27T00:00Z",
+  "model_last_called_at": "2026-12-27T02:31:28.175086+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-26T18:54:56.472024+00:00",
+  "last_attempt_at": "2026-12-27T02:31:28.175086+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique Seiko du 2026-12-11 : les observations sur BTCUSD, ETHUSD et SOLUSD confirment un régime de forte volatilité baissière (volatilité annualisée entre 79% et 92%, replis mensuels de -30% à -36%). Les robots historiques (momentum, reversion, breakout, RSI) affichent des performances nettes négatives substantielles et des drawdowns élevés, dépassant souvent 80%. Les comparaisons avec les tests hors échantillon (OOS) et les diagnostics V3 (training_bench) montrent de façon récurrente des pertes nettes et une sensibilité accrue aux frais de transaction, confirmant qu'aucune stratégie de rotation active testée ne surpasse durablement le témoin Hold dans toutes les conditions sans risque de surajustement.",
+  "summary": "L'analyse des robots cryptographiques et multiactifs montre des rendements nets négatifs généralisés sur les horizons observés, dans un contexte de forte volatilité annualisée et de tendance baissière marquée sur les actifs majeurs (BTC, ETH, SOL). Les robots de type 'hold' affichent des pertes importantes, tandis que les stratégies dynamiques (momentum, breakout, rsi) subissent des drawdowns accrus et une érosion liée aux frais de transaction. Les tests prospectifs et historiques rappellent qu'aucune règle de signal ne garantit une rentabilité future ni ne surpasse systématiquement le témoin de conservation sans une maîtrise rigoureuse des coûts et des régimes de volatilité.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -57,7 +57,7 @@
         "worst_drawdown_pct": 18.6927,
         "latest_research_parameters": {
           "window": 40,
-          "buffer": 0.005
+          "buffer": 0.02
         },
         "research_checks": {
           "six_or_more_oos_folds": true,
@@ -104,19 +104,7 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [
-    {
-      "asset": "BTCUSD",
-      "logic": "volatility_gate",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Évaluation d'un filtre de volatilité conditionné à une volatilité annualisée inférieure à 50% sur 20 périodes pour limiter l'exposition lors des régimes de forte baisse observés sur BTC.",
-      "confirmations": [
-        "quiet_volatility"
-      ]
-    }
-  ],
+  "strategy_designs": [],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
