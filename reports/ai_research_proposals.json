@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T09:33:46.479175+00:00",
+  "generated_at": "2026-12-28T12:20:14.274049+00:00",
   "research_date_utc": "2026-12-28",
-  "review_slot": "2026-12-28T06:00Z",
-  "model_last_called_at": "2026-12-28T06:47:49.662510+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-28T12:00Z",
+  "model_last_called_at": "2026-12-28T12:20:14.274049+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-28T06:47:49.662510+00:00",
+  "last_attempt_at": "2026-12-28T12:20:14.274049+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique Seiko (11 décembre 2026) : Les marchés crypto affichent un net décrochage sur 30 jours (BTC à -36.4%, ETH à -29.4%, SOL à -30.4%) combiné à une volatilité annualisée élevée (>75-90%) et un Indice de Peur & Avarice à 5, traduisant un régime de forte pression baissière. Les performances historiques hors échantillon (OOS) et le forward paper confirment la fragilité systémique des robots actifs, la grande majorité enregistrant des pertes nettes et des drawdowns prononcés (>20-80%). Les tests de sensibilité aux frais et les entraînements V3 montrent que l'augmentation des coûts ou l'application de filtres complexes dégradent fréquemment le rendement net par rapport au simple maintien (Hold) ou au cash. Aucune stratégie ne démontre une robustesse indiscutable face à des coûts doublés. Par conséquent, les hypothèses de placement et de paramétrage restent subordonnées à une validation prospective rigoureuse.",
+  "summary": "Analyse critique Seiko du 2026-12-11 : Le marché crypto subit un régime baissier prononcé avec une volatilité annualisée élevée (>79% sur 30j) et un sentiment extrêmement bas (Fear & Greed à 5). Les robots historiques et prospectifs affichent des performances globalement négatives, la plupart sous-performant le témoin Cash et souvent le témoin Hold après frais de transaction. La sensibilité aux frais et les drawdowns importants confirment la fragilité des stratégies à haute rotation. Aucune stratégie ne prouve une robustesse future.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,19 +104,7 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [
-    {
-      "asset": "BTCUSD",
-      "logic": "volatility_gate",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Filtrer les prises de position lorsque la volatilité annualisée est inférieure à 50% sur 20 périodes, cherchant à limiter l'exposition lors des phases de forte divagation baissière non contrôlée.",
-      "confirmations": [
-        "quiet_volatility"
-      ]
-    }
-  ],
+  "strategy_designs": [],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
