@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-27T23:59:18.720340+00:00",
-  "research_date_utc": "2026-12-27",
-  "review_slot": "2026-12-27T18:00Z",
-  "model_last_called_at": "2026-12-27T18:54:24.221502+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-28T02:53:13.869589+00:00",
+  "research_date_utc": "2026-12-28",
+  "review_slot": "2026-12-28T00:00Z",
+  "model_last_called_at": "2026-12-28T02:53:13.869589+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-27T18:54:24.221502+00:00",
+  "last_attempt_at": "2026-12-28T02:53:13.869589+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots de laboratoire Seiko et des données prospectives met en évidence un régime de marché globalement baissier et fortement volatil (volatilité annualisée supérieure à 75 % sur BTC, ETH et SOL). Les robots automatisés testés historiquement ou en prospective (comme btc_momentum, rsi_reversal ou volatility_gate) subissent des pertes nettes sensibles et ne surclassent pas systématiquement les témoins Hold après prise en compte des frais de transaction et du stress de double coût. Aucune stratégie n'a démontré de robustesse prospective incontestable face aux drawdowns importants observés sur les fenêtres d'échantillon.",
+  "summary": "L'analyse des robots de laboratoire Seiko et des historiques prospectifs confirme un régime de marché globalement baissier et fortement volatil sur les actifs crypto (BTCUSD, ETHUSD, SOLUSD), avec des performances nettes négatives généralisées après frais sur les fenêtres d'évaluation. Les robots de détention (Hold) servent de témoins immuables et montrent des pertes substantielles, tandis que les variantes de trading actif (momentum, reversion, breakout) subissent un impact sévère des coûts de transaction cumulés. Les données de tests de placement fictif et d'entraînement confirment que l'augmentation des frais ou la réduction des fenêtres de lookback ne garantissent aucune immunité contre le drawdown. Aucune stratégie ne démontre une supériorité robuste et constante face au simple achat-conservation ou au maintien en liquidités sur l'ensemble des plis hors échantillon.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,19 +104,7 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [
-    {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 10,
-      "threshold_pct": 0.5,
-      "max_hold_days": 1,
-      "rationale": "Stratégie de retournement basée sur un RSI survendu à court terme sur ETH pour capturer de potentielles corrections de courte durée.",
-      "confirmations": [
-        "rsi_oversold"
-      ]
-    }
-  ],
+  "strategy_designs": [],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
