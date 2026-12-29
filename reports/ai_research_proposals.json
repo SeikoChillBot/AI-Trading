@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-28T22:01:06.056794+00:00",
-  "research_date_utc": "2026-12-28",
-  "review_slot": "2026-12-28T18:00Z",
-  "model_last_called_at": "2026-12-28T19:09:22.780565+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-29T00:51:33.028256+00:00",
+  "research_date_utc": "2026-12-29",
+  "review_slot": "2026-12-29T00:00Z",
+  "model_last_called_at": "2026-12-29T00:51:33.028256+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-28T19:09:22.780565+00:00",
+  "last_attempt_at": "2026-12-29T00:51:33.028256+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique Seiko Lab (11 décembre 2026) : les observations sur BTCUSD, ETHUSD et SOLUSD confirment un régime de marché globalement baissier en données historiques et prospectives (fear & greed index à 5). Les robots actifs affichent des pertes nettes substantielles et des drawdowns prononcés, tandis que les tests sur les différentes familles de stratégies peinent à surpasser durablement les témoins Hold après prise en compte des frais et des coûts de double friction. Aucune rentabilité future ne peut être garantie à partir de ces simulations historiques ou de ces passes de paper trading.",
+  "summary": "Analyse critique Seiko du 2026-12-11 : Le marché crypto maintient un régime de forte baisse et de haute volatilité annualisée (BTCUSD à 86.54%, ETHUSD à 79.13%, SOLUSD à 92.26%) couplé à un indice de peur et d'avidité extrêmement bas (Fear & Greed à 5). Les robots historiques et prospectifs (momentum, breakout, RSI reversal) affichent massivement des rendements négatifs et des drawdowns profonds après frais, ne parvenant pas à surclasser durablement un achat-conservation (Hold). Les tests de résistance aux coûts et la mémoire scientifique confirmatrice démontrent que la multiplication des rotations aggrave les pertes nettes. Aucun signal de robot ou transfert de stablecoin ne constitue une preuve causale ou une garantie de profit futur.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,7 +104,30 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [],
+  "strategy_designs": [
+    {
+      "asset": "BTCUSD",
+      "logic": "volatility_gate",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Filtre de volatilité silencieuse (annualisée < 50%) sur 20 périodes pour éviter les faux signaux en régime de forte baisse, avec un seuil de momentum modéré.",
+      "confirmations": [
+        "quiet_volatility"
+      ]
+    },
+    {
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
+      "threshold_pct": 0.5,
+      "max_hold_days": 1,
+      "rationale": "Capture de survente à court terme sur ETHUSD avec un filtre RSI strict pour limiter l'exposition en tendance baissière prolongée.",
+      "confirmations": [
+        "rsi_oversold"
+      ]
+    }
+  ],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
