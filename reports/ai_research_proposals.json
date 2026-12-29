@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-29T11:32:56.055336+00:00",
+  "generated_at": "2026-12-29T12:40:54.783962+00:00",
   "research_date_utc": "2026-12-29",
-  "review_slot": "2026-12-29T06:00Z",
-  "model_last_called_at": "2026-12-29T08:41:32.508018+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-29T12:00Z",
+  "model_last_called_at": "2026-12-29T12:40:54.783962+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-29T08:41:32.508018+00:00",
+  "last_attempt_at": "2026-12-29T12:40:54.783962+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique des données du laboratoire Seiko au 11 décembre 2026. Les robots de trading haute fréquence et directionnels affichent des pertes nettes importantes et des drawdowns prononcés sur BTC, ETH et SOL dans un régime de marché globalement baissier et de forte volatilité annualisée (dépassant 78% à 92%). Les tests de robustesse historique confirment que la majorité des stratégies échouent face aux frais de transaction et aux doubles coûts, les rendements moyens restant négatifs et inférieurs au benchmark simple d'achat-conservation (Hold). Les observations prospectives V3 montrent une inactivité fréquente ou des performances inférieures au cash, soulignant l'absence de signal robuste validé. Aucune promesse de rentabilité n'est formulée.",
+  "summary": "Analyse critique Seiko laboratoire fictif (11 décembre 2026). Les données de marché montrent un régime baissier prononcé sur les crypto-actifs (BTCUSD, ETHUSD, SOLUSD) sur 30 jours, accompagné d'une volatilité annualisée élevée (dépassant 75-90 %) et d'un indice de peur et de cupidité bas (fear_greed_index = 5). Les robots de trading historiques et les variantes OOS affichent majoritairement des performances nettes négatives, accentuées par l'impact des frais de transaction et des drawdowns substantiels. Les analyses prospectives et de diagnostic (training_bench) confirment que la majorité des stratégies testées ne surperforment pas le simple achat-conservation (Hold) ni la détention en liquidités (Cash), enregistrant fréquemment des pertes nettes ou une absence d'activité. Aucune rentabilité future n'est garantie et les répétitions sur les mêmes périodes historiques ne constituent pas une preuve prospective.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,30 +104,7 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [
-    {
-      "asset": "BTCUSD",
-      "logic": "volatility_gate",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Porte de volatilité conditionnée à une volatilité annualisée inférieure à 50% sur 20 périodes pour filtrer les faux signaux de breakout en régime agité.",
-      "confirmations": [
-        "quiet_volatility"
-      ]
-    },
-    {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 10,
-      "threshold_pct": 0.5,
-      "max_hold_days": 1,
-      "rationale": "Retournement RSI court terme sur Ethereum avec confirmation de survente pour observer la sensibilité des transactions journalières.",
-      "confirmations": [
-        "rsi_oversold"
-      ]
-    }
-  ],
+  "strategy_designs": [],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
