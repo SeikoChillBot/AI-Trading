@@ -67309,6 +67309,25 @@
         "v3-d4fae3805b4679887391"
       ],
       "recorded_at": "2026-12-24"
+    },
+    {
+      "id": "hyp-f5ca2be4fffe769682b8",
+      "spec": {
+        "family": "trend",
+        "assets": [
+          "BTC"
+        ],
+        "lookback": 20,
+        "threshold": 0.005,
+        "rebalance_days": 6,
+        "max_allocation": 0.5,
+        "max_hold_days": 21
+      },
+      "source": "local_fallback",
+      "parent_ids": [
+        "v3-4cbea7c2d27840870518"
+      ],
+      "recorded_at": "2026-12-30"
     }
   ],
   "consumed_hypotheses": [
@@ -68487,6 +68506,29 @@
       "closed_trades": 1,
       "filled_orders": 2,
       "drawdown_pct": 1.46377236,
+      "redundant_with": []
+    },
+    {
+      "hypothesis_id": "hyp-f5ca2be4fffe769682b8",
+      "source": "local_fallback",
+      "family": "trend",
+      "assets": [
+        "BTC"
+      ],
+      "recorded_at": "2026-12-30",
+      "evaluated_on": "2026-12-30",
+      "first_day": "2026-05-15",
+      "last_day": "2026-09-11",
+      "days": 120,
+      "engine_policy_version": 1,
+      "classification": "training_diagnostic_only",
+      "net_pct": 3.50769904,
+      "double_fee_net_pct": 1.17303053,
+      "hold_net_pct": -6.45934766,
+      "cash_net_pct": 0.0,
+      "closed_trades": 3,
+      "filled_orders": 6,
+      "drawdown_pct": 4.32730973,
       "redundant_with": []
     }
   ]
