@@ -30,6 +30,22 @@
     </div></div>
     <p class="notice">Aucun ordre réel. Les budgets des simulations crypto et bourse américaines sont fictifs et exprimés en dollars américains (USD). Les études distinctes en euros sont explicitement signalées. Les robots existants restent des alternatives, pas des placements à financer simultanément.</p>
     <!-- Ajouter les nouvelles entrées datées ici, les plus récentes en premier, sans réécrire les anciennes. -->
+    <article class="panel" aria-labelledby="entry-2026-12-30-exposure-band">
+      <p class="eyebrow"><time datetime="2026-12-30T18:39:00Z">30 décembre 2026 · 18h39 UTC</time> · Nouveau diagnostic historique indépendant</p>
+      <h2 id="entry-2026-12-30-exposure-band">Tester le rééquilibrage BTC/liquidités sans multiplier les ordres</h2>
+      <p>Hypothèse pré-enregistrée avant calcul : exposition cible de 35 %, achat ou vente seulement lorsque le poids sort de la bande 25–45 %, décision sur clôture quotidienne et exécution à l'ouverture suivante. Comparaison avec 35 % BTC passif doté du même garde-fou de drawdown à 10 %, Cash et Hold intégral. Deux semestres 2025, budgets fictifs 20/50/100 USD, frais par côté 0,9 % et 1,8 %. Aucun ajustement après résultat.</p>
+      <div class="scroll-table" tabindex="0" role="region" aria-label="Rendement net du rééquilibrage BTC">
+        <table><caption>Exemple à 100 USD, rendement indicatif net (les trois budgets ont le même signe et des écarts de rounding négligeables)</caption><thead><tr><th>Fenêtre</th><th>Frais par côté</th><th>Bande</th><th>35 % passif avec garde</th><th>Hold</th></tr></thead><tbody>
+          <tr><th>Jan.–juin 2025</th><td>0,9 %</td><td>−6,92 %</td><td>−6,92 %</td><td>+12,68 %</td></tr>
+          <tr><th>Jan.–juin 2025</th><td>1,8 %</td><td>−7,42 %</td><td>−7,42 %</td><td>+10,67 %</td></tr>
+          <tr><th>Juil.–déc. 2025</th><td>0,9 %</td><td>−5,66 %</td><td>−5,66 %</td><td>−19,77 %</td></tr>
+          <tr><th>Juil.–déc. 2025</th><td>1,8 %</td><td>−6,18 %</td><td>−6,18 %</td><td>−21,20 %</td></tr>
+        </tbody></table>
+      </div>
+      <p><strong>Résultat : 0/12 scénarios admissibles.</strong> Dans chaque fenêtre, le garde-fou est déclenché avant tout rééquilibrage effectif : deux ordres, un seul épisode de position clôturé, zéro ordre bloqué. La bande et le témoin passif ont donc exactement le même comportement. Le recul maximal de la bande excède 10 % (environ 10,07–10,57 %) à cause de l'exécution différée et des écarts de prix. 5 puis 7 semaines positives ; 1 puis 2 mois complets positifs, sans avantage sur le témoin.</p>
+      <p><strong>Décision : ne pas promouvoir ou reconfigurer de robot.</strong> L'hypothèse n'apporte aucune différence observée sous ce garde-fou, et chacune des configurations perd contre Cash. Aucune conclusion générale sur toutes les méthodes de rééquilibrage. Préserver les données de suivi existantes et privilégier une hypothèse distincte, pas desserrer le garde-fou sur ces résultats.</p>
+      <p class="subnote">365 observations BTC quotidiennes de 2025, deux fenêtres historiques de diagnostic, non un nouveau holdout. Frais/contraintes de lots du modèle V3 actuel ; pas une reconstitution des minima historiques. Valeur indicative nette à chaque clôture, ordres figés sur la clôture précédente, aucun ordre réel. 12 tests synthétiques réussis. Protocole SHA256 <code>6d51648f9779b7d2817ea61fd4131a06e7b9fbf1650800b52cbb0e9326d956cb</code>.</p>
+    </article>
     <article class="panel" aria-labelledby="entry-2026-12-30-directional-pause">
       <p class="eyebrow"><time datetime="2026-12-30T17:30:00Z">30 décembre 2026 · 17h30 UTC</time> · Étude interrompue</p>
       <h2 id="entry-2026-12-30-directional-pause">Registre indisponible : suspension du test directionnel</h2>
