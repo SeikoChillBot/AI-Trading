@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T05:30:21.596811+00:00",
+  "generated_at": "2026-12-30T08:20:31.709521+00:00",
   "research_date_utc": "2026-12-30",
-  "review_slot": "2026-12-30T00:00Z",
-  "model_last_called_at": "2026-12-30T00:00:53.408859+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-30T06:00Z",
+  "model_last_called_at": "2026-12-30T08:20:31.709521+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-30T00:00:53.408859+00:00",
+  "last_attempt_at": "2026-12-30T08:20:31.709521+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse quantitative des robots et des historiques de laboratoire (Seiko) met en évidence un régime de marché globalement baissier et fortement volatil sur les crypto-actifs (BTCUSD, ETHUSD, SOLUSD), avec des performances nettes négatives sur la grande majorité des stratégies de momentum et de retour à la moyenne après application des frais. Les témoins de détention pure (hold) continuent de servir de repères stables mais subissent également des drawdowns importants. Les analyses prospectives et les tests d'entraînement montrent une sensibilité prononcée aux coûts de transaction et une absence de robustesse universelle. Aucune stratégie ne prouve une rentabilité future garantie.",
+  "summary": "L'analyse des robots et des historiques OOS montre une persistance de rendements nets négatifs et de drawdowns élevés sur les actifs crypto (BTCUSD, ETHUSD, SOLUSD) dans un régime de forte volatilité et de tendance baissière. Les observations en papier prospectif confirmez que la majorité des configurations affichent des performances inférieures au cash et au hold, soulignant la sensibilité aux frais et la difficulté d'obtenir un avantage net robuste sans surajustement.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,7 +111,7 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Sélectionner des périodes de volatilité annualisée inférieure à 50% sur 20 périodes pour filtrer les faux signaux en régime de forte baisse.",
+      "rationale": "Filtrer les périodes de forte volatilité pour limiter l'exposition lors des phases de selloff prononcé sur Bitcoin, en se basant sur une volatilité annualisée inférieure à 50%.",
       "confirmations": [
         "quiet_volatility"
       ]
@@ -122,7 +122,7 @@
       "lookback_days": 10,
       "threshold_pct": 0.5,
       "max_hold_days": 1,
-      "rationale": "Identifier les rebonds de court terme suite à des conditions de survente confirmées par le RSI sur les cours clôturés.",
+      "rationale": "Capturer de potentiels rebonds de court terme sur Ethereum lorsque le RSI signale une survente sur une fenêtre courte et des coûts de transaction maîtrisés.",
       "confirmations": [
         "rsi_oversold"
       ]
