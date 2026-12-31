@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T09:31:06.922239+00:00",
+  "generated_at": "2026-12-31T12:16:21.174821+00:00",
   "research_date_utc": "2026-12-31",
-  "review_slot": "2026-12-31T06:00Z",
-  "model_last_called_at": "2026-12-31T06:49:10.129014+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-31T12:00Z",
+  "model_last_called_at": "2026-12-31T12:16:21.174821+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-31T06:49:10.129014+00:00",
+  "last_attempt_at": "2026-12-31T12:16:21.174821+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse quantitative des données au 2026-12-11 montre un régime de forte baisse et de haute volatilité sur les actifs cryptographiques (BTC, ETH, SOL), avec des performances historiques et OOS négatives pour la quasi-totalité des robots testés. Les observations prospectives V3 confirment des rendements inférieurs au cash ou au hold, démontrant la sensibilité élevée aux frais de transaction et l'absence de robustesse des règles de signal actuelles. Aucune stratégie ne prouve une rentabilité future garantie.",
+  "summary": "Analyse quantitative du laboratoire Seiko au 11 décembre 2026. Les marchés crypto observés (BTCUSD, ETHUSD, SOLUSD) traversent un régime baissier prononcé avec une volatilité annualisée élevée (dépassant 78% à 92%) et un indice Fear & Greed extrêmement bas à 5, traduisant un sentiment de peur intense. Les robots testés affichent majoritairement des pertes nettes substantielles et des drawdowns profonds, sous l'effet conjugué des frais et de la persistance de la baisse, rendant les performances nettes inférieures au simple maintien en espèces ou au rachat-conservation (Hold). Les tests historiques et prospectifs soulignent une forte sensibilité aux coûts de transaction et confirment l'absence de robustesse des configurations testées. Aucun signal ne permet d'établir une supériorité systématique et durable sans surajustement.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -111,20 +111,9 @@
       "lookback_days": 20,
       "threshold_pct": 1.0,
       "max_hold_days": 3,
-      "rationale": "Combinaison d'un portail de volatilité exigeant une volatilité annualisée inférieure à 50 % sur 20 périodes avec un seuil de momentum pour éviter les faux déclenchements en régime de forte instabilité.",
+      "rationale": "Filtrer les périodes de volatilité excessive en exigeant une volatilité annualisée inférieure à 50% sur 20 périodes pour limiter l'exposition destructrice constatée lors des régimes de forte baisse.",
       "confirmations": [
         "quiet_volatility"
-      ]
-    },
-    {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 10,
-      "threshold_pct": 0.5,
-      "max_hold_days": 1,
-      "rationale": "Exploite des conditions de survente confirmées par le RSI sur une fenêtre de 10 jours pour tenter de capturer des rebonds de courte durée après des baisses prononcées.",
-      "confirmations": [
-        "rsi_oversold"
       ]
     }
   ],
