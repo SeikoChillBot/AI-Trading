@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-30T22:29:26.776435+00:00",
-  "research_date_utc": "2026-12-30",
-  "review_slot": "2026-12-30T18:00Z",
-  "model_last_called_at": "2026-12-30T18:02:14.473727+00:00",
-  "used_cache": true,
+  "generated_at": "2026-12-31T01:05:59.313439+00:00",
+  "research_date_utc": "2026-12-31",
+  "review_slot": "2026-12-31T00:00Z",
+  "model_last_called_at": "2026-12-31T01:05:59.313439+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-30T18:02:14.473727+00:00",
+  "last_attempt_at": "2026-12-31T01:05:59.313439+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse du laboratoire Seiko (11 décembre 2026) : les observations de marché indiquent une persistance des régimes baissiers (trend baissier et forte volatilité annualisée dépassant 79-92 % sur BTC, ETH et SOL). Les robots de la gamme crypto affichent des performances historiques négatives et des pertes importantes en paper trading prospectif (par exemple, BTCUSD avec -32.86 % sur 488 observations et ETHUSD à -12.38 %). L'examen des historiques montre que la majorité des stratégies testées échouent aux critères de robustesse face aux doubles frais et sous-performent l'actif témoin Hold sur plusieurs fenêtres. Les propositions d'ajustement ou de nouvelles stratégies sont formulées sous forme d'hypothèses falsifiables sans promesse de rendement ni exécution réelle.",
+  "summary": "Analyse quantitative du laboratoire Seiko au 11 décembre 2026. Le marché présente un régime de forte volatilité baissière (BTCUSD -36.4% sur 30 jours avec une volatilité annualisée de 86.54%, ETHUSD -29.4%, SOLUSD -30.4%) couplé à un sentiment extrêmement bas (Fear & Greed Index à 5). L'examen des robots de crypto montre que la quasi-totalité des stratégies actives ou historiques affichent des pertes nettes importantes et des drawdowns élevés, soulignant la difficulté des approches de momentum et de réversion à surperformer le modèle Hold dans un tel régime de tendance baissière prolongée. Les observations de paper trading V3 confirment que la plupart des configurations prospectives se situent sous la valeur du comptant (Cash) et du Hold, avec une sensibilité marquée aux frais de transaction. Aucune preuve de rentabilité future n'est établie.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,7 +104,19 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [],
+  "strategy_designs": [
+    {
+      "asset": "SOLUSD",
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
+      "threshold_pct": 1.0,
+      "max_hold_days": 1,
+      "rationale": "Stratégie de réversion de court terme ciblant des rebonds techniques sur Solana lorsque le RSI journalier confirme une situation de survente après des mouvements de baisse prononcés.",
+      "confirmations": [
+        "rsi_oversold"
+      ]
+    }
+  ],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
