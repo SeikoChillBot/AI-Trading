@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T17:56:23.395537+00:00",
+  "generated_at": "2026-12-31T20:46:05.381105+00:00",
   "research_date_utc": "2026-12-31",
-  "review_slot": "2026-12-31T12:00Z",
-  "model_last_called_at": "2026-12-31T12:16:21.174821+00:00",
-  "used_cache": true,
+  "review_slot": "2026-12-31T18:00Z",
+  "model_last_called_at": "2026-12-31T20:46:05.381105+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-31T12:16:21.174821+00:00",
+  "last_attempt_at": "2026-12-31T20:46:05.381105+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse quantitative du laboratoire Seiko au 11 décembre 2026. Les marchés crypto observés (BTCUSD, ETHUSD, SOLUSD) traversent un régime baissier prononcé avec une volatilité annualisée élevée (dépassant 78% à 92%) et un indice Fear & Greed extrêmement bas à 5, traduisant un sentiment de peur intense. Les robots testés affichent majoritairement des pertes nettes substantielles et des drawdowns profonds, sous l'effet conjugué des frais et de la persistance de la baisse, rendant les performances nettes inférieures au simple maintien en espèces ou au rachat-conservation (Hold). Les tests historiques et prospectifs soulignent une forte sensibilité aux coûts de transaction et confirment l'absence de robustesse des configurations testées. Aucun signal ne permet d'établir une supériorité systématique et durable sans surajustement.",
+  "summary": "L'analyse des robots cryptographiques et multiactifs de Seiko montre des régimes de marché fortement orientés à la baisse avec une volatilité annualisée élevée (dépassant 75-90 % sur les actifs crypto BTC, ETH et SOL) et un indice de peur et d'avidité extrêmement bas à 5. Les performances historiques hors échantillon (OOS) et le forward paper trading confirment des pertes nettes généralisées après frais, les stratégies de momentum et de retour à la moyenne subissant des drawdowns sévères dépassant 80 %. Les tests de stress sur les doubles coûts et les comparaisons avec la détention simple (Hold) ou le cash montrent qu'aucune stratégie active testée ne garantit une robustesse prospective. Les robots hold et les témoins restent des repères immuables sans trading actif.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,19 +104,7 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [
-    {
-      "asset": "BTCUSD",
-      "logic": "volatility_gate",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Filtrer les périodes de volatilité excessive en exigeant une volatilité annualisée inférieure à 50% sur 20 périodes pour limiter l'exposition destructrice constatée lors des régimes de forte baisse.",
-      "confirmations": [
-        "quiet_volatility"
-      ]
-    }
-  ],
+  "strategy_designs": [],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
