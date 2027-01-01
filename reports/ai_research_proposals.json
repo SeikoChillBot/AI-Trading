@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-31T23:40:38.338861+00:00",
-  "research_date_utc": "2026-12-31",
-  "review_slot": "2026-12-31T18:00Z",
-  "model_last_called_at": "2026-12-31T20:46:05.381105+00:00",
-  "used_cache": true,
+  "generated_at": "2027-01-01T02:27:34.395767+00:00",
+  "research_date_utc": "2027-01-01",
+  "review_slot": "2027-01-01T00:00Z",
+  "model_last_called_at": "2027-01-01T02:27:34.395767+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2026-12-31T20:46:05.381105+00:00",
+  "last_attempt_at": "2027-01-01T02:27:34.395767+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des robots cryptographiques et multiactifs de Seiko montre des régimes de marché fortement orientés à la baisse avec une volatilité annualisée élevée (dépassant 75-90 % sur les actifs crypto BTC, ETH et SOL) et un indice de peur et d'avidité extrêmement bas à 5. Les performances historiques hors échantillon (OOS) et le forward paper trading confirment des pertes nettes généralisées après frais, les stratégies de momentum et de retour à la moyenne subissant des drawdowns sévères dépassant 80 %. Les tests de stress sur les doubles coûts et les comparaisons avec la détention simple (Hold) ou le cash montrent qu'aucune stratégie active testée ne garantit une robustesse prospective. Les robots hold et les témoins restent des repères immuables sans trading actif.",
+  "summary": "L'analyse des robots de la laboratoire Seiko au 11 décembre 2026 montre un régime de marché globalement baissier et fortement volatil sur les actifs crypto (BTCUSD, ETHUSD, SOLUSD), avec des baisses sur 30 jours dépassant les 29 % et des volatilités annualisées supérieures à 79 %. Les robots d'investissement actifs et les stratégies historiques testées affichent majoritairement des rendements nets négatifs et des drawdowns prononcés, accentués par les coûts de transaction. Les performances sur les marchés multi-actifs traditionnels (actions, obligations, matières premières) subissent également des pressions modérées mais restent moins volatiles que la crypto. Les tests de robustesse et les historiques hors échantillon (OOS) confirment qu'aucune stratégie actuelle ne démontre une supériorité systématique et incontestable face au simple achat-conservation (Hold), soulignant la sensibilité aux frais et la nécessité de valider prospectivement de nouvelles hypothèses bornées.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -57,7 +57,7 @@
         "worst_drawdown_pct": 18.6927,
         "latest_research_parameters": {
           "window": 40,
-          "buffer": 0.02
+          "buffer": 0.01
         },
         "research_checks": {
           "six_or_more_oos_folds": true,
