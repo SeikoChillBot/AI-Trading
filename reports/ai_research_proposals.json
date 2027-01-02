@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T09:22:23.557482+00:00",
+  "generated_at": "2027-01-02T12:09:14.020390+00:00",
   "research_date_utc": "2027-01-02",
-  "review_slot": "2027-01-02T06:00Z",
-  "model_last_called_at": "2027-01-02T06:34:49.893348+00:00",
-  "used_cache": true,
+  "review_slot": "2027-01-02T12:00Z",
+  "model_last_called_at": "2027-01-02T12:09:14.020390+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2027-01-02T06:34:49.893348+00:00",
+  "last_attempt_at": "2027-01-02T12:09:14.020390+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "Analyse critique Seiko du laboratoire crypto/multi au 11 décembre 2026. Les conditions de marché récentes montrent une tendance baissière marquée sur les actifs majeurs (BTCUSD, ETHUSD, SOLUSD) accompagnée d'une volatilité annualisée élevée (dépassant 75% à 92%) et d'un indice de peur et de cupidité extrêmement bas (Fear & Greed à 5). Les robots historiques et récents affichent des pertes nettes généralisées après frais, les stratégies de momentum, de breakout et de RSI subissant des drawdowns sévères (souvent supérieurs à 80%). Les tests de robustesse (comme le doublement des frais ou les comparaisons avec la conservation) confirment que la majorité des règles échouent à battre le simple maintien (Hold) de manière robuste sur toutes les fenêtres OOS, bien que SOLUSD montre une surperformance OOS historique isolée de 9.48 points excédentaires qui ne garantit aucun rendement futur. Les analyses du moteur V3 et du banc d'entraînement indiquent que les stratégies de type 'volatility_gate'",
+  "summary": "L'analyse des robots cryptographiques de Seiko met en évidence des rendements négatifs généralisés ainsi qu'une sensibilité prononcée aux frais de transaction. Les performances hors échantillon et prospectives confirment que les approches réactives (momentum, breakout, RSI reversal) subissent des drawdowns importants (dépassant souvent 80 %) et peinent à surperformer le simple achat-conservation (Hold), en particulier sur des horizons de tendance baissière marquée. Les données historiques montrent que l'augmentation des coûts de transaction dégrade encore la rentabilité nette, disqualifiant la plupart des configurations actuelles de robustesse. Aucune stratégie ne prouve une rentabilité future garantie, et la prudence s'impose face au surajustement des paramètres sur des fenêtres historiques courtes.",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,30 +104,7 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [
-    {
-      "asset": "BTCUSD",
-      "logic": "volatility_gate",
-      "lookback_days": 20,
-      "threshold_pct": 1.0,
-      "max_hold_days": 3,
-      "rationale": "Filtrer les périodes de volatilité annualisée modérée (<60%) avec un momentum positif pour éviter les faux signaux en régime de forte baisse tout en limitant la fréquence des transactions.",
-      "confirmations": [
-        "quiet_volatility"
-      ]
-    },
-    {
-      "asset": "ETHUSD",
-      "logic": "rsi_reversal",
-      "lookback_days": 10,
-      "threshold_pct": 0.5,
-      "max_hold_days": 1,
-      "rationale": "Capturer les rebonds de court terme suite à des conditions de survente (RSI oversold) confirmées par un seuil strict sur des bougies clôturées.",
-      "confirmations": [
-        "rsi_oversold"
-      ]
-    }
-  ],
+  "strategy_designs": [],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
