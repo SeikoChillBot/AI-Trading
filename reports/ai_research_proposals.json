@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "generated_at": "2027-01-02T05:22:19.287026+00:00",
+  "generated_at": "2027-01-02T06:34:49.893348+00:00",
   "research_date_utc": "2027-01-02",
-  "review_slot": "2027-01-02T00:00Z",
-  "model_last_called_at": "2027-01-02T02:32:06.563984+00:00",
-  "used_cache": true,
+  "review_slot": "2027-01-02T06:00Z",
+  "model_last_called_at": "2027-01-02T06:34:49.893348+00:00",
+  "used_cache": false,
   "last_http_status": null,
   "error_type": null,
   "error_code": null,
   "attempts_in_slot": 1,
-  "last_attempt_at": "2027-01-02T02:32:06.563984+00:00",
+  "last_attempt_at": "2027-01-02T06:34:49.893348+00:00",
   "source": "gemini_generate_content",
   "state": "model_reflection_completed",
   "provider": "gemini",
-  "summary": "L'analyse des données de laboratoire du 11 décembre 2026 indique des régimes de marché baissiers sur BTC, ETH et SOL combinés à une forte volatilité annualisée (>79%). Les robots basés sur des règles dynamiques affichent des performances historiques dégradées après frais et subissent des drawdowns importants, se situant souvent sous les performances de référence des portefeuilles témoins Hold et Cash. Les tests du banc d'entraînement soulignent la sensibilité aux coûts et la récurrence des pertes nettes lors du doublement des frais. Aucune stratégie ne prouve une robustesse prospective sans validation hors-échantillon stricte.",
+  "summary": "Analyse critique Seiko du laboratoire crypto/multi au 11 décembre 2026. Les conditions de marché récentes montrent une tendance baissière marquée sur les actifs majeurs (BTCUSD, ETHUSD, SOLUSD) accompagnée d'une volatilité annualisée élevée (dépassant 75% à 92%) et d'un indice de peur et de cupidité extrêmement bas (Fear & Greed à 5). Les robots historiques et récents affichent des pertes nettes généralisées après frais, les stratégies de momentum, de breakout et de RSI subissant des drawdowns sévères (souvent supérieurs à 80%). Les tests de robustesse (comme le doublement des frais ou les comparaisons avec la conservation) confirment que la majorité des règles échouent à battre le simple maintien (Hold) de manière robuste sur toutes les fenêtres OOS, bien que SOLUSD montre une surperformance OOS historique isolée de 9.48 points excédentaires qui ne garantit aucun rendement futur. Les analyses du moteur V3 et du banc d'entraînement indiquent que les stratégies de type 'volatility_gate'",
   "historical": {
     "status": "historical_evidence_available",
     "source": "Kraken daily OHLC, modeled execution costs; past selection bias possible",
@@ -104,7 +104,30 @@
   "bot_adjustments": [],
   "scenario_proposals": [],
   "desk_notes": [],
-  "strategy_designs": [],
+  "strategy_designs": [
+    {
+      "asset": "BTCUSD",
+      "logic": "volatility_gate",
+      "lookback_days": 20,
+      "threshold_pct": 1.0,
+      "max_hold_days": 3,
+      "rationale": "Filtrer les périodes de volatilité annualisée modérée (<60%) avec un momentum positif pour éviter les faux signaux en régime de forte baisse tout en limitant la fréquence des transactions.",
+      "confirmations": [
+        "quiet_volatility"
+      ]
+    },
+    {
+      "asset": "ETHUSD",
+      "logic": "rsi_reversal",
+      "lookback_days": 10,
+      "threshold_pct": 0.5,
+      "max_hold_days": 1,
+      "rationale": "Capturer les rebonds de court terme suite à des conditions de survente (RSI oversold) confirmées par un seuil strict sur des bougies clôturées.",
+      "confirmations": [
+        "rsi_oversold"
+      ]
+    }
+  ],
   "research_tasks": [],
   "experiments_validated": false,
   "live_strategy_changes_enabled": false,
